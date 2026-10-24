@@ -4,6 +4,8 @@
 ![Python](https://img.shields.io/badge/Backend-Python-green)
 ![JavaScript](https://img.shields.io/badge/Frontend-JS%20%7C%20Leaflet-yellow)
 
+> 📄 **Portfolio case study:** [osvr7.github.io/project.html?p=hajjsim](https://osvr7.github.io/project.html?p=hajjsim) · Artificial Intelligence (CS3081), Effat University, Spring 2026
+
 **HajjSim Agent Studio** is a predictive digital twin simulation platform utilizing Multi-Agent Swarm Intelligence to model pilgrim movement, stress, and crowd-risk conditions across Hajj locations. 
 
 Current crowd management is heavily reactive; HajjSim aims to make it **proactive**. By simulating the behavior of millions of pilgrims under varying environmental pressures and a rigid spatial-temporal ritual schedule, this system allows operators to anticipate bottlenecks, density waves, and panic cascades before they occur in the real world.
@@ -484,3 +486,24 @@ Set `BUS_LOG=0` to silence it — a full run with a full fleet is a lot of outpu
 | `simulation_log.py` | Decision records, risk-event lifecycles, per-tick aggregates. |
 | `analysis_report.py` | The six-section report, as a dict and as Markdown. |
 | `.env.example` | Template for `LLM_API_KEY` and the other `LLM_*` settings. |
+
+---
+
+## 📄 Documents
+
+| Document | Description |
+|---|---|
+| [`Documents/CS3081-Paper.pdf`](Documents/CS3081-Paper.pdf) | Course research paper |
+| [`Documents/Hajjsim_poster.pdf`](Documents/Hajjsim_poster.pdf) | Research poster |
+| [`Documents/HajjSim_Agent_Studio_Presentation.pdf`](Documents/HajjSim_Agent_Studio_Presentation.pdf) | Presentation slides |
+
+## 👥 Team
+
+| Member | Main contributions |
+|---|---|
+| **Osama Abutaha** ([@Osvr7](https://github.com/Osvr7)) | First version of the engine and dashboard, map-driven UI and status icons, risk and status dynamics, ritual tick process and animation, intelligence layer, documentation |
+| **Ahmad Baabod** | LLM decision layer, agent vitals and travel load, demand-driven bus agents, refactoring and code documentation |
+| Joman Alsharbini | Team member · research paper co-author |
+| Sara Bin Shayhun | Team member · research paper co-author |
+
+Course: Artificial Intelligence (CS3081), Effat University · Instructor: Dr. Naila Marir
