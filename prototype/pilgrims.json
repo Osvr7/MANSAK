@@ -1,0 +1,92 @@
+[
+  {
+    "pilgrim_id": "P_001",
+    "age": 65,
+    "nationality": "Indonesian",
+    "group_id": "G_102",
+    "mobility": 0.6,
+    "health_status": "needs_support",
+    "chronic_conditions": ["diabetes"],
+    "language": "Bahasa Indonesia",
+    "risk_tolerance": 0.25,
+    "hamlah_id": "H_002",
+    "initial_node": "Jeddah_Airport",
+    "target_node": "Tawaf_Area",
+    "social_memory": {
+      "leader_id": "P_002",
+      "known_companions": ["P_002"],
+      "help_contacts": ["Medical_Desk_1"],
+      "group_last_seen_node": "Jeddah_Airport"
+    },
+    "long_term_memory": {
+      "known_routes": {
+        "Tawaf_Area": ["Jeddah_Airport", "Makkah_Arrival_Hub", "Masjid_al_Haram_Perimeter", "Tawaf_Area"]
+      },
+      "known_hazards": {},
+      "learned_preferences": {
+        "prefer_shaded_route": 0.9
+      },
+      "ritual_progress": []
+    }
+  },
+  {
+    "pilgrim_id": "P_002",
+    "age": 25,
+    "nationality": "Saudi",
+    "group_id": "G_102",
+    "mobility": 1.0,
+    "health_status": "stable",
+    "chronic_conditions": [],
+    "language": "Arabic",
+    "risk_tolerance": 0.7,
+    "hamlah_id": "H_001",
+    "initial_node": "Jeddah_Airport",
+    "target_node": "Tawaf_Area",
+    "social_memory": {
+      "leader_id": null,
+      "known_companions": ["P_001"],
+      "help_contacts": ["Guide_G_102"],
+      "group_last_seen_node": "Jeddah_Airport"
+    },
+    "long_term_memory": {
+      "known_routes": {
+        "Tawaf_Area": ["Jeddah_Airport", "Makkah_Arrival_Hub", "Masjid_al_Haram_Perimeter", "Tawaf_Area"]
+      },
+      "known_hazards": {},
+      "learned_preferences": {
+        "prefer_fast_route": 0.8
+      },
+      "ritual_progress": []
+    }
+  },
+  {
+    "pilgrim_id": "P_003",
+    "age": 45,
+    "nationality": "Nigerian",
+    "group_id": "G_880",
+    "mobility": 0.9,
+    "health_status": "stable",
+    "chronic_conditions": [],
+    "language": "English",
+    "risk_tolerance": 0.45,
+    "hamlah_id": "H_007",
+    "initial_node": "Jeddah_Airport",
+    "target_node": "Tawaf_Area",
+    "social_memory": {
+      "leader_id": "Guide_G_880",
+      "known_companions": ["P_010", "P_011"],
+      "help_contacts": ["Guide_G_880"],
+      "group_last_seen_node": "Jeddah_Airport"
+    },
+    "long_term_memory": {
+      "known_routes": {
+        "Tawaf_Area": ["Jeddah_Airport", "Makkah_Arrival_Hub", "Masjid_al_Haram_Perimeter", "Tawaf_Area"]
+      },
+      "known_hazards": {},
+      "learned_preferences": {
+        "avoid_dense_areas": 0.75
+      },
+      "ritual_progress": []
+    }
+  }
+]

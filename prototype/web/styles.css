@@ -1,0 +1,1423 @@
+/* ============================================================
+   Theme and base page setup
+   ------------------------------------------------------------
+   This block defines shared colors, typography defaults, page background,
+   and the responsive outer shell used by the whole dashboard.
+   ============================================================ */
+
+:root {
+  /* Theme colors shared across the dashboard. */
+  --bg-mint: #edf8f0;
+  --bg-sage: #dceee1;
+  --bg-white: #fbfefc;
+  --panel: rgba(255, 255, 255, 0.78);
+  --panel-strong: rgba(245, 251, 247, 0.92);
+  --ink: #1f352a;
+  --muted: #4d6659;
+  --line: rgba(45, 92, 68, 0.16);
+  --brand: #2e7d5a;
+  --brand-dark: #1c5b40;
+  --accent: #6ba883;
+  --alert: #b53a2f;
+  --shadow: 0 20px 42px rgba(64, 108, 82, 0.12);
+}
+
+* {
+  /* Make width calculations include padding and borders. */
+  box-sizing: border-box;
+}
+
+body {
+  /* Page-level typography and soft map-dashboard background. */
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Tajawal", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(140, 198, 158, 0.16), transparent 30%),
+    radial-gradient(circle at top right, rgba(196, 228, 205, 0.7), transparent 34%),
+    linear-gradient(180deg, var(--bg-white) 0%, var(--bg-mint) 48%, var(--bg-sage) 100%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(46, 125, 90, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(46, 125, 90, 0.035) 1px, transparent 1px);
+  background-size: 30px 30px;
+  mask-image: radial-gradient(circle at center, black 20%, transparent 88%);
+}
+
+.page-shell {
+  /* Constrains the full dashboard while staying responsive. */
+  width: min(1360px, calc(100% - 28px));
+  margin: 0 auto;
+  padding: 26px 0 40px;
+}
+
+.hero {
+  /* Top area for the title and live simulation summary. */
+  display: block;
+  margin-bottom: 18px;
+}
+
+.hero-content {
+  display: grid;
+  gap: 16px;
+}
+
+.eyebrow {
+  /* Small label above the main dashboard title. */
+  margin: 0 0 10px;
+  font-family: "DM Mono", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #2f6b4f;
+  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.18);
+}
+
+/* Shared heading and paragraph reset keeps browser defaults predictable. */
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 3.8vw, 3.6rem);
+  line-height: 0.95;
+  margin-bottom: 12px;
+  color: #1c5b40;
+  text-shadow: 0 3px 12px rgba(255, 255, 255, 0.24);
+}
+
+h2,
+h3 {
+  color: #21372d;
+}
+
+.hero-copy,
+.panel-header p,
+label,
+input,
+select,
+button {
+  /* Common readable size for copy, labels, form controls, and buttons. */
+  font-size: 0.98rem;
+}
+
+.hero-copy,
+.panel-header p,
+.mini-stats,
+.detail-item,
+.status-pill {
+  /* Muted text color for secondary information. */
+  color: var(--muted);
+}
+
+.hero-copy {
+  color: #446454;
+  text-shadow: none;
+}
+
+.hero-stats,
+.panel {
+  /* Shared glass-like panel treatment for dashboard surfaces. */
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px) saturate(115%);
+}
+
+.hero-stats {
+  display: grid;
+  gap: 12px;
+  padding: 10px 0 0;
+  align-content: start;
+}
+
+.summary-section {
+  /* Groups related summary metrics inside the hero area. */
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(239, 248, 242, 0.78));
+  box-shadow: 0 10px 28px rgba(64, 108, 82, 0.08);
+}
+
+.summary-section-title {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--brand-dark);
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(45, 92, 68, 0.12);
+}
+
+.summary-grid {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.summary-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 10px;
+  border: 1px solid rgba(45, 92, 68, 0.08);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.summary-label {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.summary-value {
+  color: var(--brand-dark);
+  font-size: 0.9rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.stat-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(239, 248, 242, 0.88));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 1.4rem;
+  color: var(--brand-dark);
+}
+
+/* ============================================================
+   Main layout, panels, and forms
+   ------------------------------------------------------------
+   This block controls the dashboard grid, reusable panels, form spacing,
+   input styling, buttons, and playback controls.
+   ============================================================ */
+
+.layout {
+  /* Two-column desktop layout: controls on the left, map on the right. */
+  display: grid;
+  grid-template-columns: minmax(380px, 430px) 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.panel {
+  /* Reusable spacing for every dashboard panel. */
+  padding: 18px;
+}
+
+.panel-header {
+  margin-bottom: 14px;
+}
+
+.panel-header.compact {
+  margin-bottom: 6px;
+}
+
+.stack {
+  /* Vertical spacing helper for forms. */
+  display: grid;
+  gap: 12px;
+}
+
+.grid.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+label {
+  /* Labels wrap their own controls and provide consistent vertical spacing. */
+  display: grid;
+  gap: 7px;
+  font-weight: 600;
+}
+
+.toggle-field {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.74), rgba(235, 246, 238, 0.78));
+}
+
+.toggle-field input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+input,
+select {
+  /* Shared form control treatment for text fields, numbers, and dropdowns. */
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--ink);
+  font-family: inherit;
+}
+
+select[multiple] {
+  min-height: 118px;
+}
+
+button {
+  /* Shared button shape and hover animation. */
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, var(--brand) 0%, #2a8e67 100%);
+  color: white;
+  box-shadow: 0 12px 28px rgba(31, 111, 82, 0.28);
+}
+
+.secondary-btn {
+  background: linear-gradient(135deg, #5e9272 0%, var(--accent) 100%);
+  color: white;
+  box-shadow: 0 12px 28px rgba(69, 126, 92, 0.23);
+}
+
+.accent-btn {
+  background: linear-gradient(135deg, #2d8c65 0%, #58b383 100%);
+  color: white;
+  box-shadow: 0 12px 28px rgba(45, 140, 101, 0.24);
+}
+
+.divider {
+  /* Thin separator between related form/dashboard sections. */
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--line) 22%, var(--line) 78%, transparent 100%);
+  margin: 14px 0;
+}
+
+.playback-controls {
+  /* Compact toolbar for manual stepping and automatic playback. */
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+
+.compact-field {
+  gap: 5px;
+}
+
+.environment-tick {
+  /* Compact readout rows for current day, ritual, and tick labels. */
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.environment-tick strong {
+  color: var(--brand-dark);
+}
+
+/* ============================================================
+   Collapsible accordion (environment controls)
+   ------------------------------------------------------------
+   Reuses the light panel/toggle-field look so each control group can be
+   expanded or collapsed without changing any form field names.
+   ============================================================ */
+
+.accordion-section {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.74), rgba(235, 246, 238, 0.78));
+  overflow: hidden;
+}
+
+.accordion-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: transparent;
+  border-radius: 0;
+  color: var(--ink);
+  font-weight: 700;
+  text-align: left;
+  box-shadow: none;
+}
+
+.accordion-header:hover {
+  transform: none;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.accordion-caret {
+  transition: transform 200ms ease;
+  color: var(--brand-dark);
+}
+
+.accordion-section.is-open .accordion-caret {
+  transform: rotate(180deg);
+}
+
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 260ms ease, padding 260ms ease;
+  padding: 0 14px;
+}
+
+.accordion-section.is-open .accordion-body {
+  max-height: 600px;
+  padding: 0 14px 14px;
+}
+
+/* ============================================================
+   Map toolbar: camera mode, recenter, fullscreen, deploy buttons
+   ------------------------------------------------------------
+   Sits above the map itself so these operator controls stay visible
+   regardless of map zoom/pan state.
+   ============================================================ */
+
+.map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.camera-mode-toggle {
+  display: inline-flex;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.camera-mode-btn {
+  border: 0;
+  border-radius: 0;
+  padding: 9px 16px;
+  font-weight: 700;
+  font-size: 0.86rem;
+  background: transparent;
+  color: var(--muted);
+  box-shadow: none;
+}
+
+.camera-mode-btn:hover {
+  transform: none;
+}
+
+.camera-mode-btn.is-active {
+  background: var(--brand);
+  color: white;
+}
+
+.map-toolbar-btn {
+  padding: 9px 16px;
+  font-size: 0.86rem;
+}
+
+.deploy-toolbar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.deploy-toolbar-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding-left: 8px;
+}
+
+.deploy-btn {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  background: linear-gradient(135deg, #a64a2f 0%, #c2653f 100%);
+  color: white;
+  box-shadow: 0 8px 20px rgba(166, 74, 47, 0.22);
+}
+
+.deploy-btn.is-active {
+  outline: 3px solid rgba(166, 74, 47, 0.5);
+  outline-offset: 2px;
+}
+
+.placement-banner {
+  margin: 0 0 10px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: rgba(166, 74, 47, 0.14);
+  color: #7a3620;
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+
+.playback-state-indicator.is-paused {
+  color: var(--muted);
+}
+
+.playback-state-indicator.is-playing {
+  color: var(--brand-dark);
+}
+
+/* ============================================================
+   Map, legend, and agent markers
+   ------------------------------------------------------------
+   This block sizes the Leaflet map, styles the overlay legend, and draws the
+   custom HTML pilgrim marker used by app.js.
+   ============================================================ */
+
+.map-canvas {
+  /* Fixed-height map area so Leaflet can calculate tiles correctly. */
+  min-height: 740px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.map-wrap {
+  /* Positioning context for the legend overlay. */
+  position: relative;
+}
+
+.map-wrap:fullscreen {
+  background: var(--bg-white);
+  padding: 16px;
+  display: flex;
+}
+
+.map-wrap:fullscreen .map-canvas {
+  flex: 1;
+  min-height: 0;
+}
+
+.map-wrap.placement-mode #mapCanvas {
+  cursor: crosshair;
+}
+
+.map-legend {
+  /* Overlay legend explaining marker colors on top of the map. */
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 500;
+  min-width: 170px;
+  background: rgba(28, 76, 55, 0.88);
+  color: #f4fbf6;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  padding: 10px 12px;
+  backdrop-filter: blur(4px);
+}
+
+.map-legend h3 {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: 0.88rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.83rem;
+  margin: 4px 0;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.legend-dot.stable { background: #2b865f; }
+.legend-dot.support { background: #a67231; }
+.legend-dot.high { background: #c2402f; }
+.legend-dot.panic { background: #6d3fd1; }
+
+/* ============================================================
+   Layer filter panel (map overlay)
+   ------------------------------------------------------------
+   Same overlay pattern as .map-legend (dark, translucent, absolute),
+   anchored to the opposite corner so the two never collide.
+   ============================================================ */
+
+.map-layers-panel {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 500;
+  min-width: 168px;
+  background: rgba(28, 76, 55, 0.88);
+  color: #f4fbf6;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+}
+
+.layers-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  background: transparent;
+  border-radius: 0;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+.layers-toggle:hover {
+  transform: none;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.layers-toggle-caret {
+  transition: transform 200ms ease;
+}
+
+.map-layers-panel.is-collapsed .layers-toggle-caret {
+  transform: rotate(-90deg);
+}
+
+.layers-body {
+  display: grid;
+  gap: 2px;
+  max-height: 260px;
+  overflow: hidden;
+  transition: max-height 240ms ease, padding 240ms ease;
+  padding: 0 12px 10px;
+}
+
+.map-layers-panel.is-collapsed .layers-body {
+  max-height: 0;
+  padding: 0 12px;
+}
+
+.layers-body label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  padding: 3px 0;
+}
+
+.layers-body input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+
+/* ============================================================
+   Support-unit markers (buses, marshals, police, ambulances)
+   ------------------------------------------------------------
+   Plain CSS/divIcon shapes, no external icon assets, following the same
+   wrapper pattern as .pilgrim-icon-wrapper / .pilgrim-marker.
+   ============================================================ */
+
+.unit-icon-wrapper {
+  background: transparent;
+  border: 0;
+}
+
+.unit-marker {
+  position: relative;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.unit-marker.bus {
+  width: 26px;
+  height: 18px;
+}
+
+.unit-marker.bus .unit-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 5px;
+  border-radius: 4px;
+  background: #2f6fa8;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.unit-marker.bus .unit-wheel {
+  position: absolute;
+  bottom: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: #1c2c46;
+}
+
+.unit-marker.bus .unit-wheel.left { left: 4px; }
+.unit-marker.bus .unit-wheel.right { right: 4px; }
+
+.unit-marker.marshal {
+  width: 18px;
+  height: 22px;
+}
+
+.unit-marker.marshal .unit-pole {
+  position: absolute;
+  left: 7px;
+  top: 0;
+  width: 2px;
+  height: 22px;
+  background: #6b5636;
+}
+
+.unit-marker.marshal .unit-flag {
+  position: absolute;
+  left: 9px;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 5px 0 5px 9px;
+  border-color: transparent transparent transparent #c98a1e;
+}
+
+.unit-marker.police {
+  width: 18px;
+  height: 20px;
+}
+
+.unit-marker.police .unit-body {
+  position: absolute;
+  inset: 0;
+  background: #22315c;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  clip-path: polygon(50% 0%, 100% 15%, 100% 55%, 50% 100%, 0% 55%, 0% 15%);
+}
+
+.unit-marker.police.crowd-control .unit-body {
+  background: #c98a1e;
+}
+
+.unit-marker.ambulance {
+  width: 20px;
+  height: 20px;
+}
+
+.unit-marker.ambulance .unit-body {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: #c2402f;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.unit-marker.ambulance .unit-cross-v,
+.unit-marker.ambulance .unit-cross-h {
+  position: absolute;
+  background: #ffffff;
+}
+
+.unit-marker.ambulance .unit-cross-v {
+  left: 50%;
+  top: 4px;
+  bottom: 4px;
+  width: 4px;
+  transform: translateX(-50%);
+}
+
+.unit-marker.ambulance .unit-cross-h {
+  top: 50%;
+  left: 4px;
+  right: 4px;
+  height: 4px;
+  transform: translateY(-50%);
+}
+
+/* ============================================================
+   Hotel markers
+   ------------------------------------------------------------
+   A Hamlah's base camp: a capacity-based container with a live
+   occupancy badge, following the same divIcon wrapper pattern as
+   pilgrim/unit markers.
+   ============================================================ */
+
+.hotel-icon-wrapper {
+  background: transparent;
+  border: 0;
+}
+
+.hotel-marker {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #6b3fa0;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  transform: translate(-50%, -100%);
+}
+
+.hotel-marker .hotel-icon-glyph {
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.hotel-marker.is-full {
+  background: #a6472a;
+}
+
+.hotel-occupancy-badge {
+  font-variant-numeric: tabular-nums;
+}
+
+.pilgrim-icon-wrapper {
+  /* Leaflet wrapper for custom HTML pilgrim markers. */
+  background: transparent;
+  border: 0;
+}
+
+.pilgrim-marker {
+  /* Container for the marker head/body pieces. */
+  position: relative;
+  width: 22px;
+  height: 30px;
+  transform: translate(-11px, -24px);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.28));
+}
+
+.pilgrim-head {
+  position: absolute;
+  top: 0;
+  left: 7px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #f2e7d0;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.pilgrim-body {
+  position: absolute;
+  top: 8px;
+  left: 4px;
+  width: 14px;
+  height: 18px;
+  border-radius: 7px 7px 4px 4px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.pilgrim-marker::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  bottom: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.pilgrim-marker.stable .pilgrim-body { background: #2b865f; }
+.pilgrim-marker.needs_support .pilgrim-body { background: #a67231; }
+.pilgrim-marker.high_risk .pilgrim-body { background: #c2402f; }
+.pilgrim-marker.panicking .pilgrim-body { background: #6d3fd1; }
+
+/* ============================================================
+   Chart and roster
+   ------------------------------------------------------------
+   This block styles the operational graph, roster toolbar, empty state, agent
+   cards, focus highlight, and marker hover tooltip.
+   ============================================================ */
+
+.chart-panel {
+  /* Full-width panel for the operational trend chart. */
+  margin-bottom: 16px;
+}
+
+#analyticsChart {
+  width: 100%;
+  height: 300px !important;
+}
+
+/* ============================================================
+   Analytics report panel
+   ------------------------------------------------------------
+   Reuses the summary-section/detail-item visual language so the report
+   reads as part of the same dashboard system, not a bolted-on widget.
+   ============================================================ */
+
+.analytics-panel {
+  margin-bottom: 16px;
+}
+
+.analytics-report-body {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.analytics-empty {
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px dashed var(--line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(239, 248, 242, 0.76));
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.analytics-section-title {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  color: var(--brand-dark);
+}
+
+.analytics-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.analytics-list li {
+  border-radius: 13px;
+  padding: 10px 13px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(234, 245, 238, 0.86));
+  border: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+
+.analytics-list li strong {
+  color: var(--brand-dark);
+}
+
+.analytics-list.bottleneck li {
+  border-color: rgba(181, 58, 47, 0.28);
+  background: linear-gradient(180deg, rgba(255, 244, 242, 0.75), rgba(250, 232, 229, 0.7));
+}
+
+.analytics-list.resilient li {
+  border-color: rgba(46, 125, 90, 0.28);
+  background: linear-gradient(180deg, rgba(240, 250, 244, 0.8), rgba(226, 244, 233, 0.75));
+}
+
+.analytics-list.suggestion li {
+  border-color: rgba(46, 90, 125, 0.24);
+  background: linear-gradient(180deg, rgba(240, 246, 250, 0.8), rgba(226, 238, 244, 0.75));
+}
+
+.analytics-narrative {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(237, 247, 240, 0.85));
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.analytics-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.analytics-chart-wrap {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.6);
+  padding: 12px;
+}
+
+.agent-grid {
+  /* Responsive card grid for the agent roster. */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.roster-toolbar {
+  /* Search, filter, sort, and metadata controls for the roster. */
+  display: grid;
+  grid-template-columns: repeat(4, minmax(160px, 1fr)) repeat(3, auto) minmax(180px, 1fr);
+  gap: 10px;
+  align-items: end;
+  margin-bottom: 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.66), rgba(237, 247, 240, 0.8));
+}
+
+.toolbar-field {
+  /* Prevent long filter labels from forcing the toolbar wider than its grid. */
+  min-width: 0;
+}
+
+.roster-btn {
+  min-height: 47px;
+}
+
+.roster-reset-btn {
+  background: rgba(34, 45, 42, 0.08);
+  color: var(--ink);
+  border: 1px solid rgba(34, 45, 42, 0.12);
+}
+
+.roster-meta {
+  margin: 0;
+  align-self: center;
+  justify-self: end;
+  font-weight: 700;
+  color: var(--brand-dark);
+  text-align: right;
+}
+
+.roster-empty {
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px dashed var(--line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(239, 248, 242, 0.76));
+  color: var(--muted);
+  font-weight: 700;
+  text-align: center;
+}
+
+.agent-card {
+  /* Individual pilgrim card with status-sensitive background color. */
+  background: var(--panel-strong);
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.agent-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(59, 48, 27, 0.12);
+}
+
+.agent-card:focus-visible {
+  outline: 3px solid rgba(31, 111, 82, 0.85);
+  outline-offset: 2px;
+}
+
+.agent-card.risk-stable {
+  background: rgba(232, 245, 236, 0.46);
+}
+
+.agent-card.risk-support {
+  background: rgba(245, 229, 188, 0.5);
+}
+
+.agent-card.risk-high {
+  background: rgba(184, 56, 50, 0.3);
+  border-color: rgba(145, 28, 24, 0.45);
+}
+
+.agent-card.risk-panicking {
+  background: rgba(109, 63, 209, 0.3);
+  border-color: rgba(78, 41, 158, 0.52);
+}
+
+.agent-card-focus {
+  /* Temporary highlight applied when a marker or search result focuses a card. */
+  outline: 3px solid rgba(255, 208, 82, 0.95);
+  box-shadow: 0 0 0 8px rgba(255, 208, 82, 0.28);
+  animation: focusPulse 0.75s ease-in-out 2;
+}
+
+@keyframes focusPulse {
+  0% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.14);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+
+.agent-hover-tooltip {
+  /* Dark Leaflet tooltip shown when hovering over an agent marker. */
+  background: rgba(20, 32, 28, 0.92);
+  color: #f7f1e3;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26);
+  font-family: "Tajawal", sans-serif;
+  font-size: 0.86rem;
+  line-height: 1.25;
+  padding: 8px 10px;
+}
+
+.agent-hover-tooltip strong {
+  color: #ffd082;
+}
+
+.agent-card-top {
+  /* Top row in each card: pilgrim identity on the left, status on the right. */
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: start;
+}
+
+.agent-id {
+  margin-bottom: 4px;
+  font-family: "DM Mono", monospace;
+  color: var(--brand);
+  font-size: 0.78rem;
+}
+
+.agent-title {
+  font-size: 1.1rem;
+  margin-bottom: 0;
+}
+
+.status-pill {
+  /* Compact status badge inside each roster card. */
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(34, 45, 42, 0.14);
+  color: var(--ink);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.mini-stats,
+.detail-grid {
+  /* Small internal grids used inside each agent card. */
+  display: grid;
+  gap: 8px;
+}
+
+.mini-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.mini-stat,
+.detail-item {
+  border-radius: 13px;
+  padding: 9px 11px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.58), rgba(234, 245, 238, 0.84));
+}
+
+.mini-stat strong,
+.detail-item strong {
+  display: block;
+  color: var(--ink);
+}
+
+.detail-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* ============================================================
+   Detail sidebar
+   ------------------------------------------------------------
+   Slide-in panel opened when any pilgrim or support-unit marker is
+   clicked. Fixed to the viewport edge; a CSS transition handles the
+   open/close animation, no extra library needed.
+   ============================================================ */
+
+.detail-sidebar {
+  position: fixed;
+  top: 0;
+  right: -380px;
+  width: 360px;
+  max-width: calc(100vw - 24px);
+  height: 100vh;
+  z-index: 1000;
+  background: var(--panel-strong);
+  border-left: 1px solid var(--line);
+  box-shadow: -20px 0 42px rgba(64, 108, 82, 0.18);
+  backdrop-filter: blur(10px) saturate(115%);
+  transition: right 260ms ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-sidebar.is-open {
+  right: 0;
+}
+
+.detail-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 18px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-sidebar-header h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.detail-sidebar-close {
+  padding: 6px 12px;
+  background: rgba(34, 45, 42, 0.1);
+  color: var(--ink);
+  box-shadow: none;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.detail-sidebar-body {
+  padding: 14px 18px 24px;
+  overflow-y: auto;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.detail-sidebar-body .detail-item {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(234, 245, 238, 0.86));
+}
+
+/* ============================================================
+   Responsive behavior
+   ------------------------------------------------------------
+   These media queries collapse the dashboard for tablet and phone screens
+   while preserving readable forms, map height, and roster cards.
+   ============================================================ */
+
+@media (max-width: 1180px) {
+  /* Tablet layout: collapse the main dashboard to one column. */
+  .hero,
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .roster-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .roster-meta {
+    justify-self: start;
+    text-align: left;
+  }
+
+  .map-canvas {
+    min-height: 540px;
+  }
+}
+
+@media (max-width: 680px) {
+  /* Phone layout: stack controls and reduce map/chart heights. */
+  .page-shell {
+    width: min(100% - 16px, 1360px);
+  }
+
+  .grid.two,
+  .detail-grid,
+  .mini-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .roster-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .roster-meta {
+    justify-self: stretch;
+  }
+
+  .map-canvas {
+    min-height: 420px;
+  }
+
+  .map-legend {
+    right: 8px;
+    bottom: 8px;
+    min-width: 150px;
+    padding: 8px 10px;
+  }
+
+  .map-layers-panel {
+    right: 8px;
+    top: 8px;
+    min-width: 140px;
+  }
+
+  .detail-sidebar {
+    width: 100%;
+    right: -100%;
+  }
+
+  #analyticsChart {
+    height: 240px !important;
+  }
+}
+
+/* ============================================================
+   LLM Agent Intelligence panel
+   ------------------------------------------------------------
+   Status strip for the decision layer plus the six-section
+   after-action report. Reuses the analytics panel's shell so the
+   two report panels read as one family.
+   ============================================================ */
+
+.llm-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--panel-strong);
+}
+
+.llm-badge {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.llm-badge-on {
+  color: #fff;
+  background: var(--brand);
+}
+
+.llm-badge-off {
+  color: var(--muted);
+  background: rgba(45, 92, 68, 0.1);
+  border: 1px dashed var(--line);
+}
+
+.llm-stat {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.llm-stat strong {
+  color: var(--ink);
+}
+
+.llm-stat.llm-error {
+  color: var(--alert);
+  flex-basis: 100%;
+  word-break: break-word;
+}
+
+.llm-muted {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.llm-subtitle {
+  margin: 14px 0 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.llm-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.llm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.llm-table th,
+.llm-table td {
+  padding: 7px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.llm-table th {
+  color: var(--muted);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.llm-table td:nth-child(2),
+.llm-table td:nth-child(3),
+.llm-table th:nth-child(2),
+.llm-table th:nth-child(3) {
+  text-align: right;
+  width: 80px;
+}
+
+.llm-table code,
+.llm-panel code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(45, 92, 68, 0.1);
+  font-size: 0.78rem;
+}
+
+.llm-badge-paused {
+  color: #7a3f12;
+  background: rgba(214, 142, 42, 0.18);
+  border: 1px solid rgba(214, 142, 42, 0.42);
+}

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Document metadata, font loading, map library styles, and local dashboard CSS. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HajjSim Agent Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Hero section: project title, short description, and live summary cards. -->
+    <header class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">HajjSim Agent Studio</p>
+        <h1>Smarter Hajj Pilgrim Simulation for Makkah Scenarios.</h1>
+        <p class="hero-copy">
+          Build realistic pilgrim profiles, simulate crowd pressure, and inspect movement over real
+          Hajj locations with live environment controls.
+        </p>
+        <div class="hero-stats" id="summaryCards"></div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- Left panel: forms for creating manual or random pilgrim agents. -->
+      <section class="panel control-panel">
+        <div class="panel-header">
+          <h2>Create Pilgrim Agents</h2>
+          <p>Use realistic profile parameters from common Hajj demographics.</p>
+        </div>
+
+        <form id="manualForm" class="stack">
+          <!-- Identity block: optional custom ID and required group assignment. -->
+          <div class="grid two">
+            <label>
+              Pilgrim ID
+              <input name="pilgrim_id" placeholder="Auto if blank">
+            </label>
+            <label>
+              Group ID
+              <input name="group_id" value="G_200" required>
+            </label>
+          </div>
+
+          <!-- Campaign block: every pilgrim belongs to exactly one Hamlah,
+               which fixes its nationality -- selecting a Hamlah below
+               auto-sets Nationality further down, not the other way around. -->
+          <label>
+            Hamlah (Campaign)
+            <select name="hamlah_id" required></select>
+          </label>
+
+          <!-- Profile block: age and health determine vulnerability in the agent model. -->
+          <div class="grid two">
+            <label>
+              Age
+              <select name="age" required>
+                <option value="18">18</option><option value="22">22</option><option value="27">27</option><option value="32">32</option>
+                <option value="38" selected>38</option><option value="45">45</option><option value="52">52</option><option value="60">60</option>
+                <option value="68">68</option><option value="75">75</option><option value="82">82</option>
+              </select>
+            </label>
+            <label>
+              Health Status
+              <select name="health_status">
+                <option value="stable">stable</option>
+                <option value="needs_support">needs_support</option>
+                <option value="high_risk">high_risk</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Culture block: nationality and language are stored in the static profile. -->
+          <div class="grid two">
+            <label>
+              Nationality
+              <select name="nationality" required>
+                <option value="Saudi Arabia" selected>Saudi Arabia</option>
+                <option value="Indonesian">Indonesian</option>
+                <option value="Pakistani">Pakistani</option>
+                <option value="Indian">Indian</option>
+                <option value="Bangladeshi">Bangladeshi</option>
+                <option value="Egyptian">Egyptian</option>
+                <option value="Nigerian">Nigerian</option>
+                <option value="Turkish">Turkish</option>
+                <option value="Malaysian">Malaysian</option>
+                <option value="Moroccan">Moroccan</option>
+              </select>
+            </label>
+            <label>
+              Language
+              <select name="language" required>
+                <option value="Arabic" selected>Arabic</option>
+                <option value="English">English</option>
+                <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+                <option value="Urdu">Urdu</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Bengali">Bengali</option>
+                <option value="Turkish">Turkish</option>
+                <option value="Malay">Malay</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Movement block: mobility and risk tolerance influence behavior decisions. -->
+          <div class="grid two">
+            <label>
+              Mobility Index
+              <select name="mobility">
+                <option value="1.05">high_mobility (1.05)</option>
+                <option value="0.90" selected>normal_mobility (0.90)</option>
+                <option value="0.72">needs_support (0.72)</option>
+                <option value="0.55">limited_mobility (0.55)</option>
+              </select>
+            </label>
+            <label>
+              Risk Tolerance
+              <select name="risk_tolerance">
+                <option value="0.2">low (0.2)</option>
+                <option value="0.4">careful (0.4)</option>
+                <option value="0.5" selected>balanced (0.5)</option>
+                <option value="0.7">confident (0.7)</option>
+                <option value="0.85">high (0.85)</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Route block: starting node and first target before ritual scheduling takes over. -->
+          <div class="grid two">
+            <label>
+              Initial Location
+              <select name="initial_node" required>
+                <option value="Mina_Camp_1">Mina_Camp_1</option>
+                <option value="Mina_Camp_2">Mina_Camp_2</option>
+                <option value="Mina_Camp_4" selected>Mina_Camp_4</option>
+                <option value="Jamarat_Bridge">Jamarat_Bridge</option>
+                <option value="Arafat_Gate">Arafat_Gate</option>
+                <option value="Muzdalifah">Muzdalifah</option>
+              </select>
+            </label>
+            <label>
+              Initial Target (schedule overrides later)
+              <select name="target_node" required>
+                <option value="Arafat" selected>Arafat</option>
+                <option value="Muzdalifah">Muzdalifah</option>
+                <option value="Jamarat">Jamarat</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Medical block: chronic conditions and optional ritual participation. -->
+          <label>
+            Chronic Conditions (Ctrl/Cmd + click for multi-select)
+            <select name="chronic_conditions" multiple size="5">
+              <option value="">none</option>
+              <option value="diabetes">diabetes</option>
+              <option value="hypertension">hypertension</option>
+              <option value="arthritis">arthritis</option>
+              <option value="heart_disease">heart_disease</option>
+              <option value="respiratory_issue">respiratory_issue</option>
+              <option value="mobility_impairment">mobility_impairment</option>
+            </select>
+          </label>
+
+          <label class="toggle-field">
+            <input type="checkbox" name="performs_sacrifice" checked>
+            <span>Participates in sacrifice ritual</span>
+          </label>
+
+          <button class="primary-btn" type="submit">Create Manual Agent</button>
+        </form>
+
+        <div class="divider"></div>
+
+        <form id="randomForm" class="stack">
+          <!-- Random population block: requests a generated batch from the backend. -->
+          <label>
+            Random Agent Count
+            <input type="number" name="count" min="1" max="500" value="25" required>
+          </label>
+          <button class="secondary-btn" type="submit">Generate Random Population</button>
+        </form>
+
+      </section>
+
+      <!-- Main panel: interactive map plus environment controls for simulation. -->
+      <section class="panel map-panel">
+        <div class="panel-header">
+          <h2>Live GPS Map</h2>
+          <p>Real map tiles with Hajj landmarks and zoomable agent positions.</p>
+        </div>
+
+        <div class="map-toolbar">
+          <div class="camera-mode-toggle" role="group" aria-label="Camera mode">
+            <button type="button" class="camera-mode-btn is-active" data-mode="free_roam">Free Roam</button>
+            <button type="button" class="camera-mode-btn" data-mode="focus_lock">Focus Lock</button>
+          </div>
+          <button id="recenterMapButton" class="secondary-btn map-toolbar-btn" type="button">Recenter</button>
+          <button id="fullscreenToggleButton" class="secondary-btn map-toolbar-btn" type="button">Fullscreen</button>
+          <div class="deploy-toolbar" role="group" aria-label="Deploy emergency units">
+            <span class="deploy-toolbar-label">Deploy:</span>
+            <button id="deployPoliceButton" class="deploy-btn" type="button" data-unit-type="police">Police</button>
+            <button id="deployMarshalButton" class="deploy-btn" type="button" data-unit-type="marshal">Marshal</button>
+            <button id="deployAmbulanceButton" class="deploy-btn" type="button" data-unit-type="ambulance">Ambulance</button>
+          </div>
+        </div>
+        <p id="placementModeBanner" class="placement-banner" hidden>
+          Click the map to place this unit &mdash; press Esc to cancel.
+        </p>
+
+        <div class="map-wrap">
+          <div id="mapCanvas" class="map-canvas"></div>
+          <aside class="map-legend" aria-label="Agent Color Legend">
+            <h3>Agent Status Colors</h3>
+            <div class="legend-item"><span class="legend-dot stable"></span><span>Stable</span></div>
+            <div class="legend-item"><span class="legend-dot support"></span><span>Need Support</span></div>
+            <div class="legend-item"><span class="legend-dot high"></span><span>High Risk</span></div>
+            <div class="legend-item"><span class="legend-dot panic"></span><span>Panicking</span></div>
+          </aside>
+          <aside class="map-layers-panel" aria-label="Layer visibility">
+            <button class="layers-toggle" type="button" aria-expanded="true">Map Layers <span class="layers-toggle-caret">&#9662;</span></button>
+            <div class="layers-body">
+              <label><input type="checkbox" data-layer="pilgrims" checked> Pilgrims</label>
+              <label><input type="checkbox" data-layer="buses" checked> Buses</label>
+              <label><input type="checkbox" data-layer="marshals" checked> Marshals</label>
+              <label><input type="checkbox" data-layer="police" checked> Police</label>
+              <label><input type="checkbox" data-layer="ambulances" checked> Ambulances</label>
+              <label><input type="checkbox" data-layer="hotels" checked> Hotels</label>
+              <label><input type="checkbox" data-layer="routes" checked> Routes</label>
+              <label><input type="checkbox" data-layer="sites" checked> Sites</label>
+            </div>
+          </aside>
+        </div>
+
+        <div class="divider"></div>
+
+        <form id="environmentForm" class="stack">
+          <div class="panel-header compact">
+            <h2>Environment Controls</h2>
+            <p>Advance the simulation one tick at a time, starting from arrival in Makkah.</p>
+          </div>
+
+          <div class="accordion-section is-open">
+            <button type="button" class="accordion-header">
+              Crowd Pressure <span class="accordion-caret">&#9662;</span>
+            </button>
+            <div class="accordion-body">
+              <!-- Pressure block: density and heat affect every agent during a tick. -->
+              <div class="grid two">
+                <label>
+                  Density (0-10)
+                  <input type="number" name="density" min="0" max="10" step="0.1" value="5.0" required>
+                </label>
+                <label>
+                  Temperature &deg;C
+                  <input type="number" name="temperature" min="20" max="50" step="0.1" value="37.0" required>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-section">
+            <button type="button" class="accordion-header">
+              Scenario &amp; Hazards <span class="accordion-caret">&#9662;</span>
+            </button>
+            <div class="accordion-body">
+              <!-- Scenario block: hazard and group location shape agent perception. -->
+              <div class="grid two">
+                <label>
+                  Hazard
+                  <select name="hazard">
+                    <option value="none" selected>none</option>
+                    <option value="heat_stress">heat_stress</option>
+                    <option value="crowd_bottleneck">crowd_bottleneck</option>
+                    <option value="medical_incident">medical_incident</option>
+                    <option value="route_closure">route_closure</option>
+                  </select>
+                </label>
+                <label>
+                  Group Location
+                  <select name="group_location">
+                    <option value="Mina_Camp_1">Mina_Camp_1</option>
+                    <option value="Mina_Camp_2">Mina_Camp_2</option>
+                    <option value="Mina_Camp_4" selected>Mina_Camp_4</option>
+                    <option value="Jamarat_Bridge">Jamarat_Bridge</option>
+                    <option value="Arafat_Gate">Arafat_Gate</option>
+                    <option value="Arafat">Arafat</option>
+                    <option value="Muzdalifah">Muzdalifah</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-section">
+            <button type="button" class="accordion-header">
+              Safety Routing <span class="accordion-caret">&#9662;</span>
+            </button>
+            <div class="accordion-body">
+              <!-- Safety block: fallback destinations for crowd avoidance and panic movement. -->
+              <div class="grid two">
+                <label>
+                  Alternate Node
+                  <select name="alternate_node">
+                    <option value="Shade_Corridor" selected>Shade_Corridor</option>
+                    <option value="Transit_Corridor">Transit_Corridor</option>
+                    <option value="Mina_Camp_2">Mina_Camp_2</option>
+                    <option value="Arafat_Gate">Arafat_Gate</option>
+                  </select>
+                </label>
+                <label>
+                  Panic Node
+                  <select name="panic_node">
+                    <option value="Emergency_Point" selected>Emergency_Point</option>
+                    <option value="Mina_Camp_1">Mina_Camp_1</option>
+                    <option value="Jamarat_Bridge">Jamarat_Bridge</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-section is-open">
+            <button type="button" class="accordion-header">
+              Playback &amp; Timeline <span class="accordion-caret">&#9662;</span>
+            </button>
+            <div class="accordion-body">
+              <!-- Playback block: manual step, automatic movement, speed, and reset controls. -->
+              <p class="environment-tick">Playback: <strong id="playbackStateIndicator" class="playback-state-indicator is-paused">Paused</strong></p>
+              <div class="playback-controls">
+                <button class="accent-btn" type="submit">Simulate One Tick</button>
+                <button class="primary-btn" id="startSimulationButton" type="button">Start Movement</button>
+                <button class="secondary-btn" id="pauseSimulationButton" type="button">Pause</button>
+                <label class="toolbar-field compact-field">
+                  Speed
+                  <select id="playbackSpeedSelect">
+                    <option value="1200">Slow</option>
+                    <option value="800" selected>Normal</option>
+                    <option value="450">Fast</option>
+                    <option value="250">Very Fast</option>
+                  </select>
+                </label>
+                <button class="secondary-btn" id="resetDaysButton" type="button">Reset to Start</button>
+                <button class="secondary-btn" id="restartDashboardButton" type="button">Restart Dashboard</button>
+              </div>
+              <p class="environment-tick">Simulated Time: <strong id="environmentTimeLabel">Day 0 &ndash; 00:00</strong></p>
+              <p class="environment-tick">Current Day: <strong id="environmentDayLabel">Upon Arrival in Jeddah</strong></p>
+              <p class="environment-tick">Current Location: <strong id="environmentLocationLabel">Jeddah Airport</strong></p>
+              <p class="environment-tick">Current Ritual: <strong id="environmentRitualLabel">Not Started</strong></p>
+              <p class="environment-tick">Next Ritual: <strong id="environmentNextRitualLabel">Tawaf Al-Qudoum (Arrival Tawaf)</strong></p>
+              <p class="environment-tick">Simulation Tick: <strong id="environmentTick">0</strong></p>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- Operational chart: shows stress and risk trends over simulation ticks. -->
+    <section class="panel chart-panel">
+      <div class="panel-header">
+        <h2>Operational Graph</h2>
+        <p>Tick-by-tick trend of operational pressure after each simulation step.</p>
+      </div>
+      <canvas id="analyticsChart" height="120"></canvas>
+    </section>
+
+    <!-- Proactive analytics report: bottlenecks, strengths, and suggestions
+         derived from the full tick history. Generated on demand, and also
+         automatically once the simulation reaches Hajj Complete. -->
+    <section class="panel analytics-panel">
+      <div class="panel-header">
+        <h2>Analytics Report</h2>
+        <p>Peak bottlenecks, smooth-flow strengths, and suggested operational enhancements from this run.</p>
+      </div>
+      <button id="generateReportButton" class="accent-btn" type="button">Generate Analytics Report</button>
+      <div id="analyticsNarrative" class="analytics-narrative" hidden></div>
+      <div class="analytics-charts">
+        <div class="analytics-chart-wrap">
+          <canvas id="analyticsBarChart" height="180"></canvas>
+        </div>
+        <div id="deploymentImpactChartWrap" class="analytics-chart-wrap" hidden>
+          <canvas id="deploymentImpactChart" height="180"></canvas>
+        </div>
+      </div>
+      <div id="analyticsReportBody" class="analytics-report-body">
+        <p class="analytics-empty">Run the simulation, then generate a report to see bottlenecks, strengths, and suggestions.</p>
+      </div>
+    </section>
+
+    <!-- LLM decision layer: live status of the model driving pilgrim decisions,
+         plus the six-section after-action report built from the recorded
+         decision log. The report is also written to reports/ automatically the
+         moment the run reaches Hajj Complete. -->
+    <section class="panel analytics-panel llm-panel">
+      <div class="panel-header">
+        <h2>LLM Agent Intelligence</h2>
+        <p>Every pedestrian decision the language model made this run, and what those decisions did to risk.</p>
+      </div>
+      <div id="llmStatusBar" class="llm-status-bar">
+        <span class="llm-badge llm-badge-off">Checking model status…</span>
+      </div>
+      <button id="generateLlmReportButton" class="accent-btn" type="button">Generate LLM Simulation Report</button>
+      <div id="llmReportBody" class="analytics-report-body">
+        <p class="analytics-empty">Advance the simulation, then generate the report to see decision analysis, risk outcomes, agent performance, and improvement suggestions.</p>
+      </div>
+    </section>
+
+    <!-- Agent roster: searchable/filterable cards for individual pilgrim state. -->
+    <section class="panel list-panel">
+      <div class="panel-header">
+        <h2>Agent Roster</h2>
+        <p>Click an agent card to inspect profile, state, and memory in detail.</p>
+      </div>
+      <div class="roster-toolbar" aria-label="Agent roster controls">
+        <!-- Roster controls: search, filter, sort, and visible-count metadata. -->
+        <label class="toolbar-field">
+          Search
+          <input id="rosterSearchInput" type="search" placeholder="Pilgrim ID, nationality, or group">
+        </label>
+        <label class="toolbar-field">
+          Group
+          <select id="groupFilter">
+            <option value="all">All groups</option>
+          </select>
+        </label>
+        <label class="toolbar-field">
+          Health Profile
+          <select id="healthFilter">
+            <option value="all">All profiles</option>
+            <option value="stable">Stable profile</option>
+            <option value="needs_support">Needs support profile</option>
+            <option value="high_risk">High risk profile</option>
+          </select>
+        </label>
+        <label class="toolbar-field">
+          Risk Level
+          <select id="riskFilter">
+            <option value="all">All risk levels</option>
+            <option value="stable">Stable</option>
+            <option value="needs_support">Needs support</option>
+            <option value="high_risk">High risk</option>
+            <option value="panicking">Panicking</option>
+          </select>
+        </label>
+        <label class="toolbar-field">
+          Sort By
+          <select id="sortRosterSelect">
+            <option value="default">Default order</option>
+            <option value="stress_desc">Stress: High to low</option>
+            <option value="stress_asc">Stress: Low to high</option>
+            <option value="hydration_desc">Hydration: High to low</option>
+            <option value="hydration_asc">Hydration: Low to high</option>
+          </select>
+        </label>
+        <button id="applyRosterFilters" class="secondary-btn roster-btn" type="button">Filter</button>
+        <button id="applyRosterSort" class="primary-btn roster-btn" type="button">Sort</button>
+        <button id="clearRosterFilters" class="roster-reset-btn roster-btn" type="button">Clear</button>
+        <p id="rosterMeta" class="roster-meta">Showing 0 of 0 pilgrims</p>
+      </div>
+      <div id="agentGrid" class="agent-grid"></div>
+    </section>
+  </div>
+
+  <!-- Template cloned by app.js for every pilgrim card in the roster. -->
+  <template id="agentCardTemplate">
+    <article class="agent-card">
+      <div class="agent-card-top">
+        <div>
+          <p class="agent-id"></p>
+          <h3 class="agent-title"></h3>
+        </div>
+        <span class="status-pill"></span>
+      </div>
+      <div class="mini-stats"></div>
+      <div class="detail-grid"></div>
+    </article>
+  </template>
+
+  <!-- Slide-in detail panel opened when any pilgrim or support-unit marker is clicked. -->
+  <aside id="detailSidebar" class="detail-sidebar" aria-live="polite">
+    <div class="detail-sidebar-header">
+      <h3 id="detailSidebarTitle">Details</h3>
+      <button id="detailSidebarClose" class="detail-sidebar-close" type="button" aria-label="Close details">&times;</button>
+    </div>
+    <div id="detailSidebarBody" class="detail-sidebar-body"></div>
+  </aside>
+
+  <!-- External map/chart libraries followed by the dashboard controller script. -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
