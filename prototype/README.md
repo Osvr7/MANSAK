@@ -1,4 +1,4 @@
-# 🕋 HajjSim Agent Studio
+# 🕋 MANSAK Prototype
 
 ![Status](https://img.shields.io/badge/Status-Prototype-blue)
 ![Python](https://img.shields.io/badge/Backend-Python-green)
@@ -6,13 +6,13 @@
 
 > 📄 **Portfolio case study:** [osvr7.github.io/project.html?p=hajjsim](https://osvr7.github.io/project.html?p=hajjsim) · Artificial Intelligence (CS3081), Effat University, Spring 2026
 
-**HajjSim Agent Studio** is a predictive digital twin simulation platform utilizing Multi-Agent Swarm Intelligence to model pilgrim movement, stress, and crowd-risk conditions across Hajj locations. 
+The **MANSAK Prototype** is a predictive digital twin simulation platform utilizing Multi-Agent Swarm Intelligence to model pilgrim movement, stress, and crowd-risk conditions across Hajj locations. 
 
-Current crowd management is heavily reactive; HajjSim aims to make it **proactive**. By simulating the behavior of millions of pilgrims under varying environmental pressures and a rigid spatial-temporal ritual schedule, this system allows operators to anticipate bottlenecks, density waves, and panic cascades before they occur in the real world.
+Current crowd management is heavily reactive; MANSAK aims to make it **proactive**. By simulating the behavior of millions of pilgrims under varying environmental pressures and a rigid spatial-temporal ritual schedule, this system allows operators to anticipate bottlenecks, density waves, and panic cascades before they occur in the real world.
 
 ## 📸 Dashboard Preview
 
-![HajjSim Dashboard](assets/dashboard_map.png)
+![MANSAK Dashboard](assets/dashboard_map.png)
 
 ## ✨ Core Features
 * **4-Layer Agent Anatomy:** Pilgrim agents operate with distinct cognitive profiles: Static (DNA), Dynamic (Vitals), Memory, and a Behavior Engine (*Perceive → Decide → Act* loop).
@@ -33,8 +33,8 @@ Current crowd management is heavily reactive; HajjSim aims to make it **proactiv
 ## 🚀 Quick Start
 
 ```bash
-git clone https://github.com/Osvr7/HajjSim.git
-cd HajjSim
+git clone https://github.com/Osvr7/MANSAK.git
+cd MANSAK/prototype
 python app.py
 ```
 
@@ -503,7 +503,7 @@ Set `BUS_LOG=0` to silence it — a full run with a full fleet is a lot of outpu
 |---|---|
 | **Osama Abutaha** ([@Osvr7](https://github.com/Osvr7)) | First version of the engine and dashboard, map-driven UI and status icons, risk and status dynamics, ritual tick process and animation, intelligence layer, documentation |
 | **Ahmad Baabod** | LLM decision layer, agent vitals and travel load, demand-driven bus agents, refactoring and code documentation |
-| Joman Alsharbini | Team member · research paper co-author |
-| Sara Bin Shayhun | Team member · research paper co-author |
 
-Course: Artificial Intelligence (CS3081), Effat University · Instructor: Dr. Naila Marir
+All code in this folder was written by Osama Abutaha and Ahmad Baabod (see `git log`).
+
+**Origin:** first written in Spring 2026 for the Artificial Intelligence course (CS3081), Effat University, instructor Dr. Naila Marir, under the name HajjSim (https://github.com/Osvr7/HajjSim). Joman Alsharbini and Sara Bin Shayhun were members of that course team and co-authored its research paper.
