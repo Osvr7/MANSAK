@@ -37,10 +37,16 @@ MANSAK lets Hajj planners rehearse a complete operational plan before the season
 | `09 Pitch and Hackathon` | Pitch decks and videos, Future Invention (Hajj innovation camp) material |
 | `10 Logo and Branding` | MANSAK and Effat logos |
 | `11 Term Paper (IEEE)` | Term paper PDF |
+| `prototype` | The MANSAK prototype: Python engine and server, browser dashboard, data and documents (copied from Osvr7/HajjSim with its full commit history) |
 
-## Prior work
+## Prototype
 
-The proof-of-concept prototype **HajjSim Agent Studio** (https://github.com/Osvr7/HajjSim) predates Senior Project 1. It was built as the CS3081 Artificial Intelligence course project in Spring 2026 (instructor Dr. Naila Marir) by Osama Abutaha, Ahmad Baabod, Joman Alsharbini and Sara Bin Shayhun. Its code commits run from 21 April to 29 September 2026. Senior Project 1 added no code to it and ran it once, on 12 December 2026, as a demonstration.
+The `prototype` folder holds the MANSAK proof-of-concept prototype. It was copied from https://github.com/Osvr7/HajjSim with `git subtree`, so all 43 original commits are kept with their original dates and authors (`git log 634b3da^2`).
+
+- **Origin:** its first version was written in Spring 2026 for the CS3081 Artificial Intelligence course, taught by Dr. Naila Marir, by Osama Abutaha, Ahmad Baabod, Joman Alsharbini and Sara Bin Shayhun.
+- **Dates:** code commits run from 21 April to 29 September 2026. The commit of 24 October 2026 changed only the README.
+- **Senior Project 1:** no code was added. The prototype was run once, on 12 December 2026, as a demonstration (final report, Section 5.5).
+- **Run it:** `cd prototype && python app.py`, then open the address it prints.
 
 ## Not included
 
