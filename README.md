@@ -44,9 +44,9 @@ MANSAK lets Hajj planners rehearse a complete operational plan before the season
 The `prototype` folder holds the MANSAK prototype. It was copied from https://github.com/Osvr7/HajjSim with `git subtree`, so all 43 original commits are kept with their original dates and authors (`git log 634b3da^2`).
 
 - **Authors:** all code was written by Osama Abutaha and Ahmad Baabod.
-- **Origin:** its first version was written in Spring 2026 for the CS3081 Artificial Intelligence course, taught by Dr. Naila Marir, under the name HajjSim. Joman Alsharbini and Sara Bin Shayhun were members of that course team and co-authored its research paper.
-- **Dates:** code commits run from 21 April to 29 September 2026. The commit of 24 October 2026 changed only the README.
-- **Senior Project 1:** no code was added. The prototype was run once, on 12 December 2026, as a demonstration (final report, Section 5.5).
+- **First version (21–30 April 2026):** written for the CS3081 Artificial Intelligence course, taught by Dr. Naila Marir, under the name HajjSim. Joman Alsharbini and Sara Bin Shayhun were members of that course team and co-authored its research paper.
+- **Extended in Senior Project 1 (15–29 September 2026):** LLM decision layer for pilgrim agents with rule-based fallback, event-triggered decisions, demand-driven route-bound buses, handling of a failing LLM provider, automatic `.env` loading, code documentation and a feature backlog. The commit of 24 October 2026 changed only the README.
+- **Demonstration run:** 12 December 2026 (final report, Section 5.5).
 - **Run it:** `cd prototype && python app.py`, then open the address it prints.
 
 ## Not included
