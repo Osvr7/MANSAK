@@ -37,14 +37,14 @@ MANSAK lets Hajj planners rehearse a complete operational plan before the season
 | `09 Pitch and Hackathon` | Pitch decks and videos, Future Invention (Hajj innovation camp) material |
 | `10 Logo and Branding` | MANSAK and Effat logos |
 | `11 Term Paper (IEEE)` | Term paper PDF |
-| `prototype` | The MANSAK prototype: Python engine and server, browser dashboard, data and documents (copied from Osvr7/HajjSim with its full commit history) |
+| `prototype` | The MANSAK prototype: Python engine and server, browser dashboard, data and documents (with its full commit history) |
 
 ## Prototype
 
-The `prototype` folder holds the MANSAK prototype. It was copied from https://github.com/Osvr7/HajjSim with `git subtree`, so all 43 original commits are kept with their original dates and authors (`git log 634b3da^2`).
+The `prototype` folder holds the MANSAK prototype. It was added with `git subtree`, so all 43 original commits are kept with their original dates and authors (`git log 634b3da^2`).
 
 - **Authors:** all code was written by Osama Abutaha and Ahmad Baabod.
-- **First version (21–30 April 2026):** written for the CS3081 Artificial Intelligence course, taught by Dr. Naila Marir, under the name HajjSim. Joman Alsharbini and Sara Bin Shayhun were members of that course team and co-authored its research paper.
+- **First version (21–30 April 2026):** written for the CS3081 Artificial Intelligence course, taught by Dr. Naila Marir. Joman Alsharbini and Sara Bin Shayhun were members of that course team and co-authored its research paper.
 - **Extended in Senior Project 1 (15–29 September 2026):** LLM decision layer for pilgrim agents with rule-based fallback, event-triggered decisions, demand-driven route-bound buses, handling of a failing LLM provider, automatic `.env` loading, code documentation and a feature backlog. The commit of 24 October 2026 changed only the README.
 - **Demonstration run:** 12 December 2026 (final report, Section 5.5).
 - **Run it:** `cd prototype && python app.py`, then open the address it prints.

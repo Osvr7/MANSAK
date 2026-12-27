@@ -506,4 +506,4 @@ Set `BUS_LOG=0` to silence it — a full run with a full fleet is a lot of outpu
 
 All code in this folder was written by Osama Abutaha and Ahmad Baabod (see `git log`).
 
-**History:** the first version was written in April 2026 for the Artificial Intelligence course (CS3081), Effat University, instructor Dr. Naila Marir, under the name HajjSim (https://github.com/Osvr7/HajjSim). Joman Alsharbini and Sara Bin Shayhun were members of that course team and co-authored its research paper. In September 2026, in Senior Project 1, Osama and Ahmad extended it for MANSAK with the LLM decision layer, event-triggered decisions, demand-driven buses and provider-failure handling.
+**History:** the first version was written in April 2026 for the Artificial Intelligence course (CS3081), Effat University, instructor Dr. Naila Marir. Joman Alsharbini and Sara Bin Shayhun were members of that course team and co-authored its research paper. In September 2026, in Senior Project 1, Osama and Ahmad extended it for MANSAK with the LLM decision layer, event-triggered decisions, demand-driven buses and provider-failure handling.
