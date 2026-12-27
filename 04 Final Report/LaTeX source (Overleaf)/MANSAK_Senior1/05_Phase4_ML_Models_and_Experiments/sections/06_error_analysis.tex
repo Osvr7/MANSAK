@@ -1,0 +1,44 @@
+\chapter{Error Analysis}
+\label{ch:error}
+
+Error analysis means looking at the cases that go wrong and counting their causes, so that effort goes to the biggest one first \cite{Marir2026DL}. In MANSAK the ``errors'' are danger events and plan results that miss their limits.
+
+\section{What caused the danger events}
+\begin{table}[H]
+\centering
+\caption{Causes of danger events in E3 (529 pilgrims, 77 hours)}
+\label{tab:causes}
+\small
+\begin{tabularx}{\textwidth}{@{}YL{2.4cm}L{2.4cm}L{4.2cm}@{}}
+\tabhead \hd{Risk} & \hd{Events} & \hd{Share} & \hd{Verdict after action}\\
+Dehydration (in 37\,\textdegree C heat) & 365 & 100\% & 97\% reduced\\
+\rowcolor{lightnavy!45} Crowding, exhaustion, separation, heat alone & 0 & 0\% & --\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{What this tells us}
+\begin{enumerate}
+  \item \textbf{The biggest lever is water and rest, not buses.} Peak severity was almost the same in all bus plans (E2) because it was driven by dehydration on the 10th. The next improvement round should test water points and rest periods along the Mina--Jamarat route.
+  \item \textbf{Crowding never triggered an alert.} With a few hundred pilgrims, densities stay far below real Hajj levels. This is a limit of scale, not evidence that crowding is safe; larger runs (P3) and calibrated capacities are needed before crowding results can be trusted.
+  \item \textbf{One risk dominating may also mean the model is unbalanced.} If the hydration rate $r_H$ is too steep, dehydration will hide other risks. Calibrating $r_H$ against heat-stress evidence \cite{Zittis2025} and a sensitivity analysis of the weights $\beta_k$ (P4) will check this.
+  \item \textbf{Local fixes shift problems.} Plan B moved the longest queue to another route. Analysis must therefore look at the whole network, not only the route that was changed.
+\end{enumerate}
+
+\section{Orthogonalisation}
+Each problem found is mapped to one ``knob'' that fixes it without disturbing the others:
+\begin{table}[H]
+\centering
+\caption{Problems and the knob that addresses each}
+\label{tab:knobs}
+\small
+\begin{tabularx}{\textwidth}{@{}YY@{}}
+\tabhead \hd{Problem} & \hd{Knob}\\
+Long bus queues & Fleet size and departure times (plan)\\
+\rowcolor{lightnavy!45} High severity from dehydration & Water points and rest periods (plan); calibration of $r_H$ (model)\\
+Implausible pilgrim choices & Prompt, persona and feasible-action list (M1)\\
+\rowcolor{lightnavy!45} Slow or costly runs & Triggers, batching, surrogate model (M1, M6)\\
+Unrealistic densities & Population scale and capacity data (M3)\\
+\bottomrule
+\end{tabularx}
+\end{table}

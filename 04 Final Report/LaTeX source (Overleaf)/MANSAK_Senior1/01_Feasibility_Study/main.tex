@@ -1,0 +1,40 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MANSAK -- Feasibility Study
+%% Structure: project proposal elements (ProjectManager guide) combined with
+%% the TELOS feasibility areas (Technical, Economic, Legal, Operational,
+%% Schedule), plus market and data feasibility.
+%% Based on the feasibility study prepared by Ahmad Baabod and Osama Abutaha.
+%% Compiler: pdfLaTeX + BibTeX
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[a4paper,11pt,oneside]{report}
+\usepackage{mansak}
+\usepackage{cite}
+\usepackage{pgfgantt}
+\renewcommand{\docshorttitle}{Feasibility Study}
+\hypersetup{pdftitle={MANSAK Feasibility Study},pdfauthor={Ahmad Baabod, Osama Raed Abutaha}}
+\begin{document}
+\mansaktitlepage{Feasibility Study}{An AI-assisted multi-agent digital twin for rehearsing and improving the Hajj operational plan}{2.0}{23 November 2026}
+\pagenumbering{roman}
+\tableofcontents
+\listoftables
+\listoffigures
+\clearpage
+\pagenumbering{arabic}
+
+\input{sections/01_summary}
+\input{sections/02_background}
+\input{sections/03_solution}
+\input{sections/04_market}
+\input{sections/05_technical}
+\input{sections/06_data}
+\input{sections/07_operational}
+\input{sections/08_economic}
+\input{sections/09_legal}
+\input{sections/10_schedule}
+\input{sections/11_management}
+\input{sections/12_risks}
+\input{sections/13_conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

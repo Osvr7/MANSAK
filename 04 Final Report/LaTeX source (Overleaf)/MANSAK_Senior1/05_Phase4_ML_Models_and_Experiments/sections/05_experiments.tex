@@ -1,0 +1,101 @@
+\chapter{Experiments Done in Senior 1}
+\label{ch:experiments}
+
+\section{Experimental setup}
+All experiments ran on the Senior 1 prototype \cite{MANSAKDesc}. The world covered Makkah, Mina, Arafat, Muzdalifah and the Jamarat with capacity-limited bus routes between them. The language model was Google Gemini, used through its public API with a free allowance. Unless stated otherwise the temperature was 37\,\textdegree C and the original plan (A) was used. Table~\ref{tab:log} is the experiment log; the sections that follow report each experiment.
+
+\begin{table}[H]
+\centering
+\caption{Experiment log (Senior 1)}
+\label{tab:log}
+\small
+\begin{tabularx}{\textwidth}{@{}L{0.9cm}L{3.6cm}YL{4.2cm}@{}}
+\tabhead \hd{ID} & \hd{Question} & \hd{Setup} & \hd{Main result}\\
+E1 & Can MANSAK rehearse the full Hajj? & 303 pilgrims, 10 nationalities, 21 half-day steps, plan A & Peak severity 69.4 on the 10th; 91.6\% rituals completed\\
+\rowcolor{lightnavy!45} E2 & Do plan changes measurably help? & Plans A--E, same pilgrims and seed, 1-hour steps & Plan C: waiting $-72\%$, longest queue $-67\%$\\
+E3 & Does it scale and endure? & 529 pilgrims, 1-hour steps, 77 simulated hours & $\approx$20,000 decisions; 365 danger events, 97\% reduced\\
+\rowcolor{lightnavy!45} E4 & Does batching cut latency? & 12 AI pilgrims, batched vs one-by-one & 1.86\,s vs $\approx$20\,s per step\\
+E5 & Do triggers cut AI cost? & 43 pilgrims, triggers vs every step & AI decisions $\approx$900 $\rightarrow$ $\approx$610 ($\approx-32\%$)\\
+\rowcolor{lightnavy!45} E6 & Is the run robust to AI failure? & AI allowance ran out mid-run (E3) & Rules took over; run completed; no bus left its route\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{E1 -- Full Hajj rehearsal}
+303 virtual pilgrims from ten nationalities lived through the full timetable, 10.5 simulated days in 21 half-day steps. The severity index stayed at zero on arrival and on the 8th, rose to about 25 on the Day of Arafah, held at 40 through the night at Muzdalifah and peaked at 69.4 on the 10th of Dhul-Hijjah (Figure~\ref{fig:sev}). Average hydration fell from 92 to 22, and at the peak 297 of 303 pilgrims (98\%) were in the high-risk band, while average stress stayed below 30. The first transport bottleneck appeared on the 9th, with 108 pilgrims waiting for buses from Mina to Arafat. 91.6\% of ritual steps were completed.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/severity_hydration.png}
+\caption{E1: crowd severity index and average hydration across the full Hajj (303 pilgrims, plan A)}
+\label{fig:sev}
+\end{figure}
+
+\textbf{Finding.} The hidden danger was thirst and tiredness, not panic. This is exactly the kind of insight that a crowd-only model, which tracks movement but not physical state, would miss.
+
+\section{E2 -- Plan comparison on the same population}
+Five plan versions were run with the same pilgrims and seed, using one-hour steps, so total waiting is counted in pilgrim-hours (Table~\ref{tab:plans}, Figure~\ref{fig:plans}).
+
+\begin{table}[H]
+\centering
+\caption{E2: five plan versions on the same virtual Hajj}
+\label{tab:plans}
+\small
+\begin{tabularx}{\textwidth}{@{}YL{1.4cm}L{1.9cm}L{1.7cm}L{1.8cm}L{1.6cm}@{}}
+\tabhead \hd{Plan} & \hd{Buses} & \hd{Longest queue} & \hd{Total wait (pilgrim-h)} & \hd{Peak severity} & \hd{Rituals}\\
+A. Original plan & 9 & 108 & 294 & 69.4 & 91.6\%\\
+\rowcolor{lightnavy!45} B. More buses on the 2 busiest routes & 13 & 113 & 179 & 69.5 & 91.5\%\\
+C. Almost double the fleet (9 $\rightarrow$ 17 buses) & 17 & 36 & 82 & 69.4 & 91.5\%\\
+\rowcolor{lightnavy!45} D. All groups leave at once & 9 & 143 & 524 & 69.8 & 95.0\%\\
+E. Groups leave 3 hours apart & 9 & 103 & 188 & 66.5 & 89.4\%\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/plan_comparison.png}
+\caption{E2: total bus waiting and longest queue for plans A--E (plan C highlighted)}
+\label{fig:plans}
+\end{figure}
+
+\textbf{Findings.}
+\begin{itemize}
+  \item Almost doubling the fleet from 9 to 17 buses (C) cut total waiting by 72\% and the longest queue by 67\%.
+  \item Adding buses only on the two busiest routes (B) cut waiting by 39\% but did not shorten the longest queue: the queue moved to another route. Local fixes can shift a problem instead of solving it, which is why the whole plan must be tested together.
+  \item Sending all groups at once (D) raised completion to 95.0\% but nearly doubled waiting; spacing groups three hours apart (E) gave the lowest peak severity (66.5) but reduced completion to 89.4\%. The objectives conflict, which motivates multi-objective search (M7).
+  \item Peak severity hardly changed with buses (69.4--69.8), because it was driven by dehydration on the 10th (Chapter~\ref{ch:error}).
+\end{itemize}
+
+\section{Applying the evaluation metric}
+\label{sec:apply}
+Table~\ref{tab:apply} applies the metric of Chapter~\ref{ch:data} to E2. Plan C has the lowest waiting and meets every satisficing limit, so it is the recommended version from this round. Plan E has the best severity but fails the completion limit; plan D fails on severity.
+
+\begin{table}[H]
+\centering
+\caption{Ranking of plans A--E with one optimising and two satisficing metrics}
+\label{tab:apply}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}L{2.6cm}L{3.6cm}L{3.0cm}Y@{}}
+\tabhead \hd{Plan} & \hd{Total wait} & \hd{Severity $\le$ 69.4?} & \hd{Rituals $\ge$ 90\%?} & \hd{Rank}\\
+C. 17 buses & 82 & Yes & Yes & \textbf{1}\\
+\rowcolor{lightnavy!45} B. +buses 2 routes & 179 & No (69.5) & Yes & --\\
+A. Original & 294 & Yes (baseline) & Yes & 2\\
+\rowcolor{lightnavy!45} E. 3 h apart & 188 & Yes & No (89.4\%) & --\\
+D. All at once & 524 & No (69.8) & Yes & --\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Plan B misses the severity limit only by 0.1, which is within run-to-run noise; Senior 2 will repeat each plan over several seeds and use the mean and spread before applying the limits (Experiment P2).
+
+\section{E3 -- Scale and endurance}
+A run with 529 pilgrims and one-hour steps covered 77 simulated hours and about 20,000 decisions. It opened 365 danger alerts, all linked to dehydration in 37\,\textdegree C heat; after the pilgrims acted (drank, rested or moved to shade), 97\% of the alerts closed with the verdict \emph{reduced}.
+
+\section{E4 -- Batching}
+With 12 AI-driven pilgrims, sending all decisions in one request took 1.86\,s per step, against about 20\,s when each pilgrim asked separately, roughly a tenfold speed-up.
+
+\section{E5 -- Event-triggered reasoning}
+With 43 pilgrims, asking the model only on triggers reduced the number of AI decisions (pilgrim queries sent to the model) from about 900 to about 610 (about 32\% fewer) over the same run. Because the queries of one step are batched, the number of API calls is much smaller still: at most one per step.
+
+\section{E6 -- Robustness to AI failure and invalid actions}
+During E3 the free AI allowance ran out. The rule fallback (M2) took over and the run completed without interruption. Because every answer is checked against the feasible-action list, no bus ever left its route and no infeasible action was executed.

@@ -1,0 +1,45 @@
+\chapter{Schedule Feasibility}
+\label{ch:schedule}
+\verdict{Achievable in about eight months (November 2026 to June 2027), provided development stays focused on the main objectives.}
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{%
+\begin{ganttchart}[hgrid, vgrid, x unit=1.55cm, y unit chart=0.62cm, time slot format=isodate-yearmonth, time slot unit=month,
+  bar/.append style={fill=effatnavy, draw=effatnavy}, bar label font=\sffamily\small,
+  group/.append style={fill=mansakgold, draw=mansakgold}, milestone/.append style={fill=mansakgold, draw=mansakgold},
+  title/.append style={fill=lightnavy, draw=effatnavy}, title label font=\sffamily\small\bfseries]{2026-11}{2027-06}
+\gantttitlecalendar{year, month=shortname} \\
+\ganttgroup{Senior 1}{2026-11}{2026-12} \\
+\ganttbar{1. Prototype review}{2026-11}{2026-11} \\
+\ganttbar{Documents: feasibility, SRS, design, paper}{2026-11}{2026-12} \\
+\ganttmilestone{Senior 1 submission}{2026-12} \\
+\ganttgroup{Senior 2}{2027-01}{2027-06} \\
+\ganttbar{2. Simulation development}{2027-01}{2027-02} \\
+\ganttbar{3. Agent development}{2027-01}{2027-03} \\
+\ganttbar{4. Mathematical modelling}{2027-02}{2027-03} \\
+\ganttbar{5. Risk detection}{2027-03}{2027-04} \\
+\ganttbar{6. Reporting}{2027-04}{2027-04} \\
+\ganttbar{Automatic plan search}{2027-03}{2027-05} \\
+\ganttbar{7. Validation and testing}{2027-04}{2027-05} \\
+\ganttbar{8. Evaluation and final report}{2027-05}{2027-06} \\
+\ganttmilestone{Final submission}{2027-06}
+\end{ganttchart}}
+\caption{Project schedule (stages from the original feasibility plan; dates per month)}\label{fig:gantt}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Development stages}\label{tab:stages}
+\begin{tabularx}{\linewidth}{@{}L{3.4cm}Y Y@{}}
+\toprule
+\textbf{Stage} & \textbf{Main activities} & \textbf{Expected outcome}\\\midrule
+1. Prototype review & Review the 303- and 529-pilgrim results, identify limitations & Documented baseline\\
+2. Simulation development & Environment, ritual timetable, configurable steps & Complete timetable simulation\\
+3. Agent development & Five agent types and the analysis agent & Better interaction and analysis\\
+4. Mathematical modelling & Movement, density, body and environment equations & Reliable measurements\\
+5. Risk detection & Crowding, heat, dehydration, exhaustion, separation & Complete risk analysis\\
+6. Reporting & Six-part report and recommendations & Improved reporting\\
+7. Validation and testing & Hazard scenarios, comparison with published data & Evidence of reliability\\
+8. Evaluation & Performance, scalability, limitations & Final evaluation\\
+\bottomrule
+\end{tabularx}
+\end{table}

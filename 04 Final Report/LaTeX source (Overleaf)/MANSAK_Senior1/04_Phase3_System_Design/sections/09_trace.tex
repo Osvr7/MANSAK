@@ -1,0 +1,23 @@
+\chapter{Design Traceability}
+\label{ch:trace}
+\begin{table}[H]\centering\small
+\caption{Traceability from design views to use cases and requirements}\label{tab:designtrace}
+\begin{tabularx}{\linewidth}{@{}L{4.6cm}L{3.2cm}Y@{}}
+\toprule
+\textbf{Design element} & \textbf{Use cases} & \textbf{Requirements}\\\midrule
+Context diagram & all & Interfaces (SRS Chapter 3)\\
+Use case diagrams A and B & UC-01 -- UC-16 & FR-01 -- FR-60\\
+Sequence 1: run and monitor & UC-04, UC-05 & FR-25 -- FR-29, FR-48 -- FR-52\\
+Sequence 2: decision step & UC-04 & FR-08 -- FR-12, NFR-01, NFR-03\\
+Sequence 3: hazard and alert & UC-06, UC-07 & FR-27, FR-32 -- FR-35, FR-14 -- FR-16\\
+Sequence 4: report, revise, compare & UC-08 -- UC-10 & FR-36 -- FR-42\\
+DFD level 1 and level 2 & UC-01 -- UC-11 & FR-01 -- FR-47\\
+Class diagram & all & FR-01 -- FR-47, NFR-05, NFR-12, NFR-17\\
+ER diagram & UC-01 -- UC-14 & FR-42, FR-55, FR-56, FR-58, NFR-08, NFR-16\\
+UI mock-ups & UC-01, UC-04 -- UC-10, UC-13 & FR-48 -- FR-58, NFR-10, NFR-11, NFR-19\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{Review}
+This design is submitted for review by the supervisors, \supervisor{} and \cosupervisor{}. Comments will be recorded in the project backlog and reflected in version 1.1.

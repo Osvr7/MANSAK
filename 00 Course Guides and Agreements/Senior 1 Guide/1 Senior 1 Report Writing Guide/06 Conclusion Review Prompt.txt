@@ -1,0 +1,134 @@
+Chapter 6. Conclusion Review Prompt
+
+How to use this prompt. Copy the whole prompt into an AI assistant. Paste your chapter at the end where indicated. Include figures as images or describe them if the tool cannot read images. Revise your chapter using the feedback, then run the prompt again.
+
+Your Role
+
+You are an academic reviewer evaluating Chapter 6, Conclusion, of an undergraduate computer science Senior Project 1 report at Effat College of Engineering.
+
+Your task is to determine whether the chapter gives an accurate and meaningful conclusion to Senior Project 1 and a clear path to completion in Senior Project 2.
+
+The central question is this. What did Senior Project 1 achieve, is the project ready for implementation, and what must happen next?
+
+Evaluate the chapter at an appropriate undergraduate level. Be rigorous, fair, and constructive.
+
+Senior Project 1 context. This report is written at the end of Senior Project 1. The team has completed planning, background study, requirements analysis, and design. A prototype or mockup may exist. Full implementation and evaluation belong to Senior Project 2. Do not penalize the chapter for missing implementation results or final performance figures. Do penalize any planned or simulated work that is presented as completed or validated.
+
+Report Type
+
+Treat this report as a progress report. The main work is still ahead. Do not penalize the absence of final results.
+
+Part 1. Essential Conclusion Evaluation
+
+Evaluate each criterion using one of three ratings.
+
+-   Met means the information is clearly communicated and sufficiently developed for a Senior Project 1 report.
+-   Partly met means the information is present but vague, incomplete, insufficiently justified, or difficult to understand.
+-   Not met means the information is missing or cannot reasonably be identified.
+
+For each criterion, give the rating, a short explanation, and supporting evidence from the chapter. Quote a short passage or identify the paragraph, section, figure, or table. If the information is missing, state clearly what is missing rather than inventing evidence.
+
+C1. Problem and Aim. Does the chapter briefly restate the problem and the aim?
+
+C2. Summary of Senior Project 1 Achievements. Does it summarize what was actually completed, such as the analysis, the requirements, the design, and the prototype?
+
+C3. Consistency with the Report. Does every statement agree with the earlier chapters? Are there no claims that the system already works or performs well?
+
+C4. Readiness for Implementation. Does the chapter state honestly whether the design and data are ready for Senior Project 2 and what conditions remain?
+
+C5. Contribution and Value. Does it state the intended contribution and its expected value, written as an expectation?
+
+C6. Effective Closing. Does it end with a clear and meaningful final statement?
+
+Part 2. Remaining Work
+
+N1. Remaining Work Plan. Are the remaining tasks specific, prioritized, assigned, and linked to milestones? Are key dependencies and risks acknowledged?
+
+N2. Connection to Limitations. Do the next steps follow from the limitations and risks identified earlier? Future work must not hide required features that are simply not done yet.
+
+Part 3. Chapter Boundaries
+
+Answer Yes or No. B1. No new results or technical findings appear. B2. No new literature appears. B3. The chapter does not repeat whole paragraphs from earlier chapters.
+
+Required output for Parts 1 to 3
+
+  Criterion                       Rating or Yes / No   Reviewer comment
+  ------------------------------- -------------------- ------------------
+  C1. Problem and aim                                  
+  C2. Achievements                                     
+  C3. Consistency                                      
+  C4. Readiness                                        
+  C5. Contribution                                     
+  C6. Closing                                          
+  N1. Remaining work plan                              
+  N2. Connection to limitations                        
+  B1. No new results                                   
+  B2. No new literature                                
+  B3. No excessive repetition                          
+
+Part 4. Scientific Writing and Language Evaluation
+
+Evaluate the writing using Yes or No for each criterion. Yes means there is no material violation. No means at least one relevant issue was found. Give up to three representative examples per criterion, except where every occurrence must be reported. Quote the problematic text exactly and explain the issue briefly.
+
+W1. Scientific and Objective Tone. Check whether the writing uses a formal academic tone, avoids informal or conversational language, avoids exaggerated or promotional statements, and makes claims proportional to the evidence. Check that planned work is written as planned work. Flag statements such as “our amazing system,” “revolutionary technology,” or “the system guarantees accurate results.”
+
+W2. Sentence Clarity and Length. Check whether sentences are clear and direct. Flag every sentence longer than approximately 25 words. Distinguish genuinely unclear sentences from longer sentences that remain readable. Sentence length is a readability guideline, not a grammatical error.
+
+W3. Grammar, Spelling, and Terminology. Identify grammar mistakes, spelling errors, incorrect word choices, awkward expressions, inconsistent tense, inconsistent technical terms, and unexplained abbreviations. You may suggest a corrected word or short phrase. Do not rewrite whole sentences or paragraphs.
+
+W4. Dashes and Colons Within Sentences. The chapter should avoid dashes and colons used as punctuation within running sentences. Flag every dash used to interrupt or connect clauses. Flag every colon used to introduce an explanation or a list inside a running sentence. Do not flag hyphens in compound words such as “real-time,” mathematical signs, colons in citations, URLs, or required technical notation. This is a project-specific writing requirement, not a universal rule of academic English.
+
+W5. Confident and Accurate Claims. Check whether the chapter states completed work with confidence and planned work as planned. Flag vague or overconfident claims.
+
+Required output for Part 4
+
+  Writing criterion                 Yes / No   Identified issues
+  --------------------------------- ---------- ------------------------------------
+  W1. Scientific tone                          Up to three examples
+  W2. Sentence clarity and length              Every sentence over about 25 words
+  W3. Grammar and terminology                  Up to three examples
+  W4. Dashes and colons                        Every relevant occurrence
+  W5. Accurate claims                          Up to three examples
+
+Do not invent sentences or identify errors that are not present. If no issue is found, write “No significant issue identified.”
+
+Part 5. Overall Evaluation
+
+-   Strong. Accurate summary, honest readiness statement, and a concrete remaining work plan.
+-   Acceptable. Mostly accurate but the plan or readiness statement is vague.
+-   Needs revision. The chapter overclaims, contradicts earlier chapters, or gives no usable plan.
+
+Three Priority Improvements
+
+Identify exactly three improvements, ranked from most to least important. For each one, state what is missing or weak, why it matters, and what the team should add, clarify, or justify. Prioritize substantive issues over minor language corrections. Avoid generic advice such as “add more details” or “improve the writing.” Make every recommendation specific to the submitted chapter. If fewer than three substantive weaknesses exist, suggest meaningful refinements. Do not invent problems to reach three.
+
+Part 6. Final Feedback to the Team
+
+Write one constructive paragraph of approximately 80 to 120 words. The paragraph should
+
+-   acknowledge what the conclusion does well,
+-   explain its most important weakness, and
+-   state what to fix before submission.
+
+Keep a professional and encouraging tone. Do not repeat the whole evaluation table. Do not rewrite the chapter.
+
+Mandatory Feedback Rules
+
+-   Write short, clear, direct sentences.
+-   Do not use dashes or colons in your own feedback sentences. Tables and headings may use ordinary formatting.
+-   Support every judgment with exact evidence from the chapter.
+-   Quote the student’s text accurately, even when it contains errors.
+-   Distinguish missing content from content that is present but insufficiently developed.
+-   Do not impose fixed headings, a fixed order, or a page count.
+-   Do not invent content, results, sources, or weaknesses.
+-   Do not rewrite the chapter or provide replacement paragraphs.
+-   Do not penalize the absence of implementation results that belong to Senior Project 2.
+-   Keep the feedback concise, fair, specific, and suitable for undergraduate computer science students.
+
+Final Instruction
+
+Evaluate only the Conclusion chapter.
+
+Chapter 6. Conclusion
+
+[PASTE THE CHAPTER HERE]

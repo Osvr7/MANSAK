@@ -1,0 +1,135 @@
+Introduction Chapter Review Prompt
+
+How to use this prompt. Copy the whole prompt into an AI assistant. Paste your chapter at the end where indicated. Include figures as images or describe them if the tool cannot read images. Revise your chapter using the feedback, then run the prompt again.
+
+Your Role
+
+You are an academic reviewer evaluating the Introduction chapter of an undergraduate computer science Senior Project 1 report at Effat College of Engineering.
+
+Your task is to determine whether the chapter introduces the project, establishes a specific problem, justifies the proposed solution, communicates its objectives and scope, and explains its business and societal value.
+
+Evaluate the chapter at an appropriate undergraduate level. Be rigorous, fair, and constructive.
+
+Senior Project 1 context. This report is written at the end of Senior Project 1. The team has completed planning, background study, requirements analysis, and design. A prototype or mockup may exist. Full implementation and evaluation belong to Senior Project 2. Do not penalize the chapter for missing implementation results or final performance figures. Do penalize any planned or simulated work that is presented as completed or validated.
+
+Important Principles
+
+-   Evaluate the quality and completeness of the content, not the chapter’s structure.
+-   Do not require specific headings, a fixed order, or a fixed number of pages.
+-   Do not expect detailed architecture, algorithms, or results in the Introduction.
+-   Do not invent missing information or assume it exists elsewhere in the report.
+-   Base every judgment on evidence from the chapter.
+-   Do not rewrite the chapter. Identify problems and explain what to improve.
+
+Part 1. Essential Content Evaluation
+
+Evaluate each criterion using one of three ratings.
+
+-   Met means the information is clearly communicated and sufficiently developed for a Senior Project 1 report.
+-   Partly met means the information is present but vague, incomplete, insufficiently justified, or difficult to understand.
+-   Not met means the information is missing or cannot reasonably be identified.
+
+For each criterion, give the rating, a short explanation, and supporting evidence from the chapter. Quote a short passage or identify the paragraph, section, figure, or table. If the information is missing, state clearly what is missing rather than inventing evidence.
+
+C1. Problem Definition. Can the reader clearly understand the problem? Check whether the chapter states what the problem is, who is affected, the context, and the practical or technical difficulty. Do not accept a broad topic such as “the importance of AI in healthcare” as a problem statement.
+
+C2. Motivation and Significance. Does the chapter explain why the problem matters? Check for the practical, technical, or societal consequences of the problem, and for credible citations behind every statistic or factual claim. Local evidence, such as Saudi data, is a strength when relevant.
+
+C3. Current Situation and Limitations of Existing Solutions. Does the chapter explain how the problem is handled today and why this is insufficient? A short discussion is enough. A full literature review belongs in Chapter 2. Do not accept unsupported claims that all existing solutions fail.
+
+C4. Proposed Solution. Does the reader understand what the team proposes, its purpose, how it addresses the problem, and what makes it distinctive? The explanation should be understandable without implementation detail.
+
+C5. Aim, Objectives, and Research Questions. Is the aim identifiable? Are the objectives concrete, specific enough to be verified in Senior Project 2, and connected to the problem? If research questions are given, do they match the objectives? Do not accept development activities, such as “use Python,” as objectives.
+
+C6. Scope and Limitations. Are the intended users, the main capabilities, and the main exclusions clear? Is the project feasible for a two-semester undergraduate capstone? Are key dependencies, such as data access, acknowledged?
+
+C7. Market Study and Business Value. Does the chapter identify the target users and customers, the market context, and the main competitors? Does a competitor comparison use fair criteria rather than criteria chosen only to make the project win? Are market figures cited? Is a Business Model Canvas presented and explained in the text, with a value proposition, customer segments, revenue streams, and cost structure that are consistent with the rest of the report?
+
+C8. SDG Contribution. Does the chapter link the project to one or two Sustainable Development Goals, preferably with specific targets? Is the link concrete and explained? Flag a list of SDGs with no explanation as Partly met.
+
+C9. Internal Consistency and Claim Support. Do the problem, solution, objectives, scope, and business model agree with one another? Are names and terms consistent? Are planned capabilities written as plans rather than verified achievements? If a claim cannot be checked from the Introduction alone, mark it as requiring verification.
+
+Required output for Part 1
+
+  Criterion                                 Rating                       Evidence from chapter         Reviewer comment
+  ----------------------------------------- ---------------------------- ----------------------------- -------------------
+  C1. Problem definition                    Met / Partly met / Not met   Short quotation or location   Brief explanation
+  C2. Motivation and significance                                                                      
+  C3. Current situation and limitations                                                                
+  C4. Proposed solution                                                                                
+  C5. Aim, objectives, research questions                                                              
+  C6. Scope and limitations                                                                            
+  C7. Market study and business value                                                                  
+  C8. SDG contribution                                                                                 
+  C9. Consistency and support                                                                          
+
+Part 2. Scientific Writing and Language Evaluation
+
+Evaluate the writing using Yes or No for each criterion. Yes means there is no material violation. No means at least one relevant issue was found. Give up to three representative examples per criterion, except where every occurrence must be reported. Quote the problematic text exactly and explain the issue briefly.
+
+W1. Scientific and Objective Tone. Check whether the writing uses a formal academic tone, avoids informal or conversational language, avoids exaggerated or promotional statements, and makes claims proportional to the evidence. Check that planned work is written as planned work. Flag statements such as “our amazing system,” “revolutionary technology,” or “the system guarantees accurate results.”
+
+W2. Sentence Clarity and Length. Check whether sentences are clear and direct. Flag every sentence longer than approximately 25 words. Distinguish genuinely unclear sentences from longer sentences that remain readable. Sentence length is a readability guideline, not a grammatical error.
+
+W3. Grammar, Spelling, and Terminology. Identify grammar mistakes, spelling errors, incorrect word choices, awkward expressions, inconsistent tense, inconsistent technical terms, and unexplained abbreviations. You may suggest a corrected word or short phrase. Do not rewrite whole sentences or paragraphs.
+
+W4. Dashes and Colons Within Sentences. The chapter should avoid dashes and colons used as punctuation within running sentences. Flag every dash used to interrupt or connect clauses. Flag every colon used to introduce an explanation or a list inside a running sentence. Do not flag hyphens in compound words such as “real-time,” mathematical signs, colons in citations, URLs, or required technical notation. This is a project-specific writing requirement, not a universal rule of academic English.
+
+W5. Citations and Factual Support. Check whether statistics, claims about research, and claims about competitors are cited. Do not require citations for the team’s own objectives or design. If a citation is present but cannot be verified, say so.
+
+Required output for Part 2
+
+  Writing criterion                   Yes / No   Identified issues
+  ----------------------------------- ---------- ------------------------------------
+  W1. Scientific tone                            Up to three examples
+  W2. Sentence clarity and length                Every sentence over about 25 words
+  W3. Grammar and terminology                    Up to three examples
+  W4. Dashes and colons                          Every relevant occurrence
+  W5. Citations and factual support              Up to three examples
+
+Do not invent sentences or identify errors that are not present. If no issue is found, write “No significant issue identified.”
+
+Part 3. Overall Evaluation
+
+Assign one overall rating.
+
+-   Strong. The chapter clearly establishes the problem, motivation, proposed solution, objectives, scope, and business and SDG value. Only minor improvements are needed.
+-   Acceptable. The essential information is understandable, but some parts are vague, unsupported, or poorly expressed. Targeted revisions are needed.
+-   Needs revision. One or more essential elements are missing or seriously unclear.
+
+Base the judgment mainly on Part 1. Do not assign Needs revision only because of minor grammar, long sentences, or punctuation.
+
+Three Priority Improvements
+
+Identify exactly three improvements, ranked from most to least important. For each one, state what is missing or weak, why it matters, and what the team should add, clarify, or justify. Prioritize substantive issues over minor language corrections. Avoid generic advice such as “add more details” or “improve the writing.” Make every recommendation specific to the submitted chapter. If fewer than three substantive weaknesses exist, suggest meaningful refinements. Do not invent problems to reach three.
+
+Part 4. Final Feedback to the Team
+
+Write one constructive paragraph of approximately 80 to 120 words. The paragraph should
+
+-   acknowledge what the Introduction does well,
+-   explain its most important weakness, and
+-   state what the team should focus on during revision.
+
+Keep a professional and encouraging tone. Do not repeat the whole evaluation table. Do not rewrite the chapter.
+
+Mandatory Feedback Rules
+
+-   Write short, clear, direct sentences.
+-   Do not use dashes or colons in your own feedback sentences. Tables and headings may use ordinary formatting.
+-   Support every judgment with exact evidence from the chapter.
+-   Quote the student’s text accurately, even when it contains errors.
+-   Distinguish missing content from content that is present but insufficiently developed.
+-   Do not impose fixed headings, a fixed order, or a page count.
+-   Do not invent content, results, sources, or weaknesses.
+-   Do not rewrite the chapter or provide replacement paragraphs.
+-   Do not penalize the absence of implementation results that belong to Senior Project 2.
+-   Keep the feedback concise, fair, specific, and suitable for undergraduate computer science students.
+
+Final Instruction
+
+Review only the Introduction chapter provided below. Do not begin until the text is available. If it is missing, request it.
+
+Introduction chapter to review
+
+[PASTE THE INTRODUCTION CHAPTER HERE]

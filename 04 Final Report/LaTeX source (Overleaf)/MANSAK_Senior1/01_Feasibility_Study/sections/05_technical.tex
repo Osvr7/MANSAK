@@ -1,0 +1,62 @@
+\chapter{Technical Feasibility}
+\label{ch:technical}
+\verdict{Technically feasible. Scalability, validation and model accuracy are the main challenges.}
+
+\section{Technical Basis of Each Component}
+\begin{table}[H]\centering\small
+\caption{Technical components and their foundations}\label{tab:techcomp}
+\begin{tabularx}{\linewidth}{@{}L{3.3cm}L{3.6cm}L{1.9cm}Y@{}}
+\toprule
+\textbf{Component} & \textbf{Foundation} & \textbf{Confidence} & \textbf{Main concern}\\\midrule
+Crowd and density simulation & Yaagoubi et al. \cite{Yaagoubi2023}; Mahmood et al. \cite{Mahmood2017}; social force \cite{HelbingMolnar1995} & High & Calibration to real Hajj sites\\
+Bus and transport simulation & Owaidah et al. \cite{Owaidah2023} & High & Realistic schedules and data\\
+Pilgrim profiles and behaviour & Generative agents \cite{Park2023}; GATSim \cite{Liu2025GATSim} & Medium--high & Realistic individual behaviour\\
+AI-assisted decisions & Park et al. \cite{Park2023}; AgentSociety \cite{Piao2025AgentSociety} & Medium & Cost and reliability of decisions\\
+Mathematical and physics models & Pedestrian dynamics research \cite{Helbing2007,Moussaid2011} & High & Parameters and calibration\\
+Heat and health modelling & Zittis et al. \cite{Zittis2025} & Medium & Individual physical conditions\\
+Planning and analysis agent & LLM-assisted analysis & Medium & Reliability of recommendations\\
+Automatic plan optimisation & Felemban et al. \cite{Felemban2019}; Mahmood et al. \cite{Mahmood2017}; NSGA-II \cite{Deb2002NSGA2} & Senior 2 & Evaluating many plans efficiently\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Hybrid Decision Architecture}
+\begin{table}[H]\centering\small
+\caption{Which method does what}\label{tab:hybrid}
+\begin{tabularx}{\linewidth}{@{}L{3.4cm}Y@{}}
+\toprule
+\textbf{Method} & \textbf{Responsibility}\\\midrule
+Large language model & Context-aware choice among feasible actions; plain-language reasons; writing report findings from measured evidence.\\
+Rule-based system & Constraints, operational procedures (bus boarding, staff modes) and the fallback decision.\\
+Mathematical models & Density against capacity, heat, hydration, fatigue, danger score, severity index.\\
+Physics-based models & Walking movement, travel time and, in dense hotspots, force-based crowd interaction.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Scalability}
+Simulating millions of pilgrims with an AI call for every pilgrim at every step would be expensive and slow. MANSAK therefore (i) handles routine actions by rules and equations, (ii) asks the AI only when a pilgrim's situation changes, (iii) sends all deciding pilgrims in one batched request, and (iv) lets the analysis agent evaluate collected results instead of calling the AI per pilgrim. Prototype measurements support this design: with 12 AI-driven pilgrims each step took 1.86\,s, against about 20\,s if decided one by one, and event-triggered reasoning cut AI decisions for a full Hajj from about 900 to about 610 for 43 pilgrims \cite{MANSAKDesc}.
+
+\section{Prototype Evidence}
+\begin{itemize}
+  \item Full Hajj rehearsal: 303 virtual pilgrims from ten nationalities, 10.5 simulated days in 21 half-day steps at 37\,\textdegree C; 91.6\% of ritual steps completed; peak severity 69.4 on the 10th of Dhul-Hijjah.
+  \item Plan comparison: five plan versions on the same virtual pilgrims (Table~\ref{tab:plans}).
+  \item Larger run: 529 virtual pilgrims, 77 simulated hours, about 20,000 individual decisions, 365 danger events, 97\% reduced after the pilgrims acted; the run continued on rules when the AI allowance ran out.
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Five versions of the operational plan tested on the same virtual Hajj, one-hour steps; total waiting in pilgrim-hours \cite{MANSAKDesc}}\label{tab:plans}
+\setlength{\tabcolsep}{5pt}\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Plan} & \textbf{Buses} & \textbf{Longest queue} & \textbf{Total waiting} & \textbf{Peak severity} & \textbf{Rituals done}\\\midrule
+A. Original (groups 90 min apart) & 9 & 108 & 294 & 69.4 & 91.6\%\\
+B. Extra buses on two busiest routes & 13 & 113 & 179 & 69.5 & 91.5\%\\
+C. Almost double the fleet (17 buses) & 17 & 36 & 82 & 69.4 & 91.5\%\\
+D. All groups leave at the same time & 9 & 143 & 524 & 69.8 & 95.0\%\\
+E. Groups leave 3 hours apart & 9 & 103 & 188 & 66.5 & 89.4\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Technical Limitations}
+Limited access to official data; computing requirements for larger runs; the difficulty of modelling human physical and emotional behaviour; the need to validate the equations and parameters; the reliability of AI decisions and recommendations; and the complexity of coordinating five agent types with the analysis agent. All are addressed by staged development, testing and validation (Chapter~\ref{ch:schedule}).

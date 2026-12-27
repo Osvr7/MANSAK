@@ -1,0 +1,28 @@
+\chapter{Executive Summary}
+\label{ch:summary}
+
+\textbf{MANSAK} is an AI-assisted multi-agent digital twin that rehearses the complete Hajj operational plan before the season. A planner gives MANSAK the plan (group schedules, routes, buses and staff posts for each ritual day); MANSAK runs it in a virtual Hajj with five operational agent types (pilgrims, buses, police, marshals and ambulances), detects where and why crowding, heat, dehydration, exhaustion and group separation would appear, writes a six-part report with evidence-based recommendations, and supports a test--improve--retest loop until the plan stops improving.
+
+\textbf{The problem.} More than 1.7 million pilgrims perform Hajj each season (1,707,301 in 1447H/2026 \cite{GASTAT2026}) within a few days and a few square kilometres. Today the operational plan is mostly tested on the day itself; problems such as an overcrowded gate or a long bus queue are seen only when they appear on cameras.
+
+\textbf{The solution.} MANSAK combines three methods so that no part depends entirely on an AI model: large language models for selected, context-aware decisions and analysis; rules for constraints, procedures and fallback; and mathematical and physics-based models for movement, crowd density, heat, hydration and fatigue. A dedicated planning and analysis agent turns every run into a report.
+
+\textbf{Evidence so far.} The Senior 1 prototype has rehearsed the full Hajj with 303 virtual pilgrims and a longer run with 529 virtual pilgrims. It compared five versions of the plan on the same virtual pilgrims and showed that almost doubling the bus fleet (from 9 to 17 buses) cut total bus waiting by 72\% and the longest queue by 67\%; it detected 365 danger events in 37\,\textdegree C heat, of which 97\% were reduced after the pilgrims acted; and it kept running when the AI service became unavailable \cite{MANSAKDesc}.
+
+\begin{table}[H]\centering\small
+\caption{Feasibility at a glance}\label{tab:scorecard}
+\begin{tabularx}{\linewidth}{@{}L{3.5cm}L{2.2cm}Y@{}}
+\toprule
+\textbf{Dimension} & \textbf{Verdict} & \textbf{Main reason}\\\midrule
+Market and demand & Feasible & A clear decision-maker exists (Ministry of Hajj and Umrah, crowd-scheduling team) and it already buys scheduling software; MANSAK complements, not replaces, current tools.\\
+Technical & Feasible & Every component has a mature research basis; a working prototype exists. Scale and validation are the main challenges.\\
+Data & Feasible for a prototype & Public statistics, open maps and synthetic data are enough to build and test; official data would raise accuracy.\\
+Operational & Feasible & Fits the existing pre-season planning process as a rehearsal and decision-support tool under human control.\\
+Economic & Highly feasible now & Prototype cost so far is about USD 200; future costs scale with simulation size and are controllable by design.\\
+Legal and ethical & Manageable & Synthetic pilgrims, no personal data, results framed as scenario comparisons, human approval of every plan.\\
+Schedule & Achievable & Eight months (November 2026 to June 2027) in eight stages, with automatic plan search as the Senior 2 target.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\keybox{Recommendation}{Continue the development of MANSAK. In Senior 1, consolidate and document the prototype, its requirements and its design; in Senior 2, validate the models, scale the population gradually and deliver automatic plan search. Seek a first field evaluation through the Ministry of Hajj and Umrah's innovation programme rather than promising revenue.}

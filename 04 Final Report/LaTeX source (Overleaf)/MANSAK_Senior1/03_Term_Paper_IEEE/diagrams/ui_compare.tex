@@ -1,0 +1,16 @@
+\begin{tikzpicture}[execute at begin node={\hyphenpenalty=10000},x=0.62cm,y=0.62cm]
+\input{diagrams/uistyle.tex}
+\uiframe{Compare plan versions -- same pilgrims, same seed}{6}
+\node[tb] at (2.8,8.85) {Plan comparison}; \node[btn, anchor=east] at (15.7,8.85) {Export comparison};
+\draw[card] (2.7,3.6) rectangle (15.8,8.3);
+\foreach \xx/\hh in {2.9/Plan,7.3/Buses,8.85/Longest queue,10.95/Total waiting,12.95/Peak severity,14.6/Rituals} {\node[t, font=\sffamily\tiny\bfseries] at (\xx,7.9) {\hh};}
+\draw[rulegrey] (2.7,7.6) -- (15.8,7.6);
+\fill[lightgold] (2.75,{7.6-0.78*3}) rectangle (15.75,{7.6-0.78*3+0.7});
+\foreach \ii/\pp/\bb/\qq/\ww/\ss/\rr in {1/A. Original (90 min apart)/9/108/294/69.4/91.6\%, 2/B. Extra buses on 2 routes/13/113/179/69.5/91.5\%, 3/C. 17 buses (almost 2$\times$)/17/36/82/69.4/91.5\%, 4/D. All groups at once/9/143/524/69.8/95.0\%, 5/E. Groups 3 hours apart/9/103/188/66.5/89.4\%} {
+  \node[t] at (2.9,{7.6-0.78*\ii+0.35}) {\pp}; \node[t] at (7.3,{7.6-0.78*\ii+0.35}) {\bb}; \node[t] at (8.85,{7.6-0.78*\ii+0.35}) {\qq};
+  \node[t] at (10.95,{7.6-0.78*\ii+0.35}) {\ww}; \node[t] at (12.95,{7.6-0.78*\ii+0.35}) {\ss}; \node[t] at (14.8,{7.6-0.78*\ii+0.35}) {\rr};}
+\draw[card] (2.7,0.4) rectangle (9.1,3.3); \node[tb] at (2.9,2.95) {Total bus waiting (pilgrim-hours)};
+\foreach \ii/\va/\cc/\ll in {0/294/effatnavy/A,1/179/effatnavy/B,2/82/mansakgold/C,3/524/effatnavy/D,4/188/effatnavy/E} {\fill[\cc] ({3.2+1.15*\ii},0.75) rectangle ({3.2+1.15*\ii+0.7},{0.75+\va/260}); \node[t] at ({3.35+1.15*\ii},0.55) {\ll};}
+\draw[cardg] (9.4,0.4) rectangle (15.8,3.3); \node[tb] at (9.6,2.95) {Recommendation};
+\node[t, text width=3.7cm, align=left] at (9.6,1.75) {Plan C cuts total waiting by 72\% and the longest queue by 67\%; peak severity unchanged, so add water points on the 10th next.};
+\end{tikzpicture}

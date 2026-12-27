@@ -1,0 +1,21 @@
+﻿site,metric,value,unit,source,note
+Mina,Total area,16.8,km2,"Saudipedia, Holy Sites; Saudipedia, Holy Site of Mina",
+Mina,Tent project area,2.5,million m2,"Saudipedia, Holy Sites; Saudipedia, Holy Site of Mina","About 20% of the site. Balady Atlas describes 2.5 million m2 as the area of Mina itself: this is the tent area, not the whole site"
+Mina,Tent capacity,2.6,million pilgrims,"Saudipedia, Holy Site of Mina",
+Mina,Fire-fighting sprinklers,30000,count,"Saudipedia, Holy Site of Mina",
+Mina,Surveillance cameras,3000,count,"Saudipedia, Holy Site of Mina",
+Mina,Distance from Grand Mosque,8.4,km,"Saudipedia, Holy Sites",Saudipedia Mina page says 7 km: sources differ
+Mina,Restroom complexes (2026),79,count,"Kidana holy-sites upgrades, Arab News 18 May 2026","7,838 restrooms, Kidana"
+Mina,Escalators (2026),74,count,"Kidana holy-sites upgrades, Arab News 18 May 2026",
+Jamarat,Floors,5,count,"Saudipedia, Holy Site of Mina",Each 12 m high
+Jamarat,Capacity per hour,300000,pilgrims/hour,"Saudipedia, Holy Site of Mina","CONFLICT: Saudipedia holy-sites page says about 500,000/hour; Kidana cooling is sized for about 180,000/hour. Confirm with RCMC or Ministry"
+Arafat,Total area,33,km2,"Saudipedia, Holy Sites",
+Arafat,Capacity,2,million pilgrims,"Saudipedia, Holy Sites",'Over 2 million'
+Arafat,Shaded and cooled area (2026),272000,m2,"Kidana holy-sites upgrades, Arab News 18 May 2026",
+Arafat,Distance from Mina,10,km,"Saudipedia, Holy Sites",Balady Atlas says about 15 km east of Mina: sources differ
+Muzdalifah,Total area,9.63,km2,"Saudipedia, Holy Sites",
+Muzdalifah,Distance from Arafat,6,km,"Saudipedia, Holy Sites",
+Route,Pedestrian path Mount of Mercy - Muzdalifah - Mina,25,km,"Saudipedia, Holy Sites",
+Route,Mashaer train route,20,km,"Saudipedia, Holy Sites",Southeast Arafat to southwest Mina
+Route,Grand Mosque to Arafat,20,km,"Saudipedia, Holy Sites",
+Route,Mashaer train capacity,72000,pilgrims/hour,"Gulf News, Hajj 2026 transport plan",Minister of Transport statement (2025 season)

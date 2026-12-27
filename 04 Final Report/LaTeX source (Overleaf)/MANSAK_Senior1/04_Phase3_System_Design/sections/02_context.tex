@@ -1,0 +1,27 @@
+\chapter{Context Diagram}
+\label{ch:context}
+The context diagram (data flow diagram level 0) shows MANSAK as one process and every external entity that exchanges data with it (Figure~\ref{fig:context}).
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\diag{context}}
+\caption{Context diagram of MANSAK (DFD level 0). Dashed entities and flows are future links.}\label{fig:context}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{External entities and data flows of the context diagram}\label{tab:contextflows}
+\begin{tabularx}{\linewidth}{@{}L{3.4cm}YY@{}}
+\toprule
+\textbf{External entity} & \textbf{Data into MANSAK} & \textbf{Data out of MANSAK}\\\midrule
+Operations Planner (Ministry crowd-scheduling team) & Operational plan, scenarios, hazards, plan revisions & Live map, alerts, six-part report, plan comparison\\
+Decision-maker & Approval decision & Comparison and recommended plan\\
+Field coordinators (transport, security, medical) & Fleet sizes, staff posts, feedback & Queues, response times, risk per zone\\
+Administrator / Modeller & Map, capacities, parameters, populations & Validation and data-quality report\\
+AI language-model service & Chosen action with a reason; analysis text & Situation prompts with feasible actions; run data for analysis\\
+Map and reference data & Road network, sites, statistics, reference values & --\\
+Official platforms and data (future) & Approved schedules, groups, camp layouts & --\\
+Pilgrim (future RAFEEQ layer) & -- & Tested personal ritual time windows\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Boundary decisions.} Real-time camera monitoring, permit issuing and the issuing of schedules to real pilgrims stay outside MANSAK; they belong to existing national systems. MANSAK only exchanges plans and results with its users. All pilgrims inside MANSAK are synthetic, so no personal data crosses the boundary to the AI service.

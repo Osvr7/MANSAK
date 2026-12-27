@@ -1,0 +1,30 @@
+\chapter{Introduction}
+\label{ch:intro}
+
+\section{Purpose of this report}
+This report explains the artificial-intelligence (AI) and machine-learning (ML) models that MANSAK requires, the experiments carried out on the Senior 1 prototype, and the security techniques used to make the AI parts safe and trustworthy. It is the Phase 4 deliverable of \coursecode{} and is to be revised with the supervisor and approved (Chapter~\ref{ch:conclusion}).
+
+MANSAK is a cognitive digital twin of the Hajj: virtual pilgrims, buses, police, marshals and ambulances live through the full Hajj under a proposed operational plan, so that planners can see where and why problems appear and improve the plan before the season \cite{MANSAKDesc}. AI is used where judgement is needed --- how a pilgrim with a given profile reacts to a situation, and what a run means for the plan --- while everything that can be measured is computed by equations.
+
+\section{How the report is organised}
+The report follows the five elements of a well-structured AI project taught in \emph{Structuring Deep Learning Projects} \cite{Marir2026DL}: a clear problem, a data split, one evaluation metric, a quick first model and an improvement loop. Table~\ref{tab:map} maps these elements to the chapters.
+
+\begin{table}[H]
+\centering
+\caption{Project-structuring elements and where they are addressed}
+\label{tab:map}
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.2cm}Y L{2.2cm}@{}}
+\tabhead \hd{Element} & \hd{In MANSAK} & \hd{Chapter}\\
+Clear problem & Each AI task is stated as input, output and the quality that matters & \ref{ch:problem}\\
+\rowcolor{lightnavy!45} Models & LLM decision policy, rule fallback, physics and danger models, analysis agent, surrogate and plan search & \ref{ch:models}\\
+Data split & Scenarios and random seeds instead of images: development, comparison and held-out stress scenarios & \ref{ch:data}\\
+\rowcolor{lightnavy!45} One evaluation metric & One optimising metric (total waiting) with satisficing limits (severity, ritual completion, AI validity, cost) & \ref{ch:data}\\
+Quick first model & Senior 1 prototype: rule-based and LLM-assisted agents running the full Hajj & \ref{ch:experiments}\\
+\rowcolor{lightnavy!45} Improvement loop & Experiment log, error analysis of danger events, next experiments & \ref{ch:experiments}--\ref{ch:planned}\\
+Security & Guarding the LLM, validating actions, protecting keys and data & \ref{ch:security}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\keybox{Honesty about results}{Every number in Chapter~\ref{ch:experiments} comes from an actual run of the Senior 1 prototype \cite{MANSAKDesc}. Experiments that have not yet been run are listed separately in Chapter~\ref{ch:planned} as planned work, with their hypotheses and acceptance criteria.}

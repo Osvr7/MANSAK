@@ -1,0 +1,262 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MANSAK -- Term paper (project proposal for the system analysis + literature
+%% review), formatted as an IEEE conference paper for the Learning and
+%% Technology (L&T) Conference, Effat University.
+%% Class: IEEEtran (conference). Compiler: pdfLaTeX + BibTeX.
+%% NOTE: review with the instructor and obtain approval before submission.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,shapes.multipart,shapes.misc,fit,calc,backgrounds,decorations.pathreplacing}
+\usepackage{url}
+\definecolor{effatnavy}{RGB}{23,25,71}
+\definecolor{mansakgold}{RGB}{170,135,79}
+\definecolor{mansakink}{RGB}{12,15,14}
+\definecolor{lightgold}{RGB}{246,240,228}
+\definecolor{lightnavy}{RGB}{232,234,244}
+\definecolor{rulegrey}{RGB}{200,200,205}
+\newcommand{\yes}{\checkmark}
+\newcommand{\part}{$\circ$}
+\newcommand{\no}{--}
+\begin{document}
+\input{generated/fr_count}
+
+\title{MANSAK: A Multi-Agent Network for Simulation, Analysis and Knowledge-Driven Planning --- Project Proposal and Literature Review}
+
+\author{
+\IEEEauthorblockN{Osama Raed Abutaha}
+\IEEEauthorblockA{\textit{Department of Computer Science}\\
+\textit{College of Engineering, Effat University}\\
+Jeddah, Saudi Arabia\\
+Student ID: S23108673}
+\and
+\IEEEauthorblockN{Ahmad Baabod}
+\IEEEauthorblockA{\textit{Department of Computer Science}\\
+\textit{College of Engineering, Effat University}\\
+Jeddah, Saudi Arabia\\
+Student ID: S22202053}
+\and
+\IEEEauthorblockN{Supervised by: Dr.\ Naila Marir \\ Co-supervisor: Dr.\ Narjisse Kabbaj}
+\IEEEauthorblockA{\textit{Department of Computer Science}\\
+\textit{Effat University}\\
+Jeddah, Saudi Arabia\\
+CS4176 Senior Project 1, Fall 2026}
+}
+
+\maketitle
+
+\begin{abstract}
+Every Hajj season more than 1.7 million pilgrims follow the same ritual sequence at fixed places and within fixed time windows, so their safety depends on the operational plan that schedules their movement, transport and field staff. Such a plan is still mostly tested on the day itself. This paper proposes MANSAK, a cognitive digital twin in which AI-assisted virtual pilgrims, buses, police, marshals and ambulances live through the full Hajj under a proposed plan, so that planners can see where and why problems appear and improve the plan before the season. We review 25 verified works across Hajj and mass-gathering simulation, LLM-driven agents, digital twins and crowd-disaster research, and simulation-based planning. The review finds that each ingredient exists separately but that no verified work couples individual reasoning pilgrims with a multi-day, multi-site Hajj timetable, capacity-limited buses, heat and hydration state and a plan-improvement loop. We then present the system analysis of MANSAK: its stakeholders, \nFR{} functional and \nNFR{} non-functional requirements, \nUC{} use cases, a seven-layer architecture and a hybrid decision design that combines language models, rules and physics. A Senior 1 prototype rehearsed the full Hajj with 303 virtual pilgrims, compared five plan versions on the same population, cut total bus waiting by 72\% in one version and continued to run when the AI service was unavailable.
+\end{abstract}
+
+\begin{IEEEkeywords}
+digital twin, agent-based simulation, large language models, crowd management, Hajj, operational planning
+\end{IEEEkeywords}
+
+% ===========================================================================
+\section{Introduction}
+% ===========================================================================
+Hajj brings a very large crowd into a small set of holy sites within a few days. In Hajj 1447H (2026) the General Authority for Statistics counted 1,707,301 pilgrims, of whom 1,546,655 came from abroad \cite{GASTAT2026}. All pilgrims perform Tawaf at Masjid al-Haram, stay in Mina, stand at Arafat, spend the night at Muzdalifah, stone the Jamarat, perform Tawaf al-Ifadah and finally the Farewell Tawaf, at fixed places and within fixed time windows. Keeping this crowd safe depends on the \emph{operational plan}: when each group moves, which routes it uses, how many buses run between the sites and where police, marshals and medical teams are placed.
+
+Research shows how quickly a crowd can become dangerous. Video analysis of the 2006 Jamarat disaster revealed transitions from laminar flow to stop-and-go waves and then to turbulent pushing shortly before the accident, and showed that these warning signs can be detected in advance \cite{Helbing2007}. Heat adds a silent danger: the 2024 Hajj coincided with an extreme heat event \cite{Zittis2025}. The Kingdom has invested heavily in digital services such as Nusuk \cite{Nusuk}, and the Pilgrim Experience Program of Vision 2030 aims to improve services and infrastructure for pilgrims \cite{Vision2030PEP}. Yet an operational plan is still mostly tested on the day itself, when problems such as an overcrowded gate or a long bus queue can only be met with a reaction.
+
+This paper proposes MANSAK (Arabic for a place of ritual), a cognitive digital twin \cite{Grieves2017} that rehearses the whole plan before the season. Its research questions are:
+\begin{itemize}
+  \item \textbf{RQ1:} How can the Hajj ritual sequence and group behaviour be encoded in agents so that simulated movement is plausible at scale?
+  \item \textbf{RQ2:} Can a digital twin generate an operational plan that reduces waiting time and peak crowd severity compared with a baseline plan?
+  \item \textbf{RQ3:} How robust is a generated plan when demand, timing or infrastructure conditions change?
+  \item \textbf{RQ4:} To what extent do the simulated crowd dynamics and the generated plans agree with real Hajj observations, and which metrics and validation methods show this?
+\end{itemize}
+
+The contributions of this paper are: (i) a thematic literature review of 25 verified works with a capability comparison and three research gaps; (ii) a project proposal with the system analysis of MANSAK (stakeholders, requirements, use cases, architecture and hybrid decision design); and (iii) preliminary evidence from a working prototype. Section~\ref{sec:method} describes the review method, Section~\ref{sec:lr} the literature review, Section~\ref{sec:proposal} the proposal and system analysis, Section~\ref{sec:results} the prototype results, Section~\ref{sec:plan} the plan and risks, and Section~\ref{sec:conc} concludes.
+
+% ===========================================================================
+\section{Review Methodology}
+\label{sec:method}
+% ===========================================================================
+Studies were identified in IEEE Xplore, Web of Science, ScienceDirect, SpringerLink, PLOS ONE, JASSS, arXiv and publisher-hosted pages. The survey query combined three blocks with AND: people (\emph{crowd*, pedestrian*, pilgrim*, ``mass gathering*'', hajj, umrah, evacuat*}), method (\emph{simulat*, ``agent based'', ``multi agent'', ``digital twin*'', ``social force'', ``generative agent*'', ``large language model*''}) and, to find existing surveys first, review terms in the title, for 2010--2026. Primary studies were then selected if they (i) modelled crowds, transport or operations at a mass gathering, or used LLM agents for human behaviour, or optimised plans through simulation; (ii) were peer-reviewed or widely cited preprints; and (iii) described their method and results. Each work was classified as an implemented and evaluated system, a prototype, a proposed framework or a conceptual contribution, and its features were taken only from its method and results sections. Twenty-five works were retained and grouped into four themes; foundational works on agent-based modelling were added as theoretical anchors \cite{Bonabeau2002,MacalNorth2010,Moussaid2011}.
+
+% ===========================================================================
+\section{Literature Review}
+\label{sec:lr}
+% ===========================================================================
+\subsection{Hajj Crowd and Transport Simulation}
+Hajj simulation is a mature field. A PRISMA review of work from 2002 to 2018 catalogued cellular-automata, social-force, agent-based and discrete-event models of Tawaf, Sa'i and the Jamarat, noting that research is organised by ritual site and that simulated agent counts are small compared with the real crowd \cite{Owaidah2019}. The closest prior work on the operational plan is a discrete-event model of pilgrim transport validated with Hajj 2019 timetables, which moves about 1.2 million pilgrims on 12,719 buses between Makkah, Mina, Arafat and Muzdalifah and compares mode shares and fleet schedules \cite{Owaidah2023}; its pilgrims, however, are passive entities in queues, without individual health, heat or decisions. Yaagoubi et al.\ combined GIS data and an agent-based model to compare five pedestrian scheduling plans inside Mina, ranking them by density and travel time \cite{Yaagoubi2023}, but agents are characterised mainly by walking speed and there is no transport or multi-day timetable. Ritual-level discrete-event models of Tawaf and Sa'i \cite{Owaidah2021} and early ``intelligent'' pilgrim agents \cite{Mulyana2010} complete this picture. On scheduling, Felemban et al.\ developed capacity-constrained scheduling of pilgrim establishments to Mashaer train stations and compared it with Hajj 2019 data \cite{Felemban2019}, and surveyed Hajj crowd-management technologies \cite{Felemban2020}; safety is checked through capacity constraints rather than emergent crowd behaviour.
+
+\subsection{Agent-Based and LLM-Driven Agents}
+Agent-based modelling lets crowd behaviour emerge from many individual decisions \cite{Bonabeau2002,MacalNorth2010}, and simple individual rules are enough to produce crowd disasters \cite{Moussaid2011}. Generative agents with a memory stream, reflection and planning produce believable human-like behaviour \cite{Park2023}; MANSAK's memory and decision layers descend from this design, while its cost and hallucination risks motivate MANSAK's feasible-action list and fallback. AgentSociety reports LLM-driven agents with emotions, needs and memory for more than 10,000 agents on a distributed engine \cite{Piao2025AgentSociety}, and GATSim couples LLM agents with a transport network simulation \cite{Liu2025GATSim}. In crowd hazards, two 2026 studies split decisions and movement: an LLM decides each agent's response from its personality while a crowd model executes it \cite{Calzolari2026}, and persona-conditioned LLM agents with memory evacuate a plaza under a moving threat \cite{Ma2026}. These are single-scene, minutes-long scenarios without transport, schedules or plan optimisation.
+
+\subsection{Digital Twins and Crowd-Disaster Evidence}
+A digital twin couples a physical system with a virtual model to anticipate emergent behaviour \cite{Grieves2017}. For Hajj, a cognitive digital twin of the ecosystem has been proposed only conceptually, without an implemented simulation \cite{Ahmed2025CDT}, and VitalTwin describes a pilgrim health twin for heatstroke and chronic disease without crowd or transport simulation \cite{Shaikh2026VitalTwin}. Crowd-disaster research supplies the indicators: turbulence and crowd pressure at the Jamarat \cite{Helbing2007}, the Love Parade deaths as interacting planning failures rather than panic \cite{HelbingMukerji2012}, counterfactual testing of management strategies in a calibrated reenactment \cite{Zhao2020}, and dedicated physics for extreme density at Itaewon \cite{HwangKim2025}. The social force model remains the foundation of microscopic crowd physics \cite{HelbingMolnar1995,Helbing2000}.
+
+\subsection{Simulation-Based Planning and Optimisation}
+Mahmood et al.\ coupled an AnyLogic crowd model with external optimisation modules to compare evacuation strategies for a Hajj scenario \cite{Mahmood2017}. L\'opez-Carmona et al.\ used a simulation--optimisation loop with Tabu search to compute time-multiplexed exit recommendations \cite{LopezCarmona2024}, and Kumbh Mela agent-based models tested crowd-movement plans and train frequencies at a religious gathering \cite{Trivedi2024}. Multi-objective evolutionary algorithms such as NSGA-II \cite{Deb2002NSGA2} are the standard tool for trading off safety, waiting time and cost.
+
+\subsection{Comparative Analysis and Research Gap}
+Table~\ref{tab:capability} compares representative works with MANSAK on six capabilities. Three gaps follow.
+
+\begin{table*}[t]
+\centering
+\caption{Capability comparison of representative works (\yes{} supported, \part{} partial, \no{} not supported)}
+\label{tab:capability}
+\small
+\newcolumntype{C}{>{\centering\arraybackslash}p{1.6cm}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{2.2cm}CCCCCC@{}}
+\toprule
+\textbf{Work} & \textbf{Type} & \textbf{Multi-day timetable} & \textbf{Buses / transport} & \textbf{Individual health state} & \textbf{LLM decisions} & \textbf{Plan comparison / optimisation} & \textbf{Hajj-specific}\\\midrule
+Owaidah et al.\ 2023 \cite{Owaidah2023} & DES, validated & \part & \yes & \no & \no & \part & \yes\\
+Yaagoubi et al.\ 2023 \cite{Yaagoubi2023} & GIS + ABM & \no & \no & \part & \no & \part & \yes\\
+Felemban et al.\ 2019 \cite{Felemban2019} & Scheduling & \part & \yes & \no & \no & \yes & \yes\\
+Mahmood et al.\ 2017 \cite{Mahmood2017} & ABM + optimiser & \no & \no & \no & \no & \yes & \yes\\
+Park et al.\ 2023 \cite{Park2023} & LLM agents & \part & \no & \no & \yes & \no & \no\\
+GATSim 2026 \cite{Liu2025GATSim} & LLM + transport & \yes & \yes & \no & \yes & \no & \no\\
+Calzolari et al.\ 2026 \cite{Calzolari2026} & LLM + crowd & \no & \no & \part & \yes & \no & \no\\
+VitalTwin 2026 \cite{Shaikh2026VitalTwin} & Conceptual & \no & \no & \yes & \no & \no & \yes\\
+\textbf{MANSAK (proposed)} & Prototype & \yes & \yes & \yes & \yes & \yes{}$^{*}$ & \yes\\
+\bottomrule
+\multicolumn{8}{@{}l}{\footnotesize $^{*}$Plan comparison is implemented in the Senior 1 prototype; automatic plan search is the Senior 2 target.}
+\end{tabular}
+\end{table*}
+
+\textbf{G1 -- Ritual-blind crowd models.} Hajj models simulate either crowds or transport, rarely both, and model movement rather than the physical state of pilgrims; LLM agents, which can reason and remember, have not been placed in a multi-day Hajj timetable.
+
+\textbf{G2 -- Evaluation without improvement.} Simulation is mostly used to evaluate a plan written by experts; schedules are optimised analytically, not judged through the behaviour of individual pilgrims.
+
+\textbf{G3 -- Plan-level integration.} No verified work couples reasoning pilgrims, capacity-limited buses, field staff, heat and hydration, per-agent danger scoring and a plan-improvement loop for the whole operational plan. MANSAK's contribution is this integration, not any single new component.
+
+% ===========================================================================
+\section{Project Proposal and System Analysis}
+\label{sec:proposal}
+% ===========================================================================
+\subsection{Objectives and Scope}
+MANSAK aims to (O1) rehearse a complete operational plan across every ritual day; (O2) represent pilgrims as individuals with a profile, feelings, memory and a group, together with buses, police, marshals and ambulances; (O3) detect crowding, heat, dehydration, exhaustion and group separation early and explain their cause; (O4) turn each run into a six-part report with evidence-based advice; and (O5) repeat the test until the plan stops improving. It is a pre-season decision-support tool, not a real-time control system. In Senior 1 the planner applies improvements between rounds; automatic plan search is the Senior 2 target.
+
+\subsection{Stakeholders and Users}
+The main customer is the Ministry of Hajj and Umrah, whose crowd-scheduling (Tafweej) unit designs the Jamarat and train schedules \cite{MANSAKCustomer}. The primary user is the operations planner; the decision-maker approves plans; transport, security and medical coordinators check queues, gates and response; an administrator maintains the map, capacities and parameters. An AI language-model service and open map and statistical data are external systems (Fig.~\ref{fig:context}).
+
+\begin{figure*}[t]
+\centering
+\input{diagrams/context_paper}
+\caption{System context of MANSAK (DFD level 0).}
+\label{fig:context}
+\end{figure*}
+
+\subsection{Requirements}
+The software requirements specification defines \nFR{} functional requirements (\nFRmust{} Must) in eight groups and \nNFR{} non-functional requirements, each with a priority, phase and verification method (Table~\ref{tab:req}). Key quality requirements are performance (all deciding pilgrims are sent to the AI in one batched request), reliability (a rule fallback whenever the AI fails), reproducibility (a run is fully defined by its plan version, scenario and seed), explainability (every decision and alert shows its reason) and privacy (synthetic pilgrims only).
+
+\begin{table}[t]
+\centering
+\caption{Functional requirement groups}
+\label{tab:req}
+\footnotesize
+\begin{tabular}{@{}p{3.9cm}p{3.6cm}@{}}
+\toprule
+\textbf{Group} & \textbf{Examples}\\\midrule
+Plan and world (FR-01--06) & Import and validate the plan; map with capacities; ritual timetable; synthetic population\\
+Agents and behaviour (FR-07--18) & Five agent types; four-layer pilgrim; AI on triggers; rule fallback\\
+Mathematical models (FR-19--24) & Density vs.\ capacity; heat, fatigue, hydration; bus model\\
+Simulation and hazards (FR-25--31) & Time step; seed; hazard injection; event log\\
+Risk and reporting (FR-32--39) & Five risks; danger score 0--100; alerts; six-part report\\
+Plan improvement (FR-40--47) & Version comparison; automatic search (Senior 2)\\
+Dashboard (FR-48--54) & Live map, heatmap, alerts, replay, explanations\\
+Platform (FR-55--60) & Data management; export; Arabic/English; roles\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Use Cases}
+Sixteen use cases cover preparation (define the plan, configure the world, generate the population, manage data) and the core loop shown in Fig.~\ref{fig:uc}: configure and run, monitor live, inject a hazard, review alerts, generate the report, revise the plan, compare versions and, in Senior 2, generate an optimised plan automatically.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{\input{diagrams/usecase_b}}
+\caption{Use cases of the simulation, analysis and improvement loop.}
+\label{fig:uc}
+\end{figure}
+
+\subsection{Architecture and Methodology}
+MANSAK is organised in seven layers (Fig.~\ref{fig:arch}): data, world model, population, simulation, analysis, planning and interaction, with cross-cutting guardrails, an LLM gateway, validation, data access and logging. A run follows five stages (Fig.~\ref{fig:loop}): build the world (pilgrims, groups and hotels, the map of the holy sites with capacities, and the ritual timetable); create the agents; run hour by hour; watch and learn; and improve the plan and test it again with the same pilgrims until a round brings no further improvement.
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.95\textwidth}{!}{\input{diagrams/architecture}}
+\caption{Seven-layer architecture of MANSAK.}
+\label{fig:arch}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/methodology_loop.png}
+\caption{How MANSAK works: from the operational plan (input) to the most optimised plan (output).}
+\label{fig:loop}
+\end{figure*}
+
+\subsection{Hybrid Decision Design}
+At each step every pilgrim (1) looks around, (2) computes a danger score from 0 to 100 with named reasons, (3) decides, (4) moves by walking or queuing for a bus, and (5) records what it saw, chose and why. Measurable quantities (density against capacity, heat, hydration, fatigue, travel time) are computed by equations, never by the language model. A pilgrim asks the model only when its situation changes (a ritual window opens, a hazard appears, its danger level changes or it loses its group), all deciding pilgrims are sent in one request, the model must choose from the actions that are feasible at that moment and give a one-sentence reason, and a rule decides whenever the model is unavailable or its answer is unusable. This design answers RQ1 while keeping cost and risk under control.
+
+% ===========================================================================
+\section{Preliminary Results}
+\label{sec:results}
+% ===========================================================================
+All numbers in this section come from actual runs of the Senior 1 prototype \cite{MANSAKDesc}.
+
+\textbf{Full Hajj rehearsal.} 303 virtual pilgrims from ten nationalities lived through the full timetable, 10.5 simulated days in 21 half-day steps at 37\,\textdegree C, under the original plan. The severity index stayed at zero on arrival and on the 8th, rose to about 25 on the Day of Arafah, held at 40 through the night at Muzdalifah and peaked at 69.4 on the 10th of Dhul-Hijjah (Fig.~\ref{fig:sev}). Average hydration fell from 92 to 22 while average stress stayed below 30: the hidden danger was thirst and tiredness, not panic. The first transport bottleneck appeared on the 9th, with 108 pilgrims waiting for buses from Mina to Arafat; 91.6\% of ritual steps were completed.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/severity_hydration.png}
+\caption{Crowd severity index and average hydration across the full Hajj (303 pilgrims, original plan).}
+\label{fig:sev}
+\end{figure}
+
+\textbf{Plan comparison.} Five plan versions were run on the same pilgrims and seed with one-hour steps (Table~\ref{tab:plans}). Almost doubling the fleet from 9 to 17 buses (C) cut total bus waiting by 72\% and the longest queue by 67\%. Adding buses only on the two busiest routes (B) cut waiting by 39\% but did not shorten the longest queue: the queue moved to another route, which shows why the whole plan must be tested together. Sending all groups at once (D) raised ritual completion to 95.0\% but nearly doubled waiting; spacing groups three hours apart (E) lowered peak severity to 66.5 but reduced completion to 89.4\%. These first results bear on RQ2: plan changes measurably reduce waiting, while the peak severity was driven by dehydration on the 10th, which points the next round at water and rest points rather than buses.
+
+\begin{table}[t]
+\centering
+\caption{Five plan versions on the same virtual Hajj (total wait in pilgrim-hours)}
+\label{tab:plans}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Plan} & \textbf{Buses} & \textbf{Max queue} & \textbf{Total wait} & \textbf{Peak sev.} & \textbf{Rituals}\\\midrule
+A. Original & 9 & 108 & 294 & 69.4 & 91.6\%\\
+B. +buses, 2 rts. & 13 & 113 & 179 & 69.5 & 91.5\%\\
+C. 17 buses ($\approx$2$\times$) & 17 & 36 & 82 & 69.4 & 91.5\%\\
+D. All groups at once & 9 & 143 & 524 & 69.8 & 95.0\%\\
+E. Groups 3 h apart & 9 & 103 & 188 & 66.5 & 89.4\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Larger crowd and robustness.} A run with 529 pilgrims and one-hour steps (77 simulated hours, about 20,000 decisions) detected 365 danger events, all linked to dehydration in 37\,\textdegree C heat; 97\% were reduced after the pilgrims acted. When the free AI allowance ran out mid-run, the rules took over and the simulation continued. With 12 AI-driven pilgrims a step took 1.86\,s instead of about 20\,s for one-by-one decisions, and event-triggered reasoning cut AI decisions (pilgrim queries) from about 900 to about 610 for 43 pilgrims.
+
+% ===========================================================================
+\section{Feasibility, Plan and Risks}
+\label{sec:plan}
+% ===========================================================================
+The feasibility study rates the project feasible on market, technical, data, operational, economic, legal and schedule grounds: development has cost about USD 200, all pilgrims are synthetic and every plan stays under human approval. The plan runs from November 2026 to June 2027: Senior 1 delivers the requirements, design and prototype; Senior 2 validates the models against published Hajj data (RQ4), scales the population step by step towards the full Hajj crowd of more than two million pilgrims, tests robustness under varied demand and timing (RQ3) and adds automatic multi-objective plan search \cite{Deb2002NSGA2}. The main risks are limited access to official data (mitigated by documented synthetic data and formal requests), AI cost (selective, batched reasoning), scale (gradual growth) and over-trust in results (every report states its assumptions and limits).
+
+% ===========================================================================
+\section{Conclusion}
+\label{sec:conc}
+% ===========================================================================
+The literature shows mature Hajj crowd and transport models, capable LLM-driven agents and established simulation--optimisation loops, but no verified work that joins them at the level of the whole operational plan. MANSAK proposes this integration: a cognitive digital twin in which reasoning, physically modelled pilgrims, buses and field staff rehearse the full Hajj under a plan, and planners see where and why problems appear before the season. The system analysis defines its requirements, use cases and architecture, and the prototype already shows the value of the test--improve--retest loop. Future work will validate the model against real observations, scale it to larger crowds, add group communication and automate the plan search.
+
+\section*{Acknowledgment}
+The authors thank Dr.\ Naila Marir and Dr.\ Narjisse Kabbaj for their supervision, and the College of Engineering at Effat University for its support.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

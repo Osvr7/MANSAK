@@ -1,0 +1,9 @@
+\tikzset{
+  ent/.style={draw=effatnavy, fill=lightnavy, line width=0.8pt, minimum width=2.7cm, minimum height=0.95cm, align=center, font=\sffamily\scriptsize\bfseries},
+  entf/.style={ent, dashed, fill=white},
+  prc/.style={rectangle split, rectangle split parts=2, rounded corners=5pt, draw=mansakgold, fill=lightgold, line width=1pt, align=center, text width=2.7cm, font=\sffamily\scriptsize, rectangle split part fill={mansakgold!35,lightgold}},
+  ds/.style={draw=effatnavy, line width=0.7pt, minimum width=3.5cm, minimum height=0.6cm, font=\sffamily\scriptsize, append after command={
+     \pgfextra{\draw[effatnavy,line width=0.7pt] ([xshift=0.55cm]\tikzlastnode.north west) -- ([xshift=0.55cm]\tikzlastnode.south west);}}, align=left, text width=3.35cm, inner xsep=4pt},
+  fl/.style={-{Stealth[length=2.2mm]}, line width=0.6pt, color=mansakink},
+  fll/.style={font=\sffamily\tiny, fill=white, inner sep=1pt, align=center}
+}

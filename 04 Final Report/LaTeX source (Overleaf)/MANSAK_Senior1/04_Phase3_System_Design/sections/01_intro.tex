@@ -1,0 +1,37 @@
+\chapter{Introduction}
+\label{ch:intro}
+
+\section{Purpose of this Document}
+This document presents the design models of \textbf{MANSAK}, a cognitive digital twin that rehearses a complete Hajj operational plan with AI-assisted virtual pilgrims, buses, police, marshals and ambulances, detects where and why problems appear, and supports the improvement of the plan before the season. It turns the Software Requirements Specification (Phase 2: \nFR{} functional requirements, \nNFR{} non-functional requirements and \nUC{} use cases) into the seven design views required for Phase 3:
+
+\begin{table}[H]\centering\small
+\caption{Design views in this document}\label{tab:views}
+\begin{tabularx}{\linewidth}{@{}L{0.6cm}L{4.2cm}Y L{1.6cm}@{}}
+\toprule
+& \textbf{View} & \textbf{Question it answers} & \textbf{Chapter}\\\midrule
+a & Context diagram & What is inside MANSAK and what does it exchange with the outside world? & \ref{ch:context}\\
+b & Use cases & Who uses MANSAK and for which goals? & \ref{ch:usecases}\\
+c & Scenario (sequence) diagrams & In which order do objects collaborate in the key scenarios? & \ref{ch:scenarios}\\
+d & Data flow diagrams & How does data move between processes and stores? & \ref{ch:dfd}\\
+e & Class diagram & Which classes make up the system and how are they related? & \ref{ch:class}\\
+f & Entity-relationship diagram & Which data is stored and how is it linked? & \ref{ch:er}\\
+g & UI/UX designs & What will the users see and do on each screen? & \ref{ch:ui}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{System Overview}
+MANSAK takes an operational plan (group schedules, routes, buses and staff posts for each ritual day) as input and returns a tested, improved plan with a six-part report as output. Between the two it runs a loop: build the virtual world, create the agents, run the plan step by step, watch and learn, then improve the plan and test it again with the same virtual pilgrims (Figure~\ref{fig:loop}). The system is organised in seven layers (Figure~\ref{fig:arch}); this design covers all of them, with the Senior 1 prototype scope and the Senior 2 target marked where they differ.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\linewidth]{figures/methodology_loop.png}
+\caption{How MANSAK works: from the operational plan (input) to the most optimised plan (output) \cite{MANSAKDesc}}\label{fig:loop}
+\end{figure}
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\diag{architecture}}
+\caption{Seven-layer architecture of MANSAK}\label{fig:arch}
+\end{figure}
+
+\section{Notation}
+The diagrams follow UML 2 for use case, sequence and class diagrams, the Gane--Sarson style for data flow diagrams (rounded process boxes with a number, open-ended data stores, rectangular external entities) and a crow's-foot-style logical notation with cardinalities (1, N, 0..1) for the entity-relationship diagram. Colours are used consistently: navy for Senior 1 elements, gold for Senior 2 target elements and dashed outlines for future elements. All diagrams are drawn in TikZ and are editable in the Overleaf project (\texttt{diagrams/} folder).

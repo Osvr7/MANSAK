@@ -1,0 +1,56 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MANSAK -- Software Requirements Specification
+%% Layout: IEEE 830 requirements specification layout
+%%   base/metadata.tex  -> document facts and title page
+%%   base/history.tex   -> version history (vhistory)
+%%   content/content.tex-> all chapters
+%%   appendix/appendix.tex
+%%   base/sources.bib   -> references
+%% Compiler: pdfLaTeX + BibTeX (Overleaf default)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[a4paper,oneside,titlepage,11pt]{report}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Packages (template packages + shared MANSAK style)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[english]{babel}
+\usepackage{mansak}                       % fonts, colours, headings, title page
+\usepackage[tablegrid,nochapter]{vhistory} % version history table
+\usepackage[nottoc]{tocbibind}            % bibliography and lists in the ToC
+\usepackage[toc,page]{appendix}
+\usepackage{cite}
+\usepackage[printonlyused]{acronym}
+\usepackage{pgf-umlsd}
+% Diagrams: TikZ sources are in diagrams/*.tex; pre-rendered copies in diagrams/rendered/
+% keep compiles inside the Overleaf free-plan time limit. After editing diagrams/X.tex,
+% delete diagrams/rendered/X.pdf and the TikZ source is used.
+\newcommand{\diag}[1]{\IfFileExists{diagrams/rendered/#1.pdf}{\includegraphics{diagrams/rendered/#1}}{\input{diagrams/#1}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{base/metadata}
+\renewcommand{\docshorttitle}{Software Requirements Specification}
+\begin{document}
+\mansaktitlepage{Software Requirements Specification}{Phase 2 \textbullet{} Software requirements of the MANSAK system}{\docversion}{\docdate}
+\pagenumbering{roman}
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Version table insertion
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{base/history}
+\clearpage
+\pagenumbering{arabic}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Inserting all the content
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{content/content}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Sources
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliographystyle{IEEEtran}
+\bibliography{base/sources}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Appendix
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{appendix/appendix}
+\end{document}

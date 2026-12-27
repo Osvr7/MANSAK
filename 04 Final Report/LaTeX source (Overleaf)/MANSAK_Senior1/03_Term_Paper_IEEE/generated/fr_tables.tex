@@ -1,0 +1,115 @@
+\subsection{Operational plan and world}\label{fr:G1}
+Component: C1. Requirements FR-01 to FR-06.
+\begin{longtable}{@{}L{1.45cm}L{8.6cm}L{1.15cm}L{1.25cm}L{1.15cm}@{}}
+\tabhead \hd{ID} & \hd{Requirement} & \hd{Priority} & \hd{Phase} & \hd{Verify}\\ \endfirsthead
+\tabhead \hd{ID} & \hd{Requirement} & \hd{Priority} & \hd{Phase} & \hd{Verify}\\ \endhead
+\textbf{FR-01} & The system shall accept an operational plan that contains, for each ritual day, the group movement schedules, departure times, routes, bus allocation per route and the placement of police, marshals and ambulances. & Must & Sen.\,1 & Demo\\
+\rowcolor{lightnavy!45}\textbf{FR-02} & The system shall validate a plan when it is loaded and list every inconsistency (for example an unknown location, a route that is not on the road network, or a group without a base hotel) before a run can start. & Should & Sen.\,1 & Test\\
+\textbf{FR-03} & The system shall represent the holy sites (airport, Masjid al-Haram, Aziziyah, Mina camps, Arafat, Muzdalifah, the Jamarat and the sacrifice area) on a real map, each place with a capacity. & Must & Sen.\,1 & Insp.\\
+\rowcolor{lightnavy!45}\textbf{FR-04} & The system shall follow the complete Hajj timetable from the arrival tawaf (Tawaf al-Qudum, or the Umrah tawaf for tamattu' pilgrims) through Tawaf al-Ifadah to Tawaf al-Wadaa, each ritual having its own day and time window. & Must & Sen.\,1 & Test\\
+\textbf{FR-05} & The system shall generate a synthetic pilgrim population of configurable size, with configurable distributions of age, nationality, language, health and mobility. & Must & Sen.\,1 & Test\\
+\rowcolor{lightnavy!45}\textbf{FR-06} & The system shall assign every pilgrim to a Hajj group (Hamlah) of one nationality, and every group to a hotel that acts as its base. & Must & Sen.\,1 & Test\\
+\bottomrule\end{longtable}
+
+\subsection{Agents and pilgrim behaviour}\label{fr:G2}
+Component: C2 / C3. Requirements FR-07 to FR-18.
+\begin{longtable}{@{}L{1.45cm}L{8.6cm}L{1.15cm}L{1.25cm}L{1.15cm}@{}}
+\tabhead \hd{ID} & \hd{Requirement} & \hd{Priority} & \hd{Phase} & \hd{Verify}\\ \endfirsthead
+\tabhead \hd{ID} & \hd{Requirement} & \hd{Priority} & \hd{Phase} & \hd{Verify}\\ \endhead
+\textbf{FR-07} & The system shall provide five operational agent types: pilgrim, bus, police, marshal and ambulance. & Must & Sen.\,1 & Demo\\
+\rowcolor{lightnavy!45}\textbf{FR-08} & Each pilgrim agent shall have four elements: a profile, feelings (stress, tiredness, hydration, panic), a memory (places visited, group location, hazards seen) and a decision-making process. & Must & Sen.\,1 & Insp.\\
+\textbf{FR-09} & In every time step each pilgrim shall observe its surroundings, compute a danger score from 0 to 100 with named reasons, decide on an action, move, and record what it saw, chose and why. & Must & Sen.\,1 & Test\\
+\rowcolor{lightnavy!45}\textbf{FR-10} & The system shall support AI-assisted pilgrim decisions in which a language model chooses one action from a list of actions that are possible at that moment and gives a one-sentence reason; an impossible action shall never be accepted. & Must & Sen.\,1 & Test\\
+\textbf{FR-11} & The system shall make the decision with built-in rules when the AI service is unavailable or returns an unusable answer, so that a run never stops. & Must & Sen.\,1 & Test\\
+\rowcolor{lightnavy!45}\textbf{FR-12} & A pilgrim shall consult the AI service only when something changes for it (a ritual window opens, a hazard appears, its danger level changes, or it loses its group). & Should & Sen.\,1 & Anal.\\
+\textbf{FR-13} & A bus agent shall leave only when enough riders have boarded or the waiting limit is reached, shall never exceed its seats, and shall drive only along real roads on its own route. & Must & Sen.\,1 & Test\\
+\rowcolor{lightnavy!45}\textbf{FR-14} & A police agent shall patrol its zone and switch to crowd-control mode when a hazard appears. & Must & Sen.\,1 & Demo\\
+\textbf{FR-15} & A marshal agent shall patrol its zone, move to the place where a hazard occurs and help pilgrims with directions and group organisation. & Must & Sen.\,1 & Demo\\
+\rowcolor{lightnavy!45}\textbf{FR-16} & An ambulance agent shall go to the pilgrim in the most danger and then return to its base. & Must & Sen.\,1 & Demo\\
+\textbf{FR-17} & Pilgrims shall keep group cohesion: a separated pilgrim shall try to rejoin its group. & Should & Sen.\,1 & Demo\\
+\rowcolor{lightnavy!45}\textbf{FR-18} & Pilgrims in a group shall exchange information and warnings, and group leaders shall be able to guide their group. & Could & Future & Demo\\
+\bottomrule\end{longtable}
+
+\subsection{Mathematical and physics models}\label{fr:G3}
+Component: C4. Requirements FR-19 to FR-24.
+\begin{longtable}{@{}L{1.45cm}L{8.6cm}L{1.15cm}L{1.25cm}L{1.15cm}@{}}
+\tabhead \hd{ID} & \hd{Requirement} & \hd{Priority} & \hd{Phase} & \hd{Verify}\\ \endfirsthead
+\tabhead \hd{ID} & \hd{Requirement} & \hd{Priority} & \hd{Phase} & \hd{Verify}\\ \endhead
+\textbf{FR-19} & The system shall calculate walking speed, distance and travel time with mathematical and physics models rather than with the language model. & Must & Sen.\,1 & Test\\
+\rowcolor{lightnavy!45}\textbf{FR-20} & The system shall calculate crowd density per place and compare it with the place's capacity. & Must & Sen.\,1 & Test\\
+\textbf{FR-21} & The system shall model heat exposure from the environmental temperature and its effect on pilgrims. & Must & Sen.\,1 & Test\\
+\rowcolor{lightnavy!45}\textbf{FR-22} & The system shall model how effort and heat change a pilgrim's fatigue and hydration (on a scale from 0 to 100). & Must & Sen.\,1 & Test\\
+\textbf{FR-23} & The system shall calculate bus movement, travel time, capacity and schedule delay. & Must & Sen.\,1 & Test\\
+\rowcolor{lightnavy!45}\textbf{FR-24} & The system may switch to a force-based pedestrian model in the densest areas (for example the Jamarat approach) and use a velocity-based model elsewhere. & Could & Sen.\,2 & Anal.\\
+\bottomrule\end{longtable}
+
+\subsection{Simulation and hazards}\label{fr:G4}
+Component: C5. Requirements FR-25 to FR-31.
+\begin{longtable}{@{}L{1.45cm}L{8.6cm}L{1.15cm}L{1.25cm}L{1.15cm}@{}}
+\tabhead \hd{ID} & \hd{Requirement} & \hd{Priority} & \hd{Phase} & \hd{Verify}\\ \endfirsthead
+\tabhead \hd{ID} & \hd{Requirement} & \hd{Priority} & \hd{Phase} & \hd{Verify}\\ \endhead
+\textbf{FR-25} & The user shall be able to configure the length of a simulation time step (for example one hour for detail, or half a day for a fast rehearsal). & Must & Sen.\,1 & Test\\
+\rowcolor{lightnavy!45}\textbf{FR-26} & The system shall make a run repeatable from its plan, population and random seed, so that two plan versions can be compared on the same virtual pilgrims. & Must & Sen.\,1 & Test\\
+\textbf{FR-27} & The user shall be able to inject a hazard (blocked gate, dropped luggage, crowd bottleneck, extreme heat, bus delay, route closure or medical incident) at any place and time. & Must & Sen.\,1 & Demo\\
+\rowcolor{lightnavy!45}\textbf{FR-28} & The user shall be able to pause, resume and stop a running simulation. & Should & Sen.\,1 & Demo\\
+\textbf{FR-29} & The system shall keep an event log that records, for every agent and step, what the agent saw, what it chose, why, and what happened next. & Must & Sen.\,1 & Insp.\\
+\rowcolor{lightnavy!45}\textbf{FR-30} & The system shall run the same plan with several random seeds and use the average result, because crowd behaviour is random. & Should & Sen.\,2 & Test\\
+\textbf{FR-31} & The system shall let the user save a set of hazard scenarios and reuse it to test every plan version against the same stress tests. & Should & Sen.\,2 & Test\\
+\bottomrule\end{longtable}
+
+\subsection{Risk detection and reporting}\label{fr:G5}
+Component: C6. Requirements FR-32 to FR-39.
+\begin{longtable}{@{}L{1.45cm}L{8.6cm}L{1.15cm}L{1.25cm}L{1.15cm}@{}}
+\tabhead \hd{ID} & \hd{Requirement} & \hd{Priority} & \hd{Phase} & \hd{Verify}\\ \endfirsthead
+\tabhead \hd{ID} & \hd{Requirement} & \hd{Priority} & \hd{Phase} & \hd{Verify}\\ \endhead
+\textbf{FR-32} & The system shall detect five categories of risk: crowding, heat, dehydration, exhaustion and separation from the group. & Must & Sen.\,1 & Test\\
+\rowcolor{lightnavy!45}\textbf{FR-33} & The system shall compute a crowd severity index from 0 to 100 for every time step. & Must & Sen.\,1 & Test\\
+\textbf{FR-34} & The system shall open a danger alert when a pilgrim enters a high-risk state and close it with a verdict: avoided, reduced, unchanged or worsened. & Must & Sen.\,1 & Test\\
+\rowcolor{lightnavy!45}\textbf{FR-35} & The system shall flag a route or place as a bottleneck when its load-to-capacity ratio exceeds a configurable threshold (for example 0.85) or its density crosses the safe limit. & Should & Sen.\,2 & Test\\
+\textbf{FR-36} & A planning and analysis agent shall analyse the simulation results, identify weaknesses and high-risk places, and examine their causes. & Must & Sen.\,1 & Demo\\
+\rowcolor{lightnavy!45}\textbf{FR-37} & The system shall write a six-part report at the end of each run: overview, decisions taken, every danger event, agent performance, suggested improvements with their evidence, and a final summary. & Must & Sen.\,1 & Insp.\\
+\textbf{FR-38} & Every report shall state its assumptions, its limitations and the evidence behind each recommendation. & Must & Sen.\,1 & Insp.\\
+\rowcolor{lightnavy!45}\textbf{FR-39} & The system shall produce reports in Arabic and in English. & Should & Sen.\,2 & Insp.\\
+\bottomrule\end{longtable}
+
+\subsection{Plan improvement and optimisation}\label{fr:G6}
+Component: C8. Requirements FR-40 to FR-47.
+\begin{longtable}{@{}L{1.45cm}L{8.6cm}L{1.15cm}L{1.25cm}L{1.15cm}@{}}
+\tabhead \hd{ID} & \hd{Requirement} & \hd{Priority} & \hd{Phase} & \hd{Verify}\\ \endfirsthead
+\tabhead \hd{ID} & \hd{Requirement} & \hd{Priority} & \hd{Phase} & \hd{Verify}\\ \endhead
+\textbf{FR-40} & The system shall support a human-supervised improvement loop: the planner changes the plan after reading a report, and the system runs it again on the same virtual pilgrims. & Must & Sen.\,1 & Demo\\
+\rowcolor{lightnavy!45}\textbf{FR-41} & The system shall compare two or more plan versions side by side on the same indicators (for example total bus waiting, longest bus queue, peak severity and share of ritual steps completed). & Must & Sen.\,1 & Demo\\
+\textbf{FR-42} & The system shall keep a version history of the plan with the results and the changes made in each version. & Should & Sen.\,1 & Insp.\\
+\rowcolor{lightnavy!45}\textbf{FR-43} & The system shall search for a better plan automatically: generate candidate plans, simulate them, score them and select the best, without the planner editing the plan by hand. & Must & Sen.\,2 & Demo\\
+\textbf{FR-44} & The system shall output the optimised plan with the number of pilgrims per zone and time slot, the buses per corridor, and the positions of marshals, police and ambulances. & Should & Sen.\,2 & Insp.\\
+\rowcolor{lightnavy!45}\textbf{FR-45} & The automatic search shall stop when the score improves by less than a set margin for three iterations in a row, when every place stays under its safe density, or when the iteration or compute budget is reached. & Should & Sen.\,2 & Test\\
+\textbf{FR-46} & The user shall be able to set the weights and constraints of the plan score (safety, speed, heat exposure, resources used, broken constraints). & Should & Sen.\,2 & Test\\
+\rowcolor{lightnavy!45}\textbf{FR-47} & The system shall recommend only fixes that were tested in simulation, each with its before and after numbers and a plain-language explanation. & Should & Sen.\,2 & Demo\\
+\bottomrule\end{longtable}
+
+\subsection{Dashboard and visualisation}\label{fr:G7}
+Component: C7. Requirements FR-48 to FR-54.
+\begin{longtable}{@{}L{1.45cm}L{8.6cm}L{1.15cm}L{1.25cm}L{1.15cm}@{}}
+\tabhead \hd{ID} & \hd{Requirement} & \hd{Priority} & \hd{Phase} & \hd{Verify}\\ \endfirsthead
+\tabhead \hd{ID} & \hd{Requirement} & \hd{Priority} & \hd{Phase} & \hd{Verify}\\ \endhead
+\textbf{FR-48} & The dashboard shall show a live map on which every pilgrim appears as an icon coloured by status: stable, needs support, high risk or panicking. & Must & Sen.\,1 & Demo\\
+\rowcolor{lightnavy!45}\textbf{FR-49} & The dashboard shall show a heatmap of where pressure is building. & Must & Sen.\,1 & Demo\\
+\textbf{FR-50} & The dashboard shall show a crowd summary: counts per status, the severity index and average hydration. & Must & Sen.\,1 & Demo\\
+\rowcolor{lightnavy!45}\textbf{FR-51} & The dashboard shall list danger alerts with their cause, place, time and verdict, and let the user filter them by risk category. & Must & Sen.\,1 & Demo\\
+\textbf{FR-52} & The user shall be able to replay a run and move through time with a slider. & Should & Sen.\,2 & Demo\\
+\rowcolor{lightnavy!45}\textbf{FR-53} & The user shall be able to select an agent and a step and see the reason behind that decision. & Should & Sen.\,1 & Demo\\
+\textbf{FR-54} & The system may show the simulation inside a 3D model of the holy sites. & Could & Future & Demo\\
+\bottomrule\end{longtable}
+
+\subsection{Platform, data and administration}\label{fr:G8}
+Component: C9. Requirements FR-55 to FR-60.
+\begin{longtable}{@{}L{1.45cm}L{8.6cm}L{1.15cm}L{1.25cm}L{1.15cm}@{}}
+\tabhead \hd{ID} & \hd{Requirement} & \hd{Priority} & \hd{Phase} & \hd{Verify}\\ \endfirsthead
+\tabhead \hd{ID} & \hd{Requirement} & \hd{Priority} & \hd{Phase} & \hd{Verify}\\ \endhead
+\textbf{FR-55} & An administrator shall be able to edit places, capacities, routes and model parameters, and every change shall be versioned. & Should & Sen.\,1 & Demo\\
+\rowcolor{lightnavy!45}\textbf{FR-56} & The system shall export plans, results and reports in readable formats (for example PDF and CSV). & Should & Sen.\,1 & Demo\\
+\textbf{FR-57} & The user interface shall be available in Arabic and English, with a fully mirrored right-to-left layout in Arabic. & Should & Sen.\,2 & Insp.\\
+\rowcolor{lightnavy!45}\textbf{FR-58} & The system may restrict functions by role (planner, viewer, administrator). & Could & Sen.\,2 & Test\\
+\textbf{FR-59} & The system may import official planning data (groups, hotels, schedules, transport assignments) when the authorities approve access. & Could & Future & Demo\\
+\rowcolor{lightnavy!45}\textbf{FR-60} & A pilgrim-facing layer (RAFEEQ) may show a pilgrim the personal ritual time windows taken from the plan. & Could & Future & Demo\\
+\bottomrule\end{longtable}

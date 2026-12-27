@@ -1,0 +1,3 @@
+\def \vhCurrentVersion {1.0}
+\def \vhCurrentDate {23.11.2026}
+\newsetsimple \vhAllAuthorsSet {OA, AB}

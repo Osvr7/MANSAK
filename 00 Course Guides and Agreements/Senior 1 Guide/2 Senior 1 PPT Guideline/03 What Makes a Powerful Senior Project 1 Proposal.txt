@@ -1,0 +1,47 @@
+What Makes a Powerful Senior Project 1 Proposal
+
+Many proposals are acceptable, but only some are powerful. A powerful proposal shows a real problem, a clear contribution, a sound design, and a credible plan.
+
+  Quality                             What examiners look for                                                   How to show it
+  ----------------------------------- ------------------------------------------------------------------------- ---------------------------------------------------------------
+  1. A real and specific problem      A defined problem with real users. Not a broad topic.                     Name who is affected and show one cited piece of evidence.
+  2. A clear gap                      Why existing solutions are not enough.                                    A short and fair comparison table.
+  3. A distinctive contribution       Something new or better, such as a new method, context, or user group.    State the contribution in one sentence.
+  4. A feasible scope                 A project that two semesters can complete.                                Show the scope, the exclusions, and the main dependency.
+  5. A sound design                   Users, requirements, and architecture that fit together.                  Show the users, key requirements, and one clear architecture.
+  6. A credible evaluation plan       Metrics, data, and baselines defined before building.                     Show how each objective will be measured.
+  7. Access to data or stakeholders   Real data, real users, or a real partner.                                 Name the data source, its status, and any collaborator.
+  8. Business and societal value      A clear market, customers, and value proposition. A concrete SDG link.    Show the market, the canvas, and one or two SDG targets.
+  9. Honesty and risk awareness       Completed, prototyped, and planned work are separated. Risks are named.   Label simulated results. Show risks and mitigations.
+  10. Professional teamwork           Clear roles and shared understanding.                                     Every member presents and answers with confidence.
+
+Extra Qualities That Make a Proposal Stand Out
+
+-   A working prototype that covers a complete user scenario.
+-   Collaboration with a hospital, company, association, or government entity.
+-   Use of real or locally relevant data.
+-   Attention to ethics, privacy, and bias from the start.
+-   A competition entry, award, or planned paper submission.
+
+Warning Signs of a Weak Proposal
+
+-   The problem is a general topic.
+-   The slides show features but never explain the problem they solve.
+-   No users, no requirements, or no evaluation plan.
+-   Prototype results are shown as if they were real.
+-   The data source is unknown and no backup plan exists.
+-   Many SDGs are listed with no explanation.
+-   Only one member can answer technical questions.
+
+Self-Check
+
+Answer Yes or No. Every No is a point to improve.
+
+1.  Can we state the problem and who it affects in one sentence?
+2.  Can we state what is new about our project in one sentence?
+3.  Have we identified every system user and their requirements?
+4.  Can we show how each objective will be measured?
+5.  Do we know where our data will come from and when?
+6.  Can we explain the concrete link to our SDG target?
+7.  Are we honest about what is simulated or planned?
+8.  Can every member answer questions about the whole project?

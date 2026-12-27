@@ -1,0 +1,53 @@
+Rehearsal and Final Checklist
+
+Complete this checklist as a team. Every unchecked item is a risk.
+
+1. Rehearsal
+
+-   ☐ We rehearsed the full presentation with a timer at least twice.
+-   ☐ Our presentation takes between 9 and 10 minutes.
+-   ☐ We reach the plan and conclusion slides on time.
+-   ☐ Every member presents a part, and transitions are smooth.
+-   ☐ We rehearsed a 5-minute question session.
+-   ☐ We know who answers which type of question.
+
+2. Content
+
+-   ☐ The problem, the gap, and our contribution are each stated clearly.
+-   ☐ Every system user and their key requirements are shown.
+-   ☐ The evaluation plan shows how each objective will be measured.
+-   ☐ The data source and its access status are stated.
+-   ☐ One or two SDG targets are explained with a concrete link.
+-   ☐ Main risks, mitigations, and Senior Project 2 milestones are shown.
+-   ☐ Completed, prototyped, and planned work are clearly separated.
+-   ☐ The title, names, terms, and numbers match our report.
+-   ☐ External statistics and figures are cited on the slides.
+
+3. Slides
+
+-   ☐ About 10 to 12 main slides, plus backup slides.
+-   ☐ Each slide has one message and a clear title.
+-   ☐ Body text is at least 20 pt.
+-   ☐ Diagrams and screenshots are readable from the back of the room.
+-   ☐ Spelling and grammar are checked.
+-   ☐ We ran the Presentation Review Prompt and fixed the main issues.
+-   ☐ The title slide shows the title, team, supervisor, course code, semester, and Effat College of Engineering.
+
+4. Prototype
+
+-   ☐ The walk-through shows one complete scenario in about one minute.
+-   ☐ Simulated parts are labelled.
+-   ☐ We have screenshots or a video that work without the internet.
+
+5. On the Day
+
+-   ☐ We arrive early and test the laptop, projector, and adapters.
+-   ☐ We have the slides as PPTX and PDF on a laptop and a USB drive.
+-   ☐ All members are dressed professionally and present on time.
+
+6. Submission
+
+-   ☐ We submitted the final report and slides on Blackboard before the deadline.
+-   ☐ The submitted slides are the version we will present.
+
+Final principle. Most presentation problems come from missing rehearsal or untested equipment. Prepare early.

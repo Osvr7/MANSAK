@@ -1,0 +1,37 @@
+\chapter{Economic Feasibility}
+\label{ch:economic}
+\verdict{Highly feasible for the current prototype; future costs grow with simulation size and are controlled by design.}
+
+\section{Current Expenditure}
+\begin{table}[H]\centering\small
+\caption{Project expenditure to date}\label{tab:expenditure}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Expense} & \textbf{Amount}\\\midrule
+Cloud computing & USD 0\\
+Paid map and reference data & USD 0\\
+Hosting infrastructure & USD 0\\
+External development services & USD 0\\
+AI assistant subscription used during development (Claude) & USD 200\\
+Other direct expenses & USD 0\\\midrule
+\textbf{Total} & \textbf{USD 200}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Resource Requirements}
+\begin{itemize}
+  \item \textbf{People:} two students (about 10--15 hours per week each) and two supervisors.
+  \item \textbf{Equipment:} students' own laptops; a university or cloud virtual machine for larger runs in Senior 2.
+  \item \textbf{Software:} open-source simulation and web libraries; OpenStreetMap data; a commercial LLM API (free tier used so far).
+\end{itemize}
+
+\section{Future Cost Model}
+The main variable cost is AI usage. It can be estimated from the prototype measurement of about 610 AI decisions (pilgrim queries) for a full Hajj with 43 pilgrims, that is about 14 decisions per pilgrim per full run \cite{MANSAKDesc}. Because the decisions of one step are batched into one API call, cost follows the tokens of each pilgrim's part of the batch rather than the number of calls:
+\[
+\text{AI cost per run} \approx 14 \times N_{\text{AI}} \times c_{\text{dec}},
+\]
+where $N_{\text{AI}}$ is the number of AI-driven pilgrims and $c_{\text{dec}}$ is the provider's price for the input and output tokens of one pilgrim's decision. Because only a sample of pilgrims needs AI reasoning and the rest follow rules and equations, $N_{\text{AI}}$ can be kept much smaller than the population. Other future costs are cloud computing for larger runs, storage of results, approved datasets and infrastructure for running several simulations at once. Each will be estimated from Senior 2 load tests before any commitment.
+
+\section{Benefits and Revenue Path}
+The main value of MANSAK is safer and better-prepared operations: problems found in a virtual rehearsal cost far less than problems found on the day. In the near term its value is measured by research outcomes, risk detection and the quality of its recommendations rather than by assumed revenue. The realistic commercial path is a pilot of SAR 1 million or less with the Ministry or a large service company after a field evaluation, followed by a tendered contract (2028 or later) \cite{MANSAKCustomer}.

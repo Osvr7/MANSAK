@@ -1,0 +1,35 @@
+% Data flow diagram, level 2: decomposition of process 3.0 Run simulation
+\begin{tikzpicture}
+\input{diagrams/dfdstyle.tex}
+\node[prc] (p1) at (0,0) {\textbf{3.1}\nodepart{two}Advance clock,\\open ritual windows,\\apply hazards};
+\node[prc] (p2) at (4.6,0) {\textbf{3.2}\nodepart{two}Perceive: location,\\crowd, weather, group};
+\node[prc] (p3) at (9.2,0) {\textbf{3.3}\nodepart{two}Update heat, hydration,\\fatigue, stress;\\danger score 0--100};
+\node[prc] (p4) at (9.2,-3.6) {\textbf{3.4}\nodepart{two}Decide: AI on trigger,\\rules otherwise};
+\node[prc] (p5) at (4.6,-3.6) {\textbf{3.5}\nodepart{two}Move: walk or\\board bus};
+\node[prc] (p6) at (0,-3.6) {\textbf{3.6}\nodepart{two}Staff agents act:\\police, marshals,\\ambulances};
+\node[prc] (p7) at (4.6,-6.9) {\textbf{3.7}\nodepart{two}Record decisions,\\events and KPIs};
+\node[ds] (d1) at (-0.2,2.6) {D1\quad Plans and versions};
+\node[ds] (d2) at (4.6,2.6) {D2\quad World, map, capacities};
+\node[ds] (d3) at (9.4,2.6) {D3\quad Population and agents};
+\node[ds] (d4) at (10.6,-6.9) {D4\quad Event and decision log};
+\node[ent] (ai) at (13.7,-3.6) {AI language-\\model service};
+\node[ent] (pl) at (-4.0,0) {Operations\\Planner};
+\draw[fl] (pl.east) -- node[fll, above=1pt]{step, hazards} (p1.west);
+\draw[fl] (d1.south) -- node[fll]{schedules, buses,\\staff posts} (p1.north);
+\draw[fl] (p1.east) -- node[fll, above=1pt]{time $t$, active\\hazards} (p2.west);
+\draw[fl] (d2.south) -- node[fll]{occupancy,\\capacities} (p2.north);
+\draw[fl] (p2.east) -- node[fll, above=1pt]{perception} (p3.west);
+\draw[fl] (d3.south) -- node[fll]{profile, memory} (p3.north);
+\draw[fl] (p3.south) -- node[fll]{state, reasons,\\trigger flag} (p4.north);
+\draw[fl] ([yshift=5pt]p4.east) -- node[fll, above=1pt]{prompt + feasible actions} ([yshift=5pt]ai.west);
+\draw[fl] ([yshift=-5pt]ai.west) -- node[fll, below=1pt]{action + reason} ([yshift=-5pt]p4.east);
+\draw[fl] (p4.west) -- node[fll, above=1pt]{chosen action} (p5.east);
+\draw[fl] (p5.north west) -- (2.3,-1.55) -- node[fll, pos=0.2]{new positions,\\bus loads} (2.3,1.7) -- ([xshift=-1.6cm]d2.south);
+\draw[fl] (p3.south west) -- node[fll, pos=0.3]{high-risk pilgrims} (p6.north east);
+\draw[fl] (p6.east) -- node[fll, above=1pt]{guidance,\\treatment} (p5.west);
+\draw[fl] (p5.south) -- node[fll]{moves, waits} (p7.north);
+\draw[fl] (p6.south) |- node[fll, pos=0.7]{responses} (p7.west);
+\draw[fl] (p4.south) -- (9.2,-5.6) -- node[fll, above=1pt]{decision + reason} (6.4,-5.6) -- (p7.north east);
+\draw[fl] (p7.east) -- node[fll, above=1pt]{log entries} (d4.west);
+\draw[fl] (p4.north east) to[bend right=20] node[fll, pos=0.5]{memory update} (d3.south east);
+\end{tikzpicture}

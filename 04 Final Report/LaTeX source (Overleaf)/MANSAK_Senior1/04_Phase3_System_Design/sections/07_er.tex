@@ -1,0 +1,30 @@
+\chapter{Entity-Relationship Diagram}
+\label{ch:er}
+The entity-relationship diagram (Figure~\ref{fig:er}) is the logical data model of the persistent store. Primary keys are underlined (PK) and foreign keys are in italics (FK). Cardinalities are written at the ends of each relationship.
+
+\begin{landscape}
+\begin{figure}[p]\centering
+\resizebox{\linewidth}{!}{\diag{er}}
+\caption{Entity-relationship diagram of MANSAK}\label{fig:er}
+\end{figure}
+\end{landscape}
+
+\begin{table}[H]\centering\small
+\caption{Data dictionary of the main entities}\label{tab:dd}
+\begin{tabularx}{\linewidth}{@{}L{3.6cm}Y@{}}
+\toprule
+\textbf{Entity} & \textbf{Meaning and key rules}\\\midrule
+USER, ROLE & People who use MANSAK and their role (planner, decision-maker, coordinator, administrator); the role decides access (FR-58).\\
+OPERATIONAL\_PLAN, PLAN\_VERSION & A plan owned by a user, with numbered, read-only versions; a new change creates a new version (FR-42).\\
+GROUP\_SCHEDULE & Departure time, route, ritual window and buses for one group in one version.\\
+STAFF\_POST & Number of police, marshals or ambulances at one location in one version.\\
+LOCATION, ROAD\_SEGMENT, ROUTE & Sites with capacity, area and coordinates; road segments with length and width; routes between two locations by mode.\\
+RITUAL\_WINDOW & The time window of a ritual at a location (for example, Wuquf at Arafat on the 9th from noon to sunset).\\
+HAMLAH\_GROUP, PILGRIM & Groups with nationality, language and hotel; synthetic pilgrims with age, sex, health level and mobility. No real personal data is stored (NFR-08).\\
+SCENARIO, HAZARD & Reusable conditions (temperature, population size) and the hazards they inject.\\
+SIMULATION\_RUN & One run of one plan version under one scenario with one seed; stores peak severity and status.\\
+EVENT\_LOG, DANGER\_ALERT & Every decision with its reason and source (AI or rule); alerts with cause, times and verdict.\\
+REPORT, PLAN\_COMPARISON & The six-part report of a run; comparisons of two versions with the change in each indicator.\\
+\bottomrule
+\end{tabularx}
+\end{table}

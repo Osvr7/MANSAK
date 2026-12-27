@@ -1,0 +1,67 @@
+Q&A Preparation Guide
+
+After your 10-minute presentation, the examiners have 5 minutes for questions. This is usually three to five questions.
+
+1. How to Answer a Question
+
+1.  Listen to the full question. Ask for clarification if it is unclear.
+2.  Give the direct answer first in one or two sentences.
+3.  Support it with evidence, such as a citation, a design reason, or a backup slide.
+4.  Stop. Keep each answer under about 45 seconds.
+
+Weak answer. “We will try many models and choose the best one.”
+
+Better answer. “We will compare three model families on the same development data and select by AUPRC and calibration. Backup slide 15 shows the plan.”
+
+2. Agree on Roles
+
+Decide who answers questions on the problem, the literature, the data, the design, the prototype, and the business model. One member answers each question. Every member must still understand the whole project.
+
+3. Questions Examiners Often Ask in Senior Project 1
+
+Problem and contribution
+
+-   What exactly is new compared with existing solutions?
+-   Who will use the system, and did you speak to real users or experts?
+
+Feasibility and data
+
+-   Where will your data come from, and do you have access now?
+-   What will you do if the data does not arrive on time?
+-   Can two students finish this in one semester?
+
+Design
+
+-   Why did you choose this architecture or technology?
+-   Which user has which permissions, and how is sensitive data protected?
+-   How does each requirement trace to your design?
+
+Evaluation
+
+-   How will you know the system works? Which metrics and baselines?
+-   How will you avoid overfitting or data leakage?
+
+Value and impact
+
+-   Who would pay for this system?
+-   How exactly does it support your SDG target?
+
+Honesty
+
+-   Which parts of the prototype are real and which are simulated?
+
+4. Prepare Backup Slides
+
+Prepare backup slides for the full requirements, the traceability matrix, the use case and sequence diagrams, the database design, the dataset description, the full schedule, and the detailed Business Model Canvas.
+
+5. Handle Difficult Questions Professionally
+
+-   If you do not know, say so and explain how you will find out.
+-   If an examiner points out a weakness, acknowledge it and explain how you will address it in Senior Project 2.
+-   Stay calm and respectful. A question is a chance to show your understanding.
+
+6. Practise
+
+Use Part 4 of the Presentation Review Prompt to generate questions from your own slides. Write short answers to the ten most likely questions and practise them aloud.
+
+Final principle. Good answers are short, honest, and supported by evidence.

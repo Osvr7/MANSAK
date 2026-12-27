@@ -1,0 +1,31 @@
+\chapter{Scenario Diagrams}
+\label{ch:scenarios}
+Four scenarios cover the core behaviour of MANSAK. Each is shown as a UML sequence diagram with the objects that collaborate, in time order from top to bottom. Solid arrows are calls, dashed arrows are returns, and framed regions are \texttt{loop}, \texttt{alt}, \texttt{opt} and \texttt{ref} fragments.
+
+\section{Scenario 1: Configure, Run and Monitor a Simulation}
+\textbf{Use cases:} UC-04, UC-05. \textbf{Narrative.} The planner selects plan version $n$, a time step, a random seed and the hazards, and starts the run. The plan manager validates the plan; the simulation engine creates the agents with the given seed, so that the same pilgrims can face another plan version later. At every step the engine asks the agents to act, sends their states to the risk detector, records every decision and event in the log and pushes the map, heatmap and key figures to the dashboard. The planner can pause, resume or stop at any time.
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\diag{seq_run}}
+\caption{Sequence diagram: configure, run and monitor a simulation (UC-04, UC-05)}\label{fig:seqrun}
+\end{figure}
+
+\section{Scenario 2: One Pilgrim Decision Step (Hybrid AI Decision)}
+\textbf{Requirements:} FR-09 to FR-12, NFR-01, NFR-03. \textbf{Narrative.} At each step a pilgrim observes its location, the crowd, the weather, hazards and its group, then the physics and body models update heat, hydration, fatigue and stress and compute a danger score from 0 to 100 with named reasons. Only when something changes for it (a ritual window opens, a hazard appears, its danger level changes or it loses its group) does the pilgrim ask the decision service. The service sends one batched request for all deciding pilgrims to the language model, with the list of feasible actions. If the answer is invalid, not feasible or missing, the rule fallback chooses a safe action, so the simulation never stops. The pilgrim then walks or queues for a bus.
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\diag{seq_decision}}
+\caption{Sequence diagram: one pilgrim decision step with the hybrid decision service}\label{fig:seqdec}
+\end{figure}
+
+\section{Scenario 3: Inject a Hazard and Handle a Danger Alert}
+\textbf{Use cases:} UC-06, UC-07. \textbf{Narrative.} The planner schedules a hazard (for example, a blocked gate at Mina West Gate at 08:00 on the 10th of Dhul-Hijjah). While it is active, the engine applies it to the world and the risk detector finds the pilgrims who enter a high-risk state. For each one the alert manager opens an alert with who, where and why, dispatches police, marshals or an ambulance, and shows the alert on the dashboard. When the risk falls or the run ends, the alert closes with a verdict: avoided, reduced, unchanged or worsened.
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\diag{seq_hazard}}
+\caption{Sequence diagram: inject a hazard and handle the danger alert (UC-06, UC-07)}\label{fig:seqhaz}
+\end{figure}
+
+\section{Scenario 4: Report, Revise and Compare Plan Versions}
+\textbf{Use cases:} UC-08, UC-09, UC-10. \textbf{Narrative.} After a run the planning and analysis agent reads the events, key figures and alerts, computes the indicators, finds bottlenecks and uses the language model only to write the findings from that evidence. The planner reads the six-part report, revises the plan (for example, more buses on a route or wider spacing between groups) and saves version $n{+}1$. The new version is run with the same seed and pilgrims, and the comparator shows the change in every indicator. The loop repeats until a new round brings no further improvement; in the Senior 2 target the plan optimiser (UC-11) closes this loop automatically.
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\diag{seq_improve}}
+\caption{Sequence diagram: report, revise and compare plan versions (UC-08, UC-09, UC-10)}\label{fig:seqimp}
+\end{figure}

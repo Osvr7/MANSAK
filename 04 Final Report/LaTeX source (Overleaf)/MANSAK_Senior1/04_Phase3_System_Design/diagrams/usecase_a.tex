@@ -1,0 +1,27 @@
+% Use case diagram A: plan preparation, world set-up and administration
+\begin{tikzpicture}
+\input{diagrams/ucstyle.tex}
+\def\dy{1.35}
+\node[uc] (u1) at (0,4.05) {UC-01\\Define or import the operational plan};
+\node[uc] (u3) at (0,4.05-\dy) {UC-03\\Generate a synthetic pilgrim population};
+\node[uc] (u2) at (0,4.05-2*\dy) {UC-02\\Configure the virtual world};
+\node[uc] (u14) at (0,4.05-3*\dy) {UC-14\\Manage map data, capacities, parameters};
+\node[uc] (u13) at (0,4.05-4*\dy) {UC-13\\Explain an agent's decision};
+\node[uc] (u12) at (0,4.05-5*\dy) {UC-12\\Export the plan and the results};
+\node[ucf] (u16) at (0,4.05-6*\dy) {UC-16\\View personal ritual windows (RAFEEQ)};
+\node[sysbox, fit=(u1)(u16), inner xsep=0.55cm, inner ysep=0.75cm, yshift=0.25cm] (sys) {};
+\node[font=\sffamily\small\bfseries, color=effatnavy, anchor=north] at (sys.north) {\rule{0pt}{11pt}MANSAK: preparation and administration};
+\pic at (-5.6, 2.3) {actor}; \node[alab] at (-5.6,1.55) {Operations\\Planner}; \coordinate (Pl) at (-5.25,2.5);
+\pic at (-5.6,-1.6) {actor}; \node[alab] at (-5.6,-2.35) {Administrator /\\Modeller}; \coordinate (Ad) at (-5.25,-1.4);
+\pic at (5.6, 1.4) {actor}; \node[alab] at (5.6,0.65) {Map and reference\\data \guillemotleft system\guillemotright}; \coordinate (Mp) at (5.25,1.6);
+\pic at (5.6,-2.2) {actor}; \node[alab] at (5.6,-2.95) {Decision-maker}; \coordinate (Dm) at (5.25,-2.0);
+\pic at (5.6,-4.3) {actor}; \node[alab] at (5.6,-5.05) {Pilgrim (future)}; \coordinate (Pg) at (5.25,-4.1);
+\begin{scope}[on background layer]
+\foreach \u in {u1,u3,u13,u12} \draw[assoc] (Pl) -- (\u.west);
+\foreach \u in {u2,u14,u3,u13} \draw[assoc] (Ad) -- (\u.west);
+\foreach \u in {u2,u14} \draw[assoc] (Mp) -- (\u.east);
+\draw[assoc] (Dm) -- (u12.east);
+\draw[assoc, dashed] (Pg) -- (u16.east);
+\end{scope}
+\draw[-{Stealth[length=2mm]}, dashed, effatnavy] (u3.south) -- node[right=2pt, font=\sffamily\tiny]{precondition} (u2.north);
+\end{tikzpicture}

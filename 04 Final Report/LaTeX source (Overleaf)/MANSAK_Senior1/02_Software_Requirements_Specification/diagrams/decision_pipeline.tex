@@ -1,0 +1,34 @@
+% Hybrid decision pipeline of one pilgrim at one time step (Phase 4)
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  box/.style={draw=effatnavy, fill=lightnavy, rounded corners=2pt, minimum height=9mm, text width=24mm, align=center},
+  ai/.style={box, fill=lightgold, draw=mansakgold},
+  dec/.style={draw=effatnavy, fill=white, diamond, aspect=2.2, inner sep=1pt, text width=17mm, align=center},
+  ar/.style={-{Stealth[length=2mm]}, draw=effatnavy, thick},
+  lbl/.style={font=\sffamily\tiny, text=mansakink}
+]
+\node[box] (obs) {1. Observe\\density, heat, group, timetable};
+\node[box, right=7mm of obs] (phys) {Physics models\\hydration, fatigue, heat, travel time};
+\node[box, right=7mm of phys] (score) {2. Danger score\\0--100 + named reasons};
+\node[dec, below=9mm of score] (trig) {Trigger?};
+\node[box, left=12mm of trig] (keep) {Keep current action};
+\node[box, below=9mm of trig] (feas) {Build feasible-action list};
+\node[ai, below=8mm of feas] (llm) {3a. LLM decides\\(one batched request for all deciding pilgrims)};
+\node[dec, left=10mm of llm] (valid) {Valid action in list?};
+\node[box, below=9mm of valid] (rule) {3b. Rule fallback\\deterministic policy};
+\node[box, left=10mm of valid] (act) {4. Act\\walk / queue for bus / rest / drink / rejoin};
+\node[box, above=9mm of act] (mem) {5. Remember\\what was seen, chosen and why};
+\draw[ar] (obs) -- (phys);
+\draw[ar] (phys) -- (score);
+\draw[ar] (score) -- (trig);
+\draw[ar] (trig) -- node[lbl, above]{no} (keep);
+\draw[ar] (trig) -- node[lbl, right]{yes} (feas);
+\draw[ar] (feas) -- (llm);
+\draw[ar] (llm) -- (valid);
+\draw[ar] (valid) -- node[lbl, above]{yes} (act);
+\draw[ar] (valid) -- node[lbl, right]{no / AI unavailable} (rule);
+\draw[ar] (rule) -| (act);
+\draw[ar] (keep) -| (mem.east);
+\draw[ar] (act) -- (mem);
+\draw[ar, dashed] (mem) |- node[lbl, pos=0.25, left]{next step} (obs);
+\end{tikzpicture}

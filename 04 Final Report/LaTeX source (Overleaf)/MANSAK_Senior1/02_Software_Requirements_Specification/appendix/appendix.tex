@@ -1,0 +1,41 @@
+\begin{appendices}
+
+\chapter{Glossary}
+\label{app:glossary}
+\begin{description}[leftmargin=0pt, itemsep=2pt]
+  \item[Agent] A virtual person or vehicle in the simulation that makes its own choices: pilgrim, bus, police, marshal or ambulance.
+  \item[Danger alert] A record opened when a pilgrim enters a high-risk state; it closes with a verdict: avoided, reduced, unchanged or worsened.
+  \item[Feasible action] An action that is physically possible for a pilgrim at a given moment (for example, continue to the next ritual, wait, rest, avoid the crowd, rejoin the group, go to an emergency point).
+  \item[Hazard] An event injected into a run: blocked gate, dropped luggage, bottleneck, bus delay or extreme heat.
+  \item[Planning and analysis agent] The component that reads a finished run, finds weak points and writes the six-part report.
+  \item[Rule fallback] The deterministic rule set that makes a decision when the AI service is unavailable or returns an unusable answer.
+  \item[Same seed] Running two plan versions with the same random seed so that the same virtual pilgrims face them, which makes the comparison fair.
+  \item[Six-part report] Overview, decisions taken, danger events, agent performance, suggested improvements with evidence, and final summary.
+  \item[Trigger] A change that makes a pilgrim ask the AI: a ritual window opens, a hazard appears, its danger level changes or it loses its group.
+\end{description}
+
+\chapter{User Stories}
+\label{app:stories}
+The user stories below express the requirements from the user's point of view, each with an acceptance criterion in Given/When/Then form.
+
+{\small
+\input{content/generated/stories}
+}
+
+\chapter{Traceability Matrix}
+\label{app:trace}
+Every functional requirement is linked to its component and to at least one use case.
+
+{\small
+\input{content/generated/trace}
+}
+
+\chapter{Open Issues (To Be Determined)}
+\label{app:tbd}
+\begin{enumerate}[label=TBD-\arabic*]
+  \item \textbf{Scope of automatic plan generation.} The supervisor agreement title refers to autonomous generation of plans, while the Senior 1 prototype keeps plan changes human-supervised. This specification places automatic plan search (FR-43 to FR-47, UC-11) in the Senior 2 target. To be confirmed with the supervisors.
+  \item \textbf{Numeric quality targets.} Proposed targets for performance and scalability (NFR-01, NFR-02) are to be confirmed after the Senior 2 load tests.
+  \item \textbf{Official data.} Tafweej time windows, camp allocation and crowd counts are not public; requests to the Ministry and the Royal Commission are pending.
+\end{enumerate}
+
+\end{appendices}

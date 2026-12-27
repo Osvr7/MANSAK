@@ -1,0 +1,32 @@
+\chapter{Problem Definition}
+\label{ch:problem}
+
+\section{The overall problem}
+Given an operational plan (group departure times, routes, bus fleet per route, staff positions) and a synthetic pilgrim population, MANSAK must predict how the plan will perform across the full Hajj and propose changes that make it safer and smoother. Safety depends on individual behaviour (when a tired pilgrim stops to rest, whether a lost pilgrim waits or searches), on crowd physics (density against capacity) and on logistics (bus capacity and timing). No single model covers all three, so MANSAK splits the problem into separate AI tasks, each with a clear input, output and quality criterion (Table~\ref{tab:tasks}).
+
+\begin{table}[H]
+\centering
+\caption{AI tasks in MANSAK}
+\label{tab:tasks}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.9cm}YYL{3.2cm}@{}}
+\tabhead \hd{Task} & \hd{Input} & \hd{Output} & \hd{Quality that matters}\\
+T1 Pilgrim decision & Pilgrim profile, state, memory, surroundings, list of feasible actions & One action and a one-sentence reason & Valid, plausible, explainable, cheap\\
+\rowcolor{lightnavy!45} T2 Danger estimation & Density, heat, hydration, fatigue, group distance & Danger score 0--100 with named reasons & Early, correct and explainable\\
+T3 Run analysis & Event log, metrics and alerts of a finished run & Six-part report with evidence-based advice & Grounded in the log, actionable\\
+\rowcolor{lightnavy!45} T4 Plan prediction (Senior 2) & Plan parameters & Predicted waiting, severity, completion & Accurate enough to rank plans\\
+T5 Plan search (Senior 2) & Plan space and objectives & Set of better plans (Pareto front) & Better than the baseline under all limits\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Why a hybrid design}
+Language models can reason about a situation described in words and produce human-like choices and explanations \cite{Park2023}, but they are slow and costly per call, can invent impossible actions and should not be trusted with arithmetic. Rules are fast and predictable but cannot cover every situation. Physical quantities such as density and dehydration are best computed by equations \cite{Helbing2000,Moussaid2011}. MANSAK therefore follows the same split as recent crowd studies, in which the language model decides and a crowd model executes \cite{Calzolari2026}:
+\begin{itemize}
+  \item \textbf{Equations} compute everything measurable: density against capacity, heat stress, hydration, fatigue and travel time.
+  \item \textbf{The language model} chooses among feasible actions only when a pilgrim's situation changes, and gives a reason.
+  \item \textbf{Rules} decide whenever the model is unavailable or its answer is unusable, so that a run always finishes.
+\end{itemize}
+
+\section{Research questions addressed}
+The AI work answers RQ1 (how to encode ritual and group behaviour in agents) and prepares RQ2 (can a plan be improved against a baseline), RQ3 (robustness under changed conditions) and RQ4 (agreement with real observations). Senior 1 provides first evidence for RQ1 and RQ2; RQ3 and RQ4 are addressed by the planned experiments of Chapter~\ref{ch:planned}.

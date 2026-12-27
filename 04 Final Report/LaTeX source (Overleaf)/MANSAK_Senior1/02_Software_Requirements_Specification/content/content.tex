@@ -1,0 +1,306 @@
+% ===========================================================================
+% CONTENT OF THE SOFTWARE REQUIREMENTS SPECIFICATION
+% Structure follows IEEE Std 830 / ISO/IEC/IEEE 29148.
+% Requirement tables are generated from the project's requirements data
+% (content/generated/*.tex). Edit those through the generator, not by hand.
+% ===========================================================================
+\input{content/generated/fr_count}
+
+% ===========================================================================
+\chapter{Introduction}
+\label{ch:intro}
+% ===========================================================================
+
+\section{Purpose}
+This document specifies the software requirements of \textbf{MANSAK}, a cognitive digital twin that rehearses a complete Hajj operational plan with AI-assisted virtual pilgrims and operational agents, detects where and why problems appear, reports them with evidence, and supports the improvement of the plan before the season begins. It defines what the system shall do (functional requirements), how well it shall do it (non-functional requirements), the interfaces it shall provide and the constraints under which it is built.
+
+The specification covers the Senior Project 1 prototype (Fall 2026) and the target capabilities of Senior Project 2 (Spring 2027). Each requirement is tagged with its phase so that the delivered scope of each semester is unambiguous. This document is the baseline for the Phase 3 design (context diagram, use cases, scenario, data flow, class and entity-relationship diagrams, user interface designs) and for acceptance testing.
+
+\section{Document Conventions}
+\begin{itemize}
+  \item Requirements use the word \textbf{shall}. Each has a unique identifier: \texttt{FR-nn} (functional), \texttt{NFR-nn} (non-functional), \texttt{UC-nn} (use case), \texttt{A-nn}/\texttt{S-nn} (human and system actors), \texttt{CN-nn} (constraint), \texttt{AS-nn} (assumption), \texttt{DP-nn} (dependency), \texttt{US-nn} (user story). Identifiers are never reused.
+  \item \textbf{Priority} follows MoSCoW: \emph{Must} (needed for the system to fulfil its purpose), \emph{Should} (important, not vital), \emph{Could} (desirable if time allows).
+  \item \textbf{Phase}: \emph{Sen.\,1} = Senior Project 1 prototype; \emph{Sen.\,2} = Senior Project 2 target; \emph{Future} = after the capstone.
+  \item \textbf{Verification}: \emph{Test} (automated or scripted test), \emph{Demo} (shown running), \emph{Insp.} (inspection of the product or a document), \emph{Anal.} (analysis or measurement).
+  \item Numeric targets in the non-functional requirements that are not yet measured are marked \emph{proposed}; they will be confirmed with the supervisors.
+\end{itemize}
+
+\section{Intended Audience and Reading Suggestions}
+\begin{table}[H]\centering\small
+\caption{Intended readers of this specification}\label{tab:audience}
+\begin{tabularx}{\linewidth}{@{}L{3.6cm}Y@{}}
+\toprule
+\textbf{Reader} & \textbf{Suggested reading}\\\midrule
+Supervisors and examiners & Chapters~\ref{ch:intro} and \ref{ch:overall}; summaries in Chapter~\ref{ch:features}; Chapter~\ref{ch:nfr}.\\
+Development team & All chapters; detailed use cases in Section~\ref{sec:ucdesc}; traceability in Appendix~\ref{app:trace}.\\
+Testers & Chapters~\ref{ch:features} and \ref{ch:nfr} (verification column) and the user stories in Appendix~\ref{app:stories}.\\
+Ministry of Hajj and Umrah and partners & Sections~\ref{sec:scope}, \ref{sec:perspective} and \ref{sec:userclasses}.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Product Scope}
+\label{sec:scope}
+Every year more than 1.7 million pilgrims perform Hajj within a few days and a few square kilometres. In Hajj 1447H (2026) the General Authority for Statistics counted 1,707,301 pilgrims, of whom 1,546,655 came from abroad \cite{GASTAT2026}. All of them follow the same ritual sequence at fixed places and within fixed time windows, so the safety of the crowd depends on the \emph{operational plan}: when each group moves, which routes it uses, how many buses run between the holy sites and where police, marshals and medical teams are placed. Today such a plan is mostly tested on the day itself.
+
+MANSAK lets planners rehearse the whole plan in a virtual Hajj before the season. Its objectives are to:
+\begin{enumerate}[label=O\arabic*.]
+  \item rehearse a complete Hajj operational plan, across every ritual day, in a virtual world;
+  \item represent pilgrims as individuals with a profile, feelings, memory and a group, together with buses, police, marshals and ambulances;
+  \item detect rising danger early (crowding, heat, dehydration, exhaustion and group separation) and explain its cause;
+  \item turn each run into a structured six-part report with evidence-based recommendations; and
+  \item support a test--improve--retest loop until the plan stops improving: supervised by the planner in Senior 1 and automated in the Senior 2 target.
+\end{enumerate}
+MANSAK is a \textbf{pre-season planning and decision-support tool}. It is not a real-time operational control system, it does not replace official monitoring systems and it does not issue instructions to real pilgrims.
+
+\section{Definitions, Acronyms and Abbreviations}
+\begin{acronym}[NSGA-II]
+  \acro{ABM}{Agent-Based Modelling}
+  \acro{AI}{Artificial Intelligence}
+  \acro{API}{Application Programming Interface}
+  \acro{DFD}{Data Flow Diagram}
+  \acro{ERD}{Entity-Relationship Diagram}
+  \acro{GASTAT}{General Authority for Statistics, Saudi Arabia}
+  \acro{GIS}{Geographic Information System}
+  \acro{KPI}{Key Performance Indicator}
+  \acro{LLM}{Large Language Model}
+  \acro{MoHU}{Ministry of Hajj and Umrah}
+  \acro{NSGA-II}{Non-dominated Sorting Genetic Algorithm II}
+  \acro{OSM}{OpenStreetMap}
+  \acro{PDPL}{Personal Data Protection Law (Saudi Arabia)}
+  \acro{RCMC}{Royal Commission for Makkah City and Holy Sites}
+  \acro{SRS}{Software Requirements Specification}
+  \acro{UI}{User Interface}
+\end{acronym}
+\textbf{Glossary.} \emph{Operational plan}: the schedules, routes, bus allocations and staff posts for each ritual day. \emph{Tafweej}: the official scheduling of pilgrim groups to sites and time slots. \emph{Hamlah}: a pilgrim group served by one service provider. \emph{Severity index}: one number from 0 to 100 summarising the condition of the whole crowd. \emph{Danger score}: a per-pilgrim score from 0 to 100 with named reasons. \emph{Plan version}: a saved, numbered state of the operational plan (v0, v1, \ldots). Further terms are listed in Appendix~\ref{app:glossary}.
+
+\section{References}
+This specification follows IEEE Std 830 \cite{IEEE830} and ISO/IEC/IEEE 29148 \cite{ISO29148}. Project sources are the MANSAK Feasibility Study, the MANSAK project description and prototype results \cite{MANSAKDesc}, the customer research report \cite{MANSAKCustomer} and the literature review summarised in the term paper. External sources are listed in the bibliography.
+
+\section{Overview of the Document}
+Chapter~\ref{ch:overall} describes the product as a whole. Chapter~\ref{ch:interfaces} specifies the external interfaces. Chapter~\ref{ch:features} specifies the system features as use cases and functional requirements. Chapter~\ref{ch:nfr} specifies the quality requirements and Chapter~\ref{ch:other} the data, legal and other requirements. The appendices contain the glossary, user stories, traceability matrix and open issues.
+
+% ===========================================================================
+\chapter{Overall Description}
+\label{ch:overall}
+% ===========================================================================
+
+\section{Product Perspective}
+\label{sec:perspective}
+MANSAK is a new, self-contained web-based system. It takes an operational plan as input and returns an improved, tested plan with a report as output. Figure~\ref{fig:context} shows its context: the people who use it, the AI language-model service it relies on, the open map and statistical data it uses, and the official platforms it may connect to in the future with approval.
+
+\begin{figure}[H]\centering
+\resizebox{0.98\linewidth}{!}{\diag{context}}
+\caption{System context of MANSAK (data flow diagram, level 0). Dashed elements are future links.}\label{fig:context}
+\end{figure}
+
+MANSAK complements existing national tools. Nusuk organises pilgrims' journeys and permits \cite{Nusuk}; the Ministry's Tafweej platform schedules and monitors groups; real-time monitoring is run by the security authorities \cite{MANSAKCustomer}. MANSAK sits \emph{before} these tools: it tests a schedule in a virtual Hajj before it is issued. Internally, the system is organised in seven layers (Figure~\ref{fig:arch}).
+
+\begin{figure}[H]\centering
+\resizebox{0.98\linewidth}{!}{\diag{architecture}}
+\caption{Seven-layer architecture of MANSAK. Data flows up from Layer 1; plans flow out of Layer 6.}\label{fig:arch}
+\end{figure}
+
+\section{Product Functions}
+At the highest level MANSAK shall:
+\begin{enumerate}
+  \item accept and validate an operational plan and keep every version of it;
+  \item build a virtual world: the holy sites with capacities, roads, the ritual timetable, groups and hotels;
+  \item generate a synthetic pilgrim population and the operational agents (buses, police, marshals, ambulances);
+  \item run the plan step by step, with hybrid decisions (AI on triggers, rules and physics otherwise) and injected hazards;
+  \item detect five risk categories, score each pilgrim from 0 to 100 and open and close danger alerts;
+  \item show the run on a live map with a pressure heatmap, crowd summary and alert list;
+  \item write a six-part report with evidence-based recommendations;
+  \item compare plan versions run on the same virtual pilgrims and, in the Senior 2 target, search for an improved plan automatically.
+\end{enumerate}
+The system is organised in nine components (Table~\ref{tab:components}); the functional requirements of Chapter~\ref{ch:features} are grouped by these components.
+
+{\small
+\input{content/generated/components}
+}
+\vspace{-1em}
+\addtocounter{table}{-1}\captionof{table}{System components}\label{tab:components}
+
+\section{User Classes and Characteristics}
+\label{sec:userclasses}
+The main customer is the Ministry of Hajj and Umrah, whose crowd-scheduling team designs the Tafweej schedules and decides on plans \cite{MANSAKCustomer}. The user classes below are derived from the stakeholder analysis and the project personas; the Operations Planner is the primary user class.
+
+{\small
+\input{content/generated/user_classes}
+}
+\vspace{-1em}
+\addtocounter{table}{-1}\captionof{table}{User classes}\label{tab:userclasses}
+
+\textbf{Actors.} The human and system actors used in the use cases are listed in Table~\ref{tab:actors}.
+
+{\small
+\input{content/generated/actors}
+}
+\vspace{-1em}
+\addtocounter{table}{-1}\captionof{table}{Actors}\label{tab:actors}
+
+\textbf{Stakeholders.} The wider set of stakeholders, with what each needs from MANSAK, is given in Table~\ref{tab:stakeholders}.
+
+{\small
+\input{content/generated/stakeholders}
+}
+\vspace{-1em}
+\addtocounter{table}{-1}\captionof{table}{Stakeholders}\label{tab:stakeholders}
+
+\section{Operating Environment}
+\begin{itemize}
+  \item \textbf{Client:} a current desktop web browser (Chrome, Edge, Firefox or Safari) on a screen of at least 1366$\times$768; Arabic and English interface.
+  \item \textbf{Server:} a simulation and web server running on a standard workstation or cloud virtual machine; the prototype runs on a single developer machine without paid cloud infrastructure.
+  \item \textbf{External services:} a commercial LLM API (the prototype uses Google Gemini) reached over HTTPS; OpenStreetMap tiles and road data \cite{OSM}.
+  \item \textbf{Storage:} a relational database for plans, runs and reports (logical model in the Phase 3 design) and files for map data and exports.
+\end{itemize}
+
+\section{Design and Implementation Constraints}
+{\small
+\input{content/generated/constraints}
+}
+\vspace{-1em}
+\addtocounter{table}{-1}\captionof{table}{Design and implementation constraints}\label{tab:constraints}
+
+\section{User Documentation}
+The system shall be delivered with: a user guide for planners (Arabic and English) covering plan editing, runs, hazards, alerts, reports and comparison; an administrator guide for map data, capacities and parameters; a model documentation file that lists every parameter, its value, its source and its assumption (NFR-20); and in-application help on each screen.
+
+\section{Assumptions and Dependencies}
+{\small
+\input{content/generated/assumptions}
+}
+\vspace{-1em}
+\addtocounter{table}{-1}\captionof{table}{Assumptions}\label{tab:assumptions}
+
+{\small
+\input{content/generated/dependencies}
+}
+\vspace{-1em}
+\addtocounter{table}{-1}\captionof{table}{Dependencies}\label{tab:dependencies}
+
+\textbf{Out of scope.}
+\input{content/generated/out_of_scope}
+
+% ===========================================================================
+\chapter{External Interface Requirements}
+\label{ch:interfaces}
+% ===========================================================================
+
+\section{User Interfaces}
+The user interface is a web dashboard with a left navigation bar (Plans, World and data, Run simulation, Live dashboard, Reports, Compare) and a language switch (Arabic right-to-left, English left-to-right). The screens are specified as wireframes in the Phase 3 design; their requirements are:
+\begin{description}[leftmargin=0pt]
+  \item[UI-1 Sign-in.] Email and password. When roles are enabled (Senior 2), the role is assigned by the administrator and decides which screens are shown (FR-58); it is never chosen at sign-in.
+  \item[UI-2 Plan editor.] One tab per ritual day; a table of group schedules (group, departure time, route, buses, staff); a route preview on the map; a validation report that blocks a run until errors are fixed (FR-01, FR-02, FR-42).
+  \item[UI-3 Run configuration.] Plan version, scenario, population size, time step, random seed, AI on/off and a list of hazards to inject (FR-25, FR-26, FR-27).
+  \item[UI-4 Live dashboard.] Key figures (day, ritual, severity index, high-risk count, longest bus queue), a live map with pilgrims coloured by status, a pressure heatmap, an alert feed, a time slider and pause/stop controls (FR-48 to FR-52, FR-28).
+  \item[UI-5 Alerts and explanation.] Alert list filtered by cause and place; for each pilgrim the danger score, its reasons, the feasible actions, the chosen action and its plain-language reason (FR-34, FR-51, FR-53).
+  \item[UI-6 Report viewer.] Six tabs (overview, decisions, danger events, agent performance, improvements, summary); export as PDF in Arabic or English, CSV and plan file (FR-37 to FR-39, FR-56).
+  \item[UI-7 Plan comparison.] Side-by-side KPIs of two or more versions run on the same seed, with a chart and a recommendation (FR-41).
+\end{description}
+All screens shall meet NFR-10 (usability), NFR-11 (localisation) and NFR-19 (accessibility).
+
+\section{Hardware Interfaces}
+MANSAK has no dedicated hardware. It shall run on commodity x86-64 or ARM64 machines. Larger runs (Senior 2) may use a multi-core cloud virtual machine; no GPU is required, because AI inference is performed by the external LLM service.
+
+\section{Software Interfaces}
+\begin{table}[H]\centering\small
+\caption{Software interfaces}\label{tab:swif}
+\begin{tabularx}{\linewidth}{@{}L{3.2cm}L{3.1cm}Y@{}}
+\toprule
+\textbf{Interface} & \textbf{Direction / format} & \textbf{Content and rules}\\\midrule
+LLM service (S-01) & Out: prompt; In: JSON & One batched request per step for all pilgrims that must decide. The request contains the situation in plain words and the list of feasible actions; the response must name one feasible action and a one-sentence reason. Invalid or missing responses trigger the rule fallback (FR-10, FR-11). API keys are kept on the server only.\\
+Map and road data (S-02) & In: OSM extract, GeoJSON & Road network, site polygons and points of interest for Makkah, Mina, Muzdalifah and Arafat \cite{OSM}; capacities and areas are added by the administrator (FR-03, FR-55).\\
+Reference statistics (S-02) & In: CSV & Population size and mix (for example GASTAT totals, sex and origin) used to generate the synthetic population (FR-05).\\
+Plan files & In/Out: JSON, CSV & Import and export of operational plans and plan versions (FR-01, FR-56).\\
+Official platforms (S-03) & In: to be agreed & Future, with approval: approved schedules, groups and camp layouts (FR-59).\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Communications Interfaces}
+The browser communicates with the server over HTTPS. Live simulation updates shall be pushed to the dashboard (for example through WebSockets or server-sent events) at least once per simulated step. Calls to the LLM service use HTTPS with the provider's authentication; no personal data is sent to the service, because all pilgrims are synthetic (NFR-08).
+
+% ===========================================================================
+\chapter{System Features}
+\label{ch:features}
+% ===========================================================================
+MANSAK has \nFR{} functional requirements in eight groups (\nFRmust{} of them Must) and \nUC{} use cases. This chapter first presents the use case model and then the functional requirements, grouped by component.
+
+\section{Use Case Model}
+The use case model is split into two diagrams for readability: preparation and administration (Figure~\ref{fig:uca}) and simulation, analysis and improvement (Figure~\ref{fig:ucb}).
+
+\begin{figure}[H]\centering
+\resizebox{0.86\linewidth}{!}{\diag{usecase_a}}
+\caption{Use case diagram A: plan preparation, world set-up and administration}\label{fig:uca}
+\end{figure}
+
+\begin{figure}[H]\centering
+\resizebox{0.86\linewidth}{!}{\diag{usecase_b}}
+\caption{Use case diagram B: simulation, analysis and plan improvement}\label{fig:ucb}
+\end{figure}
+
+{\small
+\input{content/generated/uc_summary}
+}
+\vspace{-1em}
+\addtocounter{table}{-1}\captionof{table}{Use case summary}\label{tab:ucsummary}
+
+\section{Use Case Descriptions}
+\label{sec:ucdesc}
+Each use case is described with its actors, goal, precondition, trigger, main and alternative flows, postcondition and related requirements.
+
+{\small
+\input{content/generated/uc_descriptions}
+}
+
+\section{Functional Requirements}
+\label{sec:fr}
+{\small
+\input{content/generated/fr_tables}
+}
+
+% ===========================================================================
+\chapter{Non-functional Requirements}
+\label{ch:nfr}
+% ===========================================================================
+The quality requirements below state how well MANSAK shall work. Where the prototype already has a measured value it is given as the baseline; values marked \emph{proposed} will be confirmed with the supervisors.
+
+{\small
+\input{content/generated/nfr_table}
+}
+\vspace{-1em}
+\addtocounter{table}{-1}\captionof{table}{Non-functional requirements}\label{tab:nfr}
+
+\section{Safety Requirements}
+MANSAK supports decisions about a safety-critical event. It shall therefore: present results as comparisons between simulated scenarios, never as predictions of real incidents (NFR-07); show the assumptions, limits and evidence of every finding in the report (FR-38); keep plan changes under human control in Senior 1 and require human approval of any automatically generated plan (NFR-07, US-18); and restrict AI decisions to physically feasible actions with a rule-based fallback (FR-10, FR-11).
+
+\section{Security Requirements}
+Access shall be role-based (FR-58, NFR-09); passwords shall be stored as salted hashes; API keys shall never reach the browser; all traffic shall use HTTPS; plan versions and reports shall be read-only once saved, and every change shall be recorded with user and time (NFR-16). Prompts sent to the LLM shall be built from system data only, and responses shall be parsed and checked against the feasible-action list before use, which also limits the effect of malformed or injected text.
+
+\section{Software Quality Attributes}
+Maintainability (NFR-12), testability (NFR-18) and extensibility (NFR-17) are achieved by the layered architecture of Figure~\ref{fig:arch}: each agent type, risk model and decision method is a separate module behind an interface, and every run is reproducible from its plan version, scenario and random seed (NFR-05).
+
+% ===========================================================================
+\chapter{Other Requirements}
+\label{ch:other}
+% ===========================================================================
+
+\section{Data Requirements}
+MANSAK stores the following persistent data (the logical model is the entity-relationship diagram of the Phase 3 design):
+\begin{itemize}
+  \item \textbf{Plans:} operational plans, numbered versions with change notes, group schedules, routes, bus allocations and staff posts.
+  \item \textbf{World:} locations with type, capacity and area; road segments with length and width; ritual windows; hotels and groups.
+  \item \textbf{Population:} synthetic pilgrim records (age, sex, nationality, language, health level, mobility, group); no real personal data.
+  \item \textbf{Runs:} scenario, hazards, random seed, time step, status; an event log of every decision with its reason and its source (AI or rule); danger alerts with cause and verdict.
+  \item \textbf{Outputs:} six-part reports and plan comparisons.
+\end{itemize}
+Retention: plan versions, runs and reports are kept for the life of a project and can be exported. Data sources and parameter values shall be documented with their origin (NFR-20).
+
+\section{Legal and Regulatory Requirements}
+Any future use of real pilgrim or operational data shall comply with the Saudi Personal Data Protection Law \cite{PDPL}, be anonymised and be used only with written permission of the data owner. Map data shall be used under the OpenStreetMap licence \cite{OSM}. Material from the Balady Atlas and other portals marked ``all rights reserved'' shall be used for viewing only unless permission is granted.
+
+\section{Internationalisation}
+The interface and the reports shall be available in Arabic and English (FR-39, FR-57, NFR-11), with right-to-left layout for Arabic and Hijri and Gregorian dates.
+
+\section{Ethical Requirements}
+Pilgrim profiles shall be based on physical and situational factors (age, health, mobility, heat exposure) and not on cultural stereotypes; nationality is used only for group membership and language. The Hajj shall be represented respectfully and accurately.

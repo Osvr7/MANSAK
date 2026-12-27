@@ -1,0 +1,21 @@
+\chapter{Data Feasibility}
+\label{ch:data}
+\verdict{Feasible for a prototype with public information and synthetic data; official data would significantly improve accuracy.}
+
+\begin{table}[H]\centering\small
+\caption{Data sources and availability}\label{tab:datasources}
+\begin{tabularx}{\linewidth}{@{}L{4.2cm}L{3.6cm}Y@{}}
+\toprule
+\textbf{Data} & \textbf{Source} & \textbf{Status}\\\midrule
+Pilgrim totals, sex, origin, arrival mode & GASTAT Hajj reports \cite{GASTAT2025,GASTAT2026} & Available (2026: 1,707,301 pilgrims; 52.3\% male)\\
+Pilgrims by age group and gender & Ministry of Hajj and Umrah open data \cite{MoHU} & Published as files; to be downloaded\\
+Roads, sites, facilities & OpenStreetMap \cite{OSM}; Balady open data & Available\\
+Site areas and capacities & Published references; Royal Commission maps & Partly available; some values conflict\\
+Walking speed and density & Hajj video study; pedestrian experiments \cite{Helbing2007} & Available from research\\
+Heat and climate & Zittis et al. \cite{Zittis2025}; National Center for Meteorology & Research available; hourly data by request\\
+Tafweej time windows, camp allocation, crowd counts & Ministry, Royal Commission & Not public; request required\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Synthetic population.} Until official data is available, MANSAK generates virtual pilgrims whose size and mix follow published statistics, with documented assumptions for profiles, walking speeds and health. This allows development and testing without any personal data. Conclusions drawn from synthetic data are comparisons between simulated scenarios, not exact predictions of real conditions; every report states this.

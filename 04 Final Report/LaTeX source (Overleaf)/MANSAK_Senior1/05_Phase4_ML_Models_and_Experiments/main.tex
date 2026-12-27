@@ -1,0 +1,36 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MANSAK -- Phase 4: AI / ML Models, Experiments and Cyber-Security Techniques
+%% Structure follows "Structuring Deep Learning Projects" (Dr. Naila Marir):
+%% clear problem -> data split -> one evaluation metric -> quick first model ->
+%% improvement loop (error analysis, experiment log).
+%% Compiler: pdfLaTeX + BibTeX
+%% NOTE: revise with the supervisor and obtain approval (Chapter 9).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[a4paper,11pt,oneside]{report}
+\usepackage{mansak}
+\usepackage{cite}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,calc,fit}
+\renewcommand{\docshorttitle}{Phase 4: AI Models and Experiments}
+\hypersetup{pdftitle={MANSAK Phase 4 AI Models and Experiments},pdfauthor={Osama Raed Abutaha, Ahmad Baabod}}
+\begin{document}
+\mansaktitlepage{Phase 4: AI Models and Experiments}{The AI and machine-learning models MANSAK needs, the experiments done in Senior 1, and the security techniques that protect them}{1.0}{23 November 2026}
+\pagenumbering{roman}
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+\input{sections/01_intro}
+\input{sections/02_problem}
+\input{sections/03_models}
+\input{sections/04_data_metrics}
+\input{sections/05_experiments}
+\input{sections/06_error_analysis}
+\input{sections/07_planned}
+\input{sections/08_security}
+\input{sections/09_conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

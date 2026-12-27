@@ -1,0 +1,45 @@
+\chapter{Data, Data Split and Evaluation Metrics}
+\label{ch:data}
+
+\section{Data used}
+MANSAK does not train on personal data. Its inputs are:
+\begin{itemize}
+  \item \textbf{Synthetic pilgrim population} generated from published statistics: pilgrim counts by origin and gender from the General Authority for Statistics \cite{GASTAT2026}, with age group, health level and experience assigned by documented rules.
+  \item \textbf{World model:} holy sites, routes and capacities from open map data \cite{OSM} and published sources, and the ritual timetable of Dhul-Hijjah 8--13.
+  \item \textbf{Scenario parameters:} temperature, plan version, hazards and random seed.
+  \item \textbf{Simulation output:} event logs, decisions with reasons, alerts and metrics. These are the training data for the Senior 2 surrogate (M6).
+\end{itemize}
+
+\section{Data split: scenarios and seeds}
+In image classification the data are split into training, development and test sets. In a simulation study the equivalent is a split of \emph{scenarios and random seeds}, so that tuning is not judged on the same cases it was tuned on:
+\begin{table}[H]
+\centering
+\caption{Scenario and seed split}
+\label{tab:split}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.3cm}YL{3.6cm}@{}}
+\tabhead \hd{Set} & \hd{Content} & \hd{Used for}\\
+Development & Baseline heat (37\,\textdegree C), original plan, development seeds & Tuning rules, prompts, thresholds\\
+\rowcolor{lightnavy!45} Comparison & Same population and seed for every plan version & Fair comparison of plans A--E\\
+Held-out stress & Unseen seeds, hotter days, bus delays, blocked gates, larger crowds & Robustness (RQ3), final report only\\
+\rowcolor{lightnavy!45} Validation & Published Hajj observations (transport timetables, crowd counts) & Agreement with reality (RQ4)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Running every plan version with the \emph{same seed} means the same virtual pilgrims face each plan, so differences in the results come from the plan and not from chance.
+
+\section{One evaluation metric}
+Following the single-number-metric principle \cite{Marir2026DL}, MANSAK ranks plan versions by one \textbf{optimising metric} and accepts a plan only if it meets all \textbf{satisficing metrics}:
+\begin{itemize}
+  \item \textbf{Optimising:} minimise total bus waiting (pilgrim-steps spent waiting for a bus; with the one-hour steps of E2 these are pilgrim-hours).
+  \item \textbf{Satisficing:}
+  \begin{enumerate}
+    \item peak severity index not higher than the baseline plan;
+    \item ritual-step completion of at least 90\%;
+    \item no infeasible action executed (validity 100\%);
+    \item AI cost within the run's allowance.
+  \end{enumerate}
+\end{itemize}
+Additional metrics are reported for insight but do not decide the ranking: longest queue, number of danger alerts and their verdicts, average hydration, and AI decisions, API calls and latency per step.
+
+\keybox{Note}{The metric above was fixed in this report and then applied to the Senior 1 results in Section~\ref{sec:apply}. The thresholds (for example 90\% completion) are proposals to be confirmed with the supervisor and, later, with domain experts.}

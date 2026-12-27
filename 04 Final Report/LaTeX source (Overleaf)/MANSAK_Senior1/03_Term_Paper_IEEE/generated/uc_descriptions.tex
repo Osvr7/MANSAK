@@ -1,0 +1,287 @@
+\subsubsection*{UC-01: Define or import the operational plan}\label{uc:UC-01}
+\begin{longtable}{@{}>{\columncolor{lightnavy!60}\sffamily\small\bfseries}L{3.1cm}L{11.6cm}@{}}
+\toprule
+Use case ID & UC-01 \\
+Name & Define or import the operational plan \\
+Primary actor & A-01 Operations Planner \\
+Secondary actors & None \\
+Goal & Give MANSAK the plan that will be tested. \\
+Precondition & The virtual world (UC-02) exists. \\
+Trigger & The planner starts a new plan. \\
+Main flow & \begin{enumerate}[nosep,leftmargin=*]\item The planner chooses to create a plan or to import one from a file.\item The planner enters or imports, for each ritual day, the group schedules, departure times, routes, buses per route and the posts of police, marshals and ambulances.\item The system validates the plan and shows the validation report.\item The planner corrects any listed problem and confirms the plan.\item The system saves the plan as version v0.\end{enumerate} \\
+Alternative flows & \begin{itemize}[nosep,leftmargin=*]\item 3a. The plan contains an inconsistency (unknown location, route off the road network, group without hotel): the system lists it and does not allow a run until it is fixed.\end{itemize} \\
+Postcondition & Plan v0 is stored and can be simulated. \\
+Related requirements & FR-01, FR-02, FR-42 \\
+Phase / priority & Sen.\,1 / Must \\
+\bottomrule
+\end{longtable}
+
+\subsubsection*{UC-02: Configure the virtual world}\label{uc:UC-02}
+\begin{longtable}{@{}>{\columncolor{lightnavy!60}\sffamily\small\bfseries}L{3.1cm}L{11.6cm}@{}}
+\toprule
+Use case ID & UC-02 \\
+Name & Configure the virtual world \\
+Primary actor & A-06 Administrator / Modeller \\
+Secondary actors & A-01 Operations Planner, S-02 Map and reference data \\
+Goal & Build the map, capacities and ritual timetable in which the plan is tested. \\
+Precondition & Map and reference data are available. \\
+Trigger & A new season or a new site configuration is needed. \\
+Main flow & \begin{enumerate}[nosep,leftmargin=*]\item The administrator selects the sites to model (airport, Masjid al-Haram, Aziziyah, Mina, Arafat, Muzdalifah, Jamarat, sacrifice area).\item The system loads the map and road network from the map data source.\item The administrator sets the capacity of each place and checks the ritual timetable with its days and time windows.\item The system saves the world configuration with its assumptions.\end{enumerate} \\
+Alternative flows & \begin{itemize}[nosep,leftmargin=*]\item 2a. Map data is missing for a site: the system marks the site as incomplete and the administrator supplies the data manually.\end{itemize} \\
+Postcondition & A world configuration is stored and versioned. \\
+Related requirements & FR-03, FR-04, FR-06, FR-55, FR-59 \\
+Phase / priority & Sen.\,1 / Must \\
+\bottomrule
+\end{longtable}
+
+\subsubsection*{UC-03: Generate a synthetic pilgrim population}\label{uc:UC-03}
+\begin{longtable}{@{}>{\columncolor{lightnavy!60}\sffamily\small\bfseries}L{3.1cm}L{11.6cm}@{}}
+\toprule
+Use case ID & UC-03 \\
+Name & Generate a synthetic pilgrim population \\
+Primary actor & A-01 Operations Planner \\
+Secondary actors & A-06 Administrator / Modeller \\
+Goal & Create the virtual pilgrims who will live through the plan. \\
+Precondition & A world configuration exists. \\
+Trigger & The planner prepares a run. \\
+Main flow & \begin{enumerate}[nosep,leftmargin=*]\item The planner sets the population size and the distributions of age, nationality, language, health and mobility.\item The planner sets the random seed.\item The system generates the pilgrims, places them in Hajj groups and assigns each group a hotel.\item The system shows a summary of the population.\end{enumerate} \\
+Alternative flows & \begin{itemize}[nosep,leftmargin=*]\item 1a. The distributions are invalid (for example they do not add up to 100\%): the system asks for a correction.\end{itemize} \\
+Postcondition & A population is stored together with its seed, so it can be reused. \\
+Related requirements & FR-05, FR-06, FR-26 \\
+Phase / priority & Sen.\,1 / Must \\
+\bottomrule
+\end{longtable}
+
+\subsubsection*{UC-04: Configure and run a simulation}\label{uc:UC-04}
+\begin{longtable}{@{}>{\columncolor{lightnavy!60}\sffamily\small\bfseries}L{3.1cm}L{11.6cm}@{}}
+\toprule
+Use case ID & UC-04 \\
+Name & Configure and run a simulation \\
+Primary actor & A-01 Operations Planner \\
+Secondary actors & S-01 AI language-model service \\
+Goal & Rehearse the whole Hajj under the chosen plan. \\
+Precondition & A plan version, a population and a world configuration exist. \\
+Trigger & The planner presses Run. \\
+Main flow & \begin{enumerate}[nosep,leftmargin=*]\item The planner chooses the plan version, the population, the time step (for example one hour or half a day) and the decision mode (AI-assisted or rules only).\item The planner optionally adds hazards (UC-06).\item The system starts the run and moves time forward step by step.\item In every step each agent observes, assesses danger, decides, moves and records its choice and reason.\item The system updates density, heat, fatigue, hydration, buses and risk values with its mathematical models.\item When the timetable ends, the system stores the results and starts the analysis (UC-08).\end{enumerate} \\
+Alternative flows & \begin{itemize}[nosep,leftmargin=*]\item 4a. The AI service is unavailable or answers unusably: the built-in rules decide, the run continues and the report notes it.\item 3a. The planner pauses, resumes or stops the run.\end{itemize} \\
+Postcondition & The run results, the event log and the report are stored. \\
+Related requirements & FR-07, FR-08, FR-09, FR-10, FR-11, FR-12, \ldots{} (27 requirements in total) \\
+Phase / priority & Sen.\,1 / Must \\
+\bottomrule
+\end{longtable}
+
+\subsubsection*{UC-05: Monitor the simulation live}\label{uc:UC-05}
+\begin{longtable}{@{}>{\columncolor{lightnavy!60}\sffamily\small\bfseries}L{3.1cm}L{11.6cm}@{}}
+\toprule
+Use case ID & UC-05 \\
+Name & Monitor the simulation live \\
+Primary actor & A-01 Operations Planner \\
+Secondary actors & A-03 Transport Coordinator, A-04 Security Commander, A-05 Medical Coordinator \\
+Goal & See where and when pressure builds while the run proceeds. \\
+Precondition & A run is in progress or finished. \\
+Trigger & The user opens the dashboard. \\
+Main flow & \begin{enumerate}[nosep,leftmargin=*]\item The user opens the live map; pilgrims appear as icons coloured by status.\item The user turns the heatmap on to see where pressure builds.\item The user reads the crowd summary (status counts, severity index, average hydration).\item The user pauses the run or replays an earlier time (S2) to look closer.\end{enumerate} \\
+Alternative flows & \begin{itemize}[nosep,leftmargin=*]\item 1a. A role-based view hides functions the user may not use (Could, Senior 2).\end{itemize} \\
+Postcondition & No data is changed. \\
+Related requirements & FR-48, FR-49, FR-50, FR-52, FR-54, FR-58 \\
+Phase / priority & Sen.\,1 / Must \\
+\bottomrule
+\end{longtable}
+
+\subsubsection*{UC-06: Inject a hazard}\label{uc:UC-06}
+\begin{longtable}{@{}>{\columncolor{lightnavy!60}\sffamily\small\bfseries}L{3.1cm}L{11.6cm}@{}}
+\toprule
+Use case ID & UC-06 \\
+Name & Inject a hazard \\
+Primary actor & A-01 Operations Planner \\
+Secondary actors & A-04 Security Commander \\
+Goal & Test the plan under stress. \\
+Precondition & A run is configured or in progress. \\
+Trigger & The planner wants to test a disruption. \\
+Main flow & \begin{enumerate}[nosep,leftmargin=*]\item The user chooses the hazard type (blocked gate, dropped luggage, crowd bottleneck, extreme heat, bus delay, route closure or medical incident).\item The user chooses the place, the start time and the severity.\item The system applies the hazard at the given time.\item Agents react: police switch to crowd control, marshals move to the place, ambulances go to the pilgrims in danger, pilgrims avoid or leave.\end{enumerate} \\
+Alternative flows & \begin{itemize}[nosep,leftmargin=*]\item 2a. The place does not exist in the world: the system rejects the hazard and says why.\end{itemize} \\
+Postcondition & The hazard and its effects are part of the run record. \\
+Related requirements & FR-27 \\
+Phase / priority & Sen.\,1 / Must \\
+\bottomrule
+\end{longtable}
+
+\subsubsection*{UC-07: Review danger alerts and risks}\label{uc:UC-07}
+\begin{longtable}{@{}>{\columncolor{lightnavy!60}\sffamily\small\bfseries}L{3.1cm}L{11.6cm}@{}}
+\toprule
+Use case ID & UC-07 \\
+Name & Review danger alerts and risks \\
+Primary actor & A-01 Operations Planner \\
+Secondary actors & A-03 Transport Coordinator, A-04 Security Commander, A-05 Medical Coordinator, A-02 Decision-maker \\
+Goal & Understand which dangers appeared, where, when and why. \\
+Precondition & A run is in progress or finished. \\
+Trigger & The user opens the alert list. \\
+Main flow & \begin{enumerate}[nosep,leftmargin=*]\item The system lists the danger alerts with cause, place, time and verdict (avoided, reduced, unchanged, worsened).\item The user filters by risk category: crowding, heat, dehydration, exhaustion or group separation.\item The user opens an alert and sees the event that caused it and what the agents did next.\end{enumerate} \\
+Alternative flows & \begin{itemize}[nosep,leftmargin=*]\item 1a. There are no alerts: the system states that no danger was detected under this plan and these assumptions.\end{itemize} \\
+Postcondition & No data is changed. \\
+Related requirements & FR-32, FR-33, FR-34, FR-51 \\
+Phase / priority & Sen.\,1 / Must \\
+\bottomrule
+\end{longtable}
+
+\subsubsection*{UC-08: Generate and read the six-part report}\label{uc:UC-08}
+\begin{longtable}{@{}>{\columncolor{lightnavy!60}\sffamily\small\bfseries}L{3.1cm}L{11.6cm}@{}}
+\toprule
+Use case ID & UC-08 \\
+Name & Generate and read the six-part report \\
+Primary actor & A-01 Operations Planner \\
+Secondary actors & A-02 Decision-maker, S-01 AI language-model service \\
+Goal & Turn a run into evidence-based advice. \\
+Precondition & A run has finished. \\
+Trigger & The run ends, or the user asks for the report. \\
+Main flow & \begin{enumerate}[nosep,leftmargin=*]\item The planning and analysis agent analyses the results, finds weak places and examines their causes.\item The system writes the report: overview, decisions taken, danger events, agent performance, suggested improvements with evidence, and final summary.\item The report states its assumptions and limitations.\item The planner (and the decision-maker) read the report.\end{enumerate} \\
+Alternative flows & \begin{itemize}[nosep,leftmargin=*]\item 1a. The AI service is unavailable: the report is produced from the measured results and rule-based findings only, and says so.\end{itemize} \\
+Postcondition & The report is stored with the run. \\
+Related requirements & FR-36, FR-37, FR-38, FR-39 \\
+Phase / priority & Sen.\,1 / Must \\
+\bottomrule
+\end{longtable}
+
+\subsubsection*{UC-09: Revise the plan from the recommendations}\label{uc:UC-09}
+\begin{longtable}{@{}>{\columncolor{lightnavy!60}\sffamily\small\bfseries}L{3.1cm}L{11.6cm}@{}}
+\toprule
+Use case ID & UC-09 \\
+Name & Revise the plan from the recommendations \\
+Primary actor & A-01 Operations Planner \\
+Secondary actors & None \\
+Goal & Improve the plan under human control. \\
+Precondition & A report with recommendations exists. \\
+Trigger & The planner has read the report. \\
+Main flow & \begin{enumerate}[nosep,leftmargin=*]\item The planner reviews each recommendation and its evidence.\item The planner accepts, changes or rejects each recommendation (for example adds buses, moves staff or changes when groups leave).\item The system saves the changed plan as the next version with a note of what changed.\end{enumerate} \\
+Alternative flows & \begin{itemize}[nosep,leftmargin=*]\item 2a. The planner rejects all recommendations: the plan stays as it is and the decision is recorded.\end{itemize} \\
+Postcondition & A new plan version exists and is ready to be simulated. \\
+Related requirements & FR-40, FR-42, FR-47 \\
+Phase / priority & Sen.\,1 / Must \\
+\bottomrule
+\end{longtable}
+
+\subsubsection*{UC-10: Re-run and compare plan versions}\label{uc:UC-10}
+\begin{longtable}{@{}>{\columncolor{lightnavy!60}\sffamily\small\bfseries}L{3.1cm}L{11.6cm}@{}}
+\toprule
+Use case ID & UC-10 \\
+Name & Re-run and compare plan versions \\
+Primary actor & A-01 Operations Planner \\
+Secondary actors & A-02 Decision-maker, A-03 Transport Coordinator \\
+Goal & Show whether a change really improves the plan. \\
+Precondition & At least two plan versions have been simulated on the same population and seed. \\
+Trigger & The planner wants to compare. \\
+Main flow & \begin{enumerate}[nosep,leftmargin=*]\item The planner selects two or more plan versions.\item The system shows them side by side: total bus waiting, longest bus queue, peak severity index and share of ritual steps completed.\item The planner (or the decision-maker) chooses the preferred version.\end{enumerate} \\
+Alternative flows & \begin{itemize}[nosep,leftmargin=*]\item 1a. The versions were run on different populations or seeds: the system warns that the comparison is not fair and offers to re-run.\end{itemize} \\
+Postcondition & The preferred version is marked. \\
+Related requirements & FR-26, FR-41 \\
+Phase / priority & Sen.\,1 / Must \\
+\bottomrule
+\end{longtable}
+
+\subsubsection*{UC-11: Generate an optimised plan automatically}\label{uc:UC-11}
+\begin{longtable}{@{}>{\columncolor{lightnavy!60}\sffamily\small\bfseries}L{3.1cm}L{11.6cm}@{}}
+\toprule
+Use case ID & UC-11 \\
+Name & Generate an optimised plan automatically \\
+Primary actor & A-01 Operations Planner \\
+Secondary actors & S-01 AI language-model service \\
+Goal & Let MANSAK search for the best plan by itself (Senior 2 target). \\
+Precondition & A starting plan, a population and a set of hazard scenarios exist. \\
+Trigger & The planner starts the optimiser. \\
+Main flow & \begin{enumerate}[nosep,leftmargin=*]\item The planner sets the objectives, the score weights, the constraints and the iteration or compute budget.\item The system simulates the plan with several random seeds and scores it.\item The system detects bottlenecks and generates candidate fixes (optimiser, with AI-proposed fixes).\item The system builds the next plan version and repeats from step 2.\item The loop stops when the improvement is below the set margin for three iterations, when every place stays under its safe density, or when the budget is used.\item The system outputs the best plan, the numbers and positions of resources, and a change log.\end{enumerate} \\
+Alternative flows & \begin{itemize}[nosep,leftmargin=*]\item 5a. No candidate meets the safety threshold: the system reports which places and times fail.\end{itemize} \\
+Postcondition & The best plan and every iteration are saved for comparison. \\
+Related requirements & FR-30, FR-31, FR-35, FR-43, FR-44, FR-45, FR-46, FR-47 \\
+Phase / priority & Sen.\,2 / Must \\
+\bottomrule
+\end{longtable}
+
+\subsubsection*{UC-12: Export the plan and the results}\label{uc:UC-12}
+\begin{longtable}{@{}>{\columncolor{lightnavy!60}\sffamily\small\bfseries}L{3.1cm}L{11.6cm}@{}}
+\toprule
+Use case ID & UC-12 \\
+Name & Export the plan and the results \\
+Primary actor & A-01 Operations Planner \\
+Secondary actors & A-02 Decision-maker \\
+Goal & Hand the plan and the evidence to others. \\
+Precondition & A plan version with results exists. \\
+Trigger & The user chooses Export. \\
+Main flow & \begin{enumerate}[nosep,leftmargin=*]\item The user selects what to export: plan, results, comparison or report.\item The user chooses the format (for example PDF or CSV).\item The system creates the file.\end{enumerate} \\
+Alternative flows & \begin{itemize}[nosep,leftmargin=*]\item 3a. The export fails: the system keeps the data and shows the error.\end{itemize} \\
+Postcondition & A file is available to the user. \\
+Related requirements & FR-44, FR-56 \\
+Phase / priority & Sen.\,1 / Should \\
+\bottomrule
+\end{longtable}
+
+\subsubsection*{UC-13: Explain an agent's decision}\label{uc:UC-13}
+\begin{longtable}{@{}>{\columncolor{lightnavy!60}\sffamily\small\bfseries}L{3.1cm}L{11.6cm}@{}}
+\toprule
+Use case ID & UC-13 \\
+Name & Explain an agent's decision \\
+Primary actor & A-01 Operations Planner \\
+Secondary actors & A-06 Administrator / Modeller \\
+Goal & Build trust by showing why an agent acted as it did. \\
+Precondition & A run has produced an event log. \\
+Trigger & The user selects an agent on the map or in an alert. \\
+Main flow & \begin{enumerate}[nosep,leftmargin=*]\item The user selects an agent and a step.\item The system shows what the agent saw, the actions that were possible, the one it chose, its reason and the outcome.\end{enumerate} \\
+Alternative flows & \begin{itemize}[nosep,leftmargin=*]\item 2a. The decision came from the built-in rules: the system says so and shows the rule.\end{itemize} \\
+Postcondition & No data is changed. \\
+Related requirements & FR-29, FR-53 \\
+Phase / priority & Sen.\,1 / Should \\
+\bottomrule
+\end{longtable}
+
+\subsubsection*{UC-14: Manage map data, capacities and parameters}\label{uc:UC-14}
+\begin{longtable}{@{}>{\columncolor{lightnavy!60}\sffamily\small\bfseries}L{3.1cm}L{11.6cm}@{}}
+\toprule
+Use case ID & UC-14 \\
+Name & Manage map data, capacities and parameters \\
+Primary actor & A-06 Administrator / Modeller \\
+Secondary actors & S-02 Map and reference data \\
+Goal & Keep the world and the models accurate and documented. \\
+Precondition & The administrator is signed in. \\
+Trigger & A value is wrong or a new source becomes available. \\
+Main flow & \begin{enumerate}[nosep,leftmargin=*]\item The administrator opens the places, capacities, routes or model parameters.\item The administrator edits a value and records the source or assumption.\item The system saves the change as a new version.\end{enumerate} \\
+Alternative flows & \begin{itemize}[nosep,leftmargin=*]\item 2a. A value is outside the allowed range: the system rejects it.\end{itemize} \\
+Postcondition & A new configuration version exists; older results keep the version they used. \\
+Related requirements & FR-55, FR-58 \\
+Phase / priority & Sen.\,1 / Should \\
+\bottomrule
+\end{longtable}
+
+\subsubsection*{UC-15: Manage hazard scenario sets}\label{uc:UC-15}
+\begin{longtable}{@{}>{\columncolor{lightnavy!60}\sffamily\small\bfseries}L{3.1cm}L{11.6cm}@{}}
+\toprule
+Use case ID & UC-15 \\
+Name & Manage hazard scenario sets \\
+Primary actor & A-01 Operations Planner \\
+Secondary actors & A-04 Security Commander \\
+Goal & Test every plan against the same stress tests. \\
+Precondition & A world configuration exists. \\
+Trigger & The planner wants a reusable set of hazards. \\
+Main flow & \begin{enumerate}[nosep,leftmargin=*]\item The planner combines hazards, heat levels and crowd sizes into a named scenario set.\item The system saves the set.\item The planner selects the set when configuring any run or optimisation.\end{enumerate} \\
+Alternative flows & None. \\
+Postcondition & The scenario set is available to all runs. \\
+Related requirements & FR-27, FR-31 \\
+Phase / priority & Sen.\,2 / Should \\
+\bottomrule
+\end{longtable}
+
+\subsubsection*{UC-16: View personal ritual windows (RAFEEQ)}\label{uc:UC-16}
+\begin{longtable}{@{}>{\columncolor{lightnavy!60}\sffamily\small\bfseries}L{3.1cm}L{11.6cm}@{}}
+\toprule
+Use case ID & UC-16 \\
+Name & View personal ritual windows (RAFEEQ) \\
+Primary actor & A-07 Pilgrim \\
+Secondary actors & None \\
+Goal & Show a pilgrim the calm time windows of the plan (future). \\
+Precondition & A plan has been selected; the pilgrim's group is known. \\
+Trigger & The pilgrim opens RAFEEQ. \\
+Main flow & \begin{enumerate}[nosep,leftmargin=*]\item The pilgrim confirms her or his group.\item The system shows the time windows for the next rituals taken from the plan, in the pilgrim's language.\end{enumerate} \\
+Alternative flows & None. \\
+Postcondition & To be decided: whether anything is stored. \\
+Related requirements & FR-60, FR-57 \\
+Phase / priority & Future / Could \\
+\bottomrule
+\end{longtable}

@@ -1,0 +1,240 @@
+1
+00:00:02,200 --> 00:00:04,109
+In the 2026 Hajj season,
+
+2
+00:00:04,109 --> 00:00:07,768
+more than 1.7 million pilgrims performed their
+
+3
+00:00:07,768 --> 00:00:10,949
+rituals at fixed places and fixed times.
+
+4
+00:00:12,957 --> 00:00:15,815
+Their movement follows an operational plan:
+
+5
+00:00:15,815 --> 00:00:17,145
+departure schedules,
+
+6
+00:00:17,145 --> 00:00:18,940
+bus fleets and field teams.
+
+7
+00:00:20,948 --> 00:00:24,070
+But the plan is usually tested on the day itself —
+
+8
+00:00:24,070 --> 00:00:27,942
+and a small delay at one site can become congestion at others.
+
+9
+00:00:30,550 --> 00:00:32,855
+MANSAK is a cognitive digital twin,
+
+10
+00:00:32,855 --> 00:00:37,004
+where planners can test and improve the plan before the season.
+
+11
+00:00:38,119 --> 00:00:40,794
+The virtual world is built from the map,
+
+12
+00:00:40,794 --> 00:00:43,537
+site capacities and the ritual timetable,
+
+13
+00:00:43,537 --> 00:00:45,276
+then filled with pilgrims,
+
+14
+00:00:45,276 --> 00:00:46,748
+buses and field teams.
+
+15
+00:00:48,463 --> 00:00:50,987
+MANSAK does not treat a pilgrim as a dot,
+
+16
+00:00:50,987 --> 00:00:53,449
+but as a cognitive agent with a profile,
+
+17
+00:00:53,449 --> 00:00:55,850
+a physical state, a memory and a group.
+
+18
+00:00:57,612 --> 00:00:59,313
+At every step it observes,
+
+19
+00:00:59,313 --> 00:01:01,996
+computes a danger score with its reasons,
+
+20
+00:01:01,996 --> 00:01:04,547
+then decides, moves, and remembers why.
+
+21
+00:01:06,310 --> 00:01:08,678
+A tired pilgrim slows down or rests,
+
+22
+00:01:08,678 --> 00:01:10,192
+a group stays together,
+
+23
+00:01:10,192 --> 00:01:12,824
+and the heat quietly drains their water.
+
+24
+00:01:14,586 --> 00:01:15,144
+Density,
+
+25
+00:01:15,144 --> 00:01:18,284
+heat and fatigue are computed with equations.
+
+26
+00:01:18,284 --> 00:01:21,354
+The AI only chooses among feasible actions —
+
+27
+00:01:21,354 --> 00:01:23,657
+and if it fails, rules take over.
+
+28
+00:01:26,020 --> 00:01:28,222
+At the heart of MANSAK is a knowledge
+
+29
+00:01:28,222 --> 00:01:30,663
+graph that connects the elements of Hajj:
+
+30
+00:01:31,974 --> 00:01:33,157
+pilgrims to groups,
+
+31
+00:01:33,157 --> 00:01:35,399
+groups to camps and departure times,
+
+32
+00:01:35,399 --> 00:01:37,765
+sites to routes, gates and capacities,
+
+33
+00:01:37,765 --> 00:01:38,762
+buses to routes,
+
+34
+00:01:38,762 --> 00:01:40,693
+and the weather to all of them.
+
+35
+00:01:42,003 --> 00:01:43,775
+The graph provides context,
+
+36
+00:01:43,775 --> 00:01:45,745
+the agents simulate behaviour,
+
+37
+00:01:45,745 --> 00:01:48,372
+and the orchestrator evaluates the plan.
+
+38
+00:01:50,482 --> 00:01:52,872
+The orchestrator monitors every run:
+
+39
+00:01:52,872 --> 00:01:55,330
+density against capacity, bus queues,
+
+40
+00:01:55,330 --> 00:01:57,588
+and risk alerts with their causes.
+
+41
+00:01:58,906 --> 00:02:01,102
+It writes an evidence-based report,
+
+42
+00:02:01,102 --> 00:02:04,617
+and the test is repeated until the plan stops improving.
+
+43
+00:02:06,534 --> 00:02:08,804
+Let's test three what-if scenarios.
+
+44
+00:02:10,237 --> 00:02:11,757
+First, a route blockage.
+
+45
+00:02:11,757 --> 00:02:13,783
+Pilgrims pile up at the closure;
+
+46
+00:02:13,783 --> 00:02:16,127
+the orchestrator detects the pressure
+
+47
+00:02:16,127 --> 00:02:18,343
+and evaluates an alternative route.
+
+48
+00:02:22,110 --> 00:02:23,596
+Second, delayed groups.
+
+49
+00:02:23,596 --> 00:02:24,759
+Buses arrive late,
+
+50
+00:02:24,759 --> 00:02:27,021
+the next groups' schedules overlap,
+
+51
+00:02:27,021 --> 00:02:29,735
+and the orchestrator tests a new schedule.
+
+52
+00:02:34,051 --> 00:02:36,373
+Third, congestion near the Jamarat.
+
+53
+00:02:36,373 --> 00:02:39,291
+Departure windows overlap and density rises,
+
+54
+00:02:39,291 --> 00:02:41,944
+so the orchestrator compares a plan that
+
+55
+00:02:41,944 --> 00:02:44,929
+spreads groups across other times and routes.
+
+56
+00:02:49,200 --> 00:02:52,856
+MANSAK does not manage pilgrims or replace the authorities.
+
+57
+00:02:52,856 --> 00:02:55,334
+It gives them foresight — from reacting,
+
+58
+00:02:55,334 --> 00:02:56,449
+to planning ahead.
+
+59
+00:02:58,045 --> 00:02:59,979
+MANSAK. Simulating today,
+
+60
+00:02:59,979 --> 00:03:01,990
+for a safer Hajj tomorrow.
+

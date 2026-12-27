@@ -1,0 +1,46 @@
+\chapter{Data Flow Diagrams}
+\label{ch:dfd}
+The data flow diagrams refine the context diagram (level 0, Figure~\ref{fig:context}) into six processes (level 1) and refine the central process, \emph{Run simulation}, into seven sub-processes (level 2).
+
+\section{Level 1}
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\diag{dfd1}}
+\caption{Data flow diagram, level 1}\label{fig:dfd1}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Level-1 processes}\label{tab:dfd1p}
+\begin{tabularx}{\linewidth}{@{}L{0.8cm}L{3.6cm}Y L{2.4cm}@{}}
+\toprule
+\textbf{No.} & \textbf{Process} & \textbf{Description} & \textbf{Requirements}\\\midrule
+1.0 & Manage plan and virtual world & Accepts and validates plans, stores versions, builds the map, capacities and ritual timetable. & FR-01--06, FR-42, FR-55\\
+2.0 & Generate population and agents & Creates synthetic pilgrims in groups and hotels and the operational agents. & FR-05--07, FR-13--16\\
+3.0 & Run simulation step by step & Advances time, applies hazards, runs the agents' decision cycle and movement. & FR-08--12, FR-19--31\\
+4.0 & Detect risks and manage alerts & Scores danger, opens and closes alerts, computes the severity index and bottlenecks. & FR-32--35\\
+5.0 & Analyse run and write report & Computes indicators and writes the six-part report with evidence. & FR-36--39\\
+6.0 & Revise and compare plan versions & Saves new versions, compares them on the same seed; automatic search in Senior 2. & FR-40--47\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Data stores}\label{tab:stores}
+\begin{tabularx}{\linewidth}{@{}L{0.8cm}L{3.6cm}Y@{}}
+\toprule
+\textbf{ID} & \textbf{Store} & \textbf{Content}\\\midrule
+D1 & Plans and versions & Operational plans, numbered versions, group schedules, routes, bus allocations, staff posts.\\
+D2 & World, map, capacities & Locations, road segments, capacities, areas, ritual windows, live occupancy during a run.\\
+D3 & Population and agents & Synthetic pilgrims, groups, hotels, operational agents and their current state and memory.\\
+D4 & Event and decision log & Every decision with its reason and source (AI or rule), every event, alert and verdict.\\
+D5 & Reports and comparisons & Six-part reports and plan comparisons.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Level 2: Process 3.0 Run Simulation}
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\diag{dfd2}}
+\caption{Data flow diagram, level 2: decomposition of process 3.0}\label{fig:dfd2}
+\end{figure}
+
+Process 3.0 repeats for every time step: 3.1 advances the clock, opens ritual windows and applies hazards; 3.2 lets each pilgrim perceive its surroundings; 3.3 updates its body state and danger score; 3.4 makes the decision (AI on a trigger, rules otherwise); 3.5 moves pilgrims and buses; 3.6 lets police, marshals and ambulances respond to high-risk pilgrims; and 3.7 records everything in the event log. Separating 3.3 (measurable values from equations) from 3.4 (choices) reflects the hybrid design: crowd density, heat and fatigue are never estimated by the language model.

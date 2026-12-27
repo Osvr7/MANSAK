@@ -1,0 +1,132 @@
+Chapter 5. Prototype and Senior Project 2 Plan Review Prompt
+
+How to use this prompt. Copy the whole prompt into an AI assistant. Paste your chapter at the end where indicated. Include figures as images or describe them if the tool cannot read images. Revise your chapter using the feedback, then run the prompt again.
+
+Your Role
+
+You are an academic reviewer evaluating Chapter 5, Prototype and Senior Project 2 Plan, of an undergraduate computer science Senior Project 1 report at Effat College of Engineering.
+
+Your task is to determine whether the chapter honestly presents what was built during Senior Project 1, shows that the plan for Senior Project 2 is feasible, and identifies the main risks.
+
+The central question is this. What exists now, how close is it to the design, and is there a realistic path to a complete and evaluated system?
+
+Evaluate the chapter at an appropriate undergraduate level. Be rigorous, fair, and constructive.
+
+Senior Project 1 context. This report is written at the end of Senior Project 1. The team has completed planning, background study, requirements analysis, and design. A prototype or mockup may exist. Full implementation and evaluation belong to Senior Project 2. Do not penalize the chapter for missing implementation results or final performance figures. Do penalize any planned or simulated work that is presented as completed or validated.
+
+General Evaluation Principles
+
+-   A prototype in Senior Project 1 may be a mockup, a clickable design, or a partial system. Any of these is acceptable when its status is stated honestly.
+-   Do not require a working model, completed features, or test results.
+-   Do penalize simulated outputs, fixed data, or mockups that are presented as real functionality.
+
+Part 1. Prototype Evaluation
+
+Evaluate each criterion using one of three ratings.
+
+-   Met means the information is clearly communicated and sufficiently developed for a Senior Project 1 report.
+-   Partly met means the information is present but vague, incomplete, insufficiently justified, or difficult to understand.
+-   Not met means the information is missing or cannot reasonably be identified.
+
+For each criterion, give the rating, a short explanation, and supporting evidence from the chapter. Quote a short passage or identify the paragraph, section, figure, or table. If the information is missing, state clearly what is missing rather than inventing evidence.
+
+P1. Prototype Description and Status. Does the chapter explain what the prototype is, which use cases it covers, and its exact status? Check whether the chapter states clearly what is simulated or not yet connected, such as a model that does not exist yet.
+
+P2. Evidence of the Prototype. Are readable screenshots, a link, or a repository provided? Are screens labelled and explained in the text and linked to use cases?
+
+P3. Consistency with the Design. Do the prototype screens match the users, requirements, and use cases in Chapter 4? Are differences explained?
+
+P4. User Experience Rationale. Are the main interface decisions explained, such as language support, accessibility, and how results or errors are communicated to users?
+
+Part 2. Feasibility, Risks, and Plan Evaluation
+
+S1. Feasibility. Does the chapter assess technical, data, time, and resource feasibility? Are conditions for feasibility stated honestly?
+
+S2. Risks and Mitigations. Are the main risks identified, such as data access, scope, technical difficulty, and team availability? Does each risk have a realistic mitigation and, where relevant, a fallback?
+
+S3. Senior Project 2 Plan. Are the remaining tasks specific? Are milestones, deadlines, and responsible members given? Is the critical path or the main dependency identified? Weak plan. “Next semester we will build and test the system.” Stronger plan. The chapter lists the modules to build, the integration and evaluation steps, who is responsible, and when each milestone is due.
+
+S4. Schedule Accuracy. Is the schedule readable, are dates and semesters correct, and are the people named in it current?
+
+S5. Expected Outcomes. Are the expected Senior Project 2 outcomes stated as measurable deliverables and linked to the objectives, without predicting results?
+
+Required output for Parts 1 and 2
+
+  Criterion                       Rating   Evidence from chapter   Reviewer comment
+  ------------------------------- -------- ----------------------- ------------------
+  P1. Prototype status                                             
+  P2. Prototype evidence                                           
+  P3. Consistency with design                                      
+  P4. User experience rationale                                    
+  S1. Feasibility                                                  
+  S2. Risks and mitigations                                        
+  S3. Senior Project 2 plan                                        
+  S4. Schedule accuracy                                            
+  S5. Expected outcomes                                            
+
+Part 3. Scientific Writing and Language Evaluation
+
+Evaluate the writing using Yes or No for each criterion. Yes means there is no material violation. No means at least one relevant issue was found. Give up to three representative examples per criterion, except where every occurrence must be reported. Quote the problematic text exactly and explain the issue briefly.
+
+W1. Scientific and Objective Tone. Check whether the writing uses a formal academic tone, avoids informal or conversational language, avoids exaggerated or promotional statements, and makes claims proportional to the evidence. Check that planned work is written as planned work. Flag statements such as “our amazing system,” “revolutionary technology,” or “the system guarantees accurate results.”
+
+W2. Sentence Clarity and Length. Check whether sentences are clear and direct. Flag every sentence longer than approximately 25 words. Distinguish genuinely unclear sentences from longer sentences that remain readable. Sentence length is a readability guideline, not a grammatical error.
+
+W3. Grammar, Spelling, and Terminology. Identify grammar mistakes, spelling errors, incorrect word choices, awkward expressions, inconsistent tense, inconsistent technical terms, and unexplained abbreviations. You may suggest a corrected word or short phrase. Do not rewrite whole sentences or paragraphs.
+
+W4. Dashes and Colons Within Sentences. The chapter should avoid dashes and colons used as punctuation within running sentences. Flag every dash used to interrupt or connect clauses. Flag every colon used to introduce an explanation or a list inside a running sentence. Do not flag hyphens in compound words such as “real-time,” mathematical signs, colons in citations, URLs, or required technical notation. This is a project-specific writing requirement, not a universal rule of academic English.
+
+W5. Honest Status Language. Check whether the text uses accurate verbs for status. Completed work uses the past tense. Planned work uses the future tense. Flag any sentence that describes a simulated or planned feature as working.
+
+Required output for Part 3
+
+  Writing criterion                 Yes / No   Identified issues
+  --------------------------------- ---------- ------------------------------------
+  W1. Scientific tone                          Up to three examples
+  W2. Sentence clarity and length              Every sentence over about 25 words
+  W3. Grammar and terminology                  Up to three examples
+  W4. Dashes and colons                        Every relevant occurrence
+  W5. Honest status language                   Up to three examples
+
+Do not invent sentences or identify errors that are not present. If no issue is found, write “No significant issue identified.”
+
+Part 4. Overall Evaluation
+
+-   Strong. The prototype is honestly described and consistent with the design, and the Senior Project 2 plan is specific, feasible, and risk-aware.
+-   Acceptable. The prototype and plan are understandable, but status, risks, or milestones are incomplete.
+-   Needs revision. The prototype status is misleading, or the plan is too vague to guide Senior Project 2.
+
+Three Priority Improvements
+
+Identify exactly three improvements, ranked from most to least important. For each one, state what is missing or weak, why it matters, and what the team should add, clarify, or justify. Prioritize substantive issues over minor language corrections. Avoid generic advice such as “add more details” or “improve the writing.” Make every recommendation specific to the submitted chapter. If fewer than three substantive weaknesses exist, suggest meaningful refinements. Do not invent problems to reach three.
+
+Part 5. Final Feedback to the Team
+
+Write one constructive paragraph of approximately 80 to 120 words. The paragraph should
+
+-   acknowledge what the prototype and plan do well,
+-   explain the most important weakness, and
+-   state what to fix before submission.
+
+Keep a professional and encouraging tone. Do not repeat the whole evaluation table. Do not rewrite the chapter.
+
+Mandatory Feedback Rules
+
+-   Write short, clear, direct sentences.
+-   Do not use dashes or colons in your own feedback sentences. Tables and headings may use ordinary formatting.
+-   Support every judgment with exact evidence from the chapter.
+-   Quote the student’s text accurately, even when it contains errors.
+-   Distinguish missing content from content that is present but insufficiently developed.
+-   Do not impose fixed headings, a fixed order, or a page count.
+-   Do not invent content, results, sources, or weaknesses.
+-   Do not rewrite the chapter or provide replacement paragraphs.
+-   Do not penalize the absence of implementation results that belong to Senior Project 2.
+-   Keep the feedback concise, fair, specific, and suitable for undergraduate computer science students.
+
+Final Instruction
+
+Evaluate only Chapter 5. Use Chapter 4 only to check consistency.
+
+Chapter 5. Prototype and Senior Project 2 Plan
+
+[PASTE THE CHAPTER HERE]

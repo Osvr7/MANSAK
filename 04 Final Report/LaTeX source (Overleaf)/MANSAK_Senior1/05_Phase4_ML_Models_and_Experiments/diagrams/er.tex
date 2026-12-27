@@ -1,0 +1,58 @@
+% Entity-relationship diagram (logical data model) of MANSAK
+\begin{tikzpicture}[execute at begin node={\hyphenpenalty=10000},
+  ent/.style={rectangle split, rectangle split parts=2, draw=effatnavy, line width=0.6pt, text width=3.4cm, font=\sffamily\tiny, align=left, inner sep=2.5pt, rectangle split part fill={effatnavy,white}},
+  rel/.style={line width=0.55pt, color=mansakink},
+  c/.style={font=\sffamily\tiny\bfseries, color=mansakgold!80!black, inner sep=1pt},
+  rl/.style={font=\sffamily\tiny\itshape, fill=white, inner sep=1pt}
+]
+\newcommand{\en}[1]{\centering\textcolor{white}{\textbf{\scriptsize #1}}}
+\newcommand{\pk}[1]{\underline{\textbf{#1}} (PK)}
+\newcommand{\fk}[1]{\textit{#1} (FK)}
+% row 1
+\node[ent] (role) at (0,0) {\en{ROLE}\nodepart{two}\pk{role\_id}\\name\\permissions};
+\node[ent] (user) at (4.4,0) {\en{USER}\nodepart{two}\pk{user\_id}\\\fk{role\_id}\\full\_name, email\\password\_hash\\preferred\_language};
+\node[ent] (plan) at (8.8,0) {\en{OPERATIONAL\_PLAN}\nodepart{two}\pk{plan\_id}\\\fk{owner\_id}\\name, season\_year\\status};
+\node[ent] (ver) at (13.2,0) {\en{PLAN\_VERSION}\nodepart{two}\pk{version\_id}\\\fk{plan\_id}\\version\_no, change\_note\\created\_at, \fk{created\_by}};
+\node[ent] (cmp) at (17.6,0) {\en{PLAN\_COMPARISON}\nodepart{two}\pk{comparison\_id}\\\fk{base\_version\_id}\\\fk{new\_version\_id}\\kpi\_deltas (JSON), winner};
+% row 2
+\node[ent] (route) at (4.4,-3.7) {\en{ROUTE}\nodepart{two}\pk{route\_id}\\\fk{from\_location\_id}\\\fk{to\_location\_id}\\mode (walk, bus, train)};
+\node[ent] (seg) at (0,-3.7) {\en{ROAD\_SEGMENT}\nodepart{two}\pk{segment\_id}\\\fk{from\_location\_id}\\\fk{to\_location\_id}\\length\_m, width\_m};
+\node[ent] (sched) at (8.8,-3.7) {\en{GROUP\_SCHEDULE}\nodepart{two}\pk{schedule\_id}\\\fk{version\_id}, \fk{group\_id}\\\fk{route\_id}, \fk{window\_id}\\depart\_time, buses};
+\node[ent] (post) at (13.2,-3.7) {\en{STAFF\_POST}\nodepart{two}\pk{post\_id}\\\fk{version\_id}\\\fk{location\_id}\\role, staff\_count};
+\node[ent] (run) at (17.6,-3.7) {\en{SIMULATION\_RUN}\nodepart{two}\pk{run\_id}\\\fk{version\_id}, \fk{scenario\_id}\\seed, time\_step, status\\started\_at, severity\_peak};
+% row 3
+\node[ent] (loc) at (0,-7.6) {\en{LOCATION}\nodepart{two}\pk{location\_id}\\name, site\_type\\capacity, area\_m2\\latitude, longitude};
+\node[ent] (rit) at (4.4,-7.6) {\en{RITUAL\_WINDOW}\nodepart{two}\pk{window\_id}\\\fk{location\_id}\\ritual, day\\start\_time, end\_time};
+\node[ent] (grp) at (8.8,-7.6) {\en{HAMLAH\_GROUP}\nodepart{two}\pk{group\_id}\\\fk{hotel\_location\_id}\\nationality, language\\size};
+\node[ent] (scen) at (13.2,-7.6) {\en{SCENARIO}\nodepart{two}\pk{scenario\_id}\\name, temperature\_c\\population\_size\\description};
+\node[ent] (ev) at (17.6,-7.6) {\en{EVENT\_LOG}\nodepart{two}\pk{event\_id}\\\fk{run\_id}, \fk{pilgrim\_id}\\sim\_time, action\\reason, decided\_by (AI / rule)};
+% row 4
+\node[ent] (pil) at (8.8,-11.4) {\en{PILGRIM}\nodepart{two}\pk{pilgrim\_id}\\\fk{group\_id}\\age, sex, nationality\\health\_level, mobility\\(synthetic records only)};
+\node[ent] (haz) at (13.2,-11.4) {\en{HAZARD}\nodepart{two}\pk{hazard\_id}\\\fk{scenario\_id}, \fk{location\_id}\\type, start\_time\\duration, strength};
+\node[ent] (alert) at (17.6,-11.4) {\en{DANGER\_ALERT}\nodepart{two}\pk{alert\_id}\\\fk{run\_id}, \fk{pilgrim\_id}\\cause, opened\_at\\closed\_at, verdict};
+\node[ent] (rep) at (22.0,-3.7) {\en{REPORT}\nodepart{two}\pk{report\_id}\\\fk{run\_id}\\language, created\_at\\sections (6 parts)};
+% relationships
+\draw[rel] (role.east) -- node[c, above, pos=0.12]{1} node[rl, below]{has} node[c, above, pos=0.88]{N} (user.west);
+\draw[rel] (user.east) -- node[c, above, pos=0.12]{1} node[rl, below]{owns} node[c, above, pos=0.88]{N} (plan.west);
+\draw[rel] (plan.east) -- node[c, above, pos=0.12]{1} node[rl, below]{has} node[c, above, pos=0.88]{N} (ver.west);
+\draw[rel] (ver.east) -- node[c, above, pos=0.12]{2} node[rl, below]{compared in} node[c, above, pos=0.88]{N} (cmp.west);
+\draw[rel] (ver.south west) -- node[c, above, pos=0.15]{1} node[rl, sloped, below]{contains} node[c, above, pos=0.85]{N} (sched.north east);
+\draw[rel] (ver.south) -- node[c, right, pos=0.15]{1} node[rl, right]{contains} node[c, right, pos=0.85]{N} (post.north);
+\draw[rel] (ver.south east) -- node[c, above, pos=0.15]{1} node[rl, sloped, below]{tested by} node[c, above, pos=0.85]{N} (run.north west);
+\draw[rel] (run.east) -- node[c, above, pos=0.15]{1} node[rl, below]{produces} node[c, above, pos=0.85]{1} (rep.west);
+\draw[rel] (sched.west) -- node[c, above, pos=0.15]{N} node[rl, below]{follows} node[c, above, pos=0.85]{1} (route.east) ;
+\draw[rel] (sched.south west) -- node[c, above, pos=0.12]{N} node[rl, sloped, above]{in} node[c, above, pos=0.88]{1} (rit.north east);
+\draw[rel] (sched.south) -- node[c, right, pos=0.15]{N} node[rl, right]{for} node[c, right, pos=0.85]{1} (grp.north);
+\draw[rel] (route.south west) -- node[c, above, pos=0.15]{N} node[rl, sloped, above]{from/to} node[c, above, pos=0.85]{2} (loc.north east);
+\draw[rel] (seg.south) -- node[c, right, pos=0.15]{N} node[rl, right]{connects} node[c, right, pos=0.85]{2} (loc.north);
+\draw[rel] (rit.west) -- node[c, above, pos=0.15]{N} node[rl, below]{held at} node[c, above, pos=0.85]{1} (loc.east);
+\draw[rel] (post.south west) -- node[c, above, pos=0.1]{N} node[rl, sloped, above, pos=0.6]{at} node[c, above, pos=0.9]{1} (loc.north east |- grp.north) -- (loc.north east);
+\draw[rel] (grp.south) -- node[c, right, pos=0.15]{1} node[rl, right]{has} node[c, right, pos=0.85]{N} (pil.north);
+\draw[rel] (grp.south west) |- node[c, above, pos=0.55]{N} node[rl, above, pos=0.75]{hotel at} (1.2,-9.7) -- node[c, right, pos=0.8]{1} (1.2,-8.35);
+\draw[rel] (scen.south) -- node[c, right, pos=0.15]{1} node[rl, right]{defines} node[c, right, pos=0.85]{N} (haz.north);
+\draw[rel] (scen.north east) -- node[c, above, pos=0.15]{1} node[rl, sloped, above]{used by} node[c, above, pos=0.85]{N} (run.south west);
+\draw[rel] (run.south) -- node[c, right, pos=0.15]{1} node[rl, right]{logs} node[c, right, pos=0.85]{N} (ev.north);
+\draw[rel] (ev.south) -- node[c, right, pos=0.15]{1} node[rl, right]{may raise} node[c, right, pos=0.85]{0..1} (alert.north);
+\draw[rel] (pil.south) |- node[c, right, pos=0.1]{1} node[rl, above, pos=0.6]{acts in} (20.2,-13.6) |- node[c, above, pos=0.9]{N} (ev.east);
+\draw[rel] (haz.south) |- node[c, right, pos=0.3]{N} ++(0,-0.75) -| node[rl, above, pos=0.25]{located at} node[c, left, pos=0.95]{1} (loc.south);
+\end{tikzpicture}

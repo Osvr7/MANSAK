@@ -1,0 +1,94 @@
+General Rules for the Senior Project 1 Presentation
+
+Each group has a 15-minute slot. You present for 10 minutes. The examiners ask questions for 5 minutes. In Senior Project 1 you defend a proposal. You must convince the examiners that the problem is real, the design is sound, and the plan for Senior Project 2 is feasible.
+
+1. Respect the Time Strictly
+
+-   Plan for 9 to 10 minutes. Use about 10 to 12 main slides.
+-   Follow the time budget in the Slide-by-Slide Guide.
+-   Put extra material in backup slides after the conclusion.
+
+Remember. If you run out of time, you lose the plan and the conclusion, which examiners need to judge feasibility.
+
+2. Tell One Clear Story
+
+Your presentation answers one question. What problem will you solve, how will you solve it, and why should we believe the plan will work? Move from problem to gap to solution to design to plan. Connect each slide to the previous one.
+
+3. One Message per Slide
+
+Each slide has one main idea, and its title states that idea.
+
+Weak title. “Architecture”
+
+Better title. “Four modules separate data profiling from the user application”
+
+4. Keep Text Short
+
+-   Use short bullet points, not paragraphs.
+-   Use about six lines or fewer per slide.
+-   Do not read your slides aloud.
+-   Use at least 20 pt for body text and 28 pt for titles.
+
+5. Show Evidence, Do Not Only Claim
+
+In Senior Project 1 your evidence is cited statistics, stakeholder input, a fair comparison with existing solutions, your design, your prototype, and a clear evaluation plan.
+
+Weak. “Our system will be very accurate.”
+
+Better. “We will evaluate the model on a held-out test set using F1 score and compare it with the best published baseline.”
+
+6. Use Figures Purposefully
+
+-   Every figure must be readable from the back of the room.
+-   Prefer one clear architecture diagram over many small diagrams.
+-   Show the Gantt chart in a simplified form. Put the full version in a backup slide.
+-   Cite the source of any figure you did not create.
+
+7. Be Honest About Status
+
+Clearly separate what was completed in Senior Project 1, what the prototype shows, and what is planned for Senior Project 2. If prototype results are simulated, say so on the slide.
+
+8. Show the Prototype Briefly
+
+-   Keep it to about one minute.
+-   Walk through one user scenario from start to end.
+-   Use screenshots or a short video. A live demo is optional.
+
+9. Show Business Value and SDG Contribution
+
+-   Show the target users and customers, the main competitors, and your value proposition. Use the Business Model Canvas in summary form.
+-   Name one or two SDGs and their specific targets. Explain the concrete link.
+-   Do not list many SDGs without explanation.
+
+10. Show Why the Plan Is Feasible
+
+Show the main risks, such as data access or technical difficulty, and how you will manage them. Show the main Senior Project 2 milestones.
+
+11. Keep Consistency with Your Report
+
+Use the same title, names, terms, and numbers as the report. Use the correct course code, semester, and Effat College of Engineering.
+
+12. Present as a Team
+
+Every member presents a part and must be ready to answer questions about the whole project.
+
+13. Use Clear and Formal Language
+
+Define terms and abbreviations. Avoid words such as “amazing,” “perfect,” or “the best.” Check spelling. Cite statistics on the slide where they appear. Never show fabricated numbers or references.
+
+14. Rehearse Before the Day
+
+Rehearse with a timer at least twice. Rehearse the questions. Complete the Rehearsal and Final Checklist.
+
+Final Expectations
+
+In 10 minutes your presentation should answer six questions.
+
+1.  What problem will you solve and why does it matter?
+2.  What exists already and what is missing?
+3.  What will you build and what makes it distinctive?
+4.  Who will use it and how is it designed?
+5.  How will you build and evaluate it in Senior Project 2?
+6.  What is its value, including the market and the SDGs, and what are the main risks?
+
+Final principle. A strong Senior Project 1 presentation is not a summary of every chapter. It is a clear story that convinces the examiners that the project is worth doing and that your team can do it.

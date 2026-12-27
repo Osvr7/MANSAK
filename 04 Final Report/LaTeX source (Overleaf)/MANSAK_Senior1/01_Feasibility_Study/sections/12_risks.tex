@@ -1,0 +1,37 @@
+\chapter{Risks and Alternatives}
+\label{ch:risks}
+
+\section{Risk Register}
+\begin{longtable}{@{}L{4.0cm}L{1.6cm}L{1.4cm}L{6.9cm}@{}}
+\caption{Project risks and mitigation strategies}\label{tab:risks}\\
+\tabhead \hd{Risk} & \hd{Likelihood} & \hd{Impact} & \hd{Mitigation}\\ \endfirsthead
+\tabhead \hd{Risk} & \hd{Likelihood} & \hd{Impact} & \hd{Mitigation}\\ \endhead
+High AI computational cost & Medium & High & Use AI selectively; rules and equations for routine actions; batched requests.\\
+\rowcolor{lightnavy!45} Limited access to official data & High & High & Documented synthetic data and published statistics; formal data requests.\\
+Simulation cannot scale & Medium & High & Increase the population gradually; profile and optimise performance.\\
+\rowcolor{lightnavy!45} Unrealistic pilgrim behaviour & Medium & High & Validate profiles, behaviour and decisions against published evidence.\\
+Inaccurate mathematical models & Medium & High & Verify equations, parameters and assumptions against reliable references.\\
+\rowcolor{lightnavy!45} Poor communication between agents & Medium & High & Improve group communication and coordination mechanisms.\\
+Incorrect risk detection & Medium & High & Test against different scenarios and reference thresholds.\\
+\rowcolor{lightnavy!45} Weak recommendations from the analysis agent & Medium & High & Ground every recommendation in simulation evidence and measured results.\\
+Results are misunderstood & Medium & High & State assumptions and limitations in every report.\\
+\rowcolor{lightnavy!45} Inaccurate ritual timetable & Medium & High & Verify schedules against official information.\\
+Scope becomes too large & High & High & Prioritise the prototype and the Must requirements; automatic search only in Senior 2.\\
+\rowcolor{lightnavy!45} Changes in AI tools or prices & Medium & Medium & Keep the architecture modular; decision service behind an interface.\\
+\bottomrule
+\end{longtable}
+
+\section{Alternatives Considered}
+\begin{table}[H]\centering\small
+\caption{Alternative approaches}\label{tab:alternatives}
+\begin{tabularx}{\linewidth}{@{}L{3.6cm}Y Y@{}}
+\toprule
+\textbf{Alternative} & \textbf{Description} & \textbf{Assessment}\\\midrule
+Rules-only simulation & All agents follow predefined rules & Fast and cheap, but limited individual decisions\\
+Full LLM agents & Every pilgrim uses an LLM at every step & Flexible but expensive and hard to scale\\
+Mathematics and physics only & Movement and behaviour from equations & Measurable and efficient, but cannot represent reasoning\\
+\textbf{Hybrid multi-agent simulation (selected)} & LLM reasoning, rules, equations and physics, each for its task & Balances realism, measurability and cost\\
+Automatic plan optimisation & System generates and evaluates alternative plans & Improves planning efficiency; Senior 2 target built on the simulation\\
+\bottomrule
+\end{tabularx}
+\end{table}

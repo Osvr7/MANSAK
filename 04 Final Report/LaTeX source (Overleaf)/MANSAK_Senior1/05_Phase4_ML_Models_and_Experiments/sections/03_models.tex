@@ -1,0 +1,69 @@
+\chapter{Required AI and ML Models}
+\label{ch:models}
+
+Figure~\ref{fig:pipeline} shows how one pilgrim takes one decision at one time step. The models that appear in it are described in the sections that follow.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{\input{diagrams/decision_pipeline}}
+\caption{Hybrid decision pipeline of one pilgrim at one time step}
+\label{fig:pipeline}
+\end{figure}
+
+\section{M1 -- LLM decision policy (implemented)}
+\textbf{Role.} Gives each pilgrim human-like judgement: whether to continue to the next ritual, wait, rest, drink, avoid a crowd, rejoin the group or go to an emergency point.
+
+\textbf{Model.} A hosted large language model (Google Gemini in the prototype), used without fine-tuning through a structured prompt. The prompt contains the pilgrim's persona (age group, nationality, health level, experience, group role), its current state (hydration, fatigue, stress, location, ritual step), its recent memories and the list of actions that are feasible at that moment. The model must answer in a fixed JSON format: the chosen action and one sentence explaining why.
+
+\textbf{Design choices that control cost and risk.}
+\begin{enumerate}
+  \item \textbf{Event-triggered reasoning.} A pilgrim asks the model only when its situation changes: a ritual window opens, a hazard appears, its danger level changes or it loses its group. Otherwise it keeps its current action.
+  \item \textbf{Batching.} All pilgrims that must decide in a step are sent in one request, instead of one request per pilgrim.
+  \item \textbf{Constrained output.} The model chooses from the feasible-action list only; any other answer is rejected (Section~\ref{sec:guard}).
+  \item \textbf{Memory.} Each pilgrim stores what it saw, chose and why, in the spirit of generative agents \cite{Park2023}, so later decisions can depend on earlier experience.
+\end{enumerate}
+
+\section{M2 -- Rule-based fallback policy (implemented)}
+A deterministic policy that maps the same inputs to an action: for example, rest when fatigue is high, drink when hydration is low, wait when the next area is above capacity, otherwise follow the timetable. It runs whenever the AI service fails, times out, exceeds its allowance or returns an invalid answer, and it also serves as the \emph{baseline} against which the LLM policy is compared.
+
+\section{M3 -- Physical state models (implemented)}
+Physical quantities are computed by equations, never by the language model. Each pilgrim $i$ carries a hydration level $H_i$ and a fatigue level $F_i$ on a 0--100 scale, updated each step of length $\Delta t$:
+\begin{align}
+H_i(t+\Delta t) &= H_i(t) - r_H(T,\,a_i)\,\Delta t + w_i(t), \\
+F_i(t+\Delta t) &= F_i(t) + r_F(a_i,\,\text{age}_i)\,\Delta t - \rho_i(t),
+\end{align}
+where $T$ is the air temperature, $a_i$ the current activity (walking, standing, resting), $w_i$ the water taken and $\rho_i$ the recovery during rest. Crowding at a location $\ell$ is measured as the ratio of occupancy to capacity, $D_\ell(t) = N_\ell(t)/C_\ell$, following the density-based view of crowd risk \cite{Helbing2007}. Buses are capacity-limited servers on fixed routes, so pilgrims who cannot board wait in a queue. The rate functions $r_H$ and $r_F$ and the capacities $C_\ell$ are configuration parameters; their calibration against published heat-stress and Hajj data is planned for Senior 2 (Chapter~\ref{ch:planned}).
+
+\section{M4 -- Danger score and severity index (implemented)}
+Each pilgrim computes a danger score from 0 to 100 that combines five risks --- crowding, heat, dehydration, exhaustion and separation from its group --- and keeps the names of the risks that contributed, so every alert can be explained. In general form,
+\begin{equation}
+S_i(t) = \min\!\Big(100,\ \sum_{k=1}^{5} \beta_k\, g_k\big(x_{i,k}(t)\big)\Big),
+\end{equation}
+where $x_{i,k}$ is the state variable of risk $k$, $g_k$ maps it to a 0--100 sub-score and $\beta_k$ is its weight. When $S_i$ crosses a threshold, a \emph{danger alert} is opened; it is closed later with a verdict (avoided, reduced, unchanged or worsened). The crowd \emph{severity index} summarises the population at each step and is the value plotted in Figure~\ref{fig:sev}.
+
+\section{M5 -- Planning and analysis agent (implemented)}
+After a run, a language model reads the event log, the metrics and the alerts and writes a six-part report: overview, decisions taken, danger events, agent performance, suggested improvements with evidence, and final summary. To limit invented content, the agent receives the computed numbers as input and must cite them; it does not compute numbers itself. The planner reviews the suggestions and decides which changes to apply in the next round.
+
+\section{M6 -- Surrogate model for plan prediction (Senior 2)}
+Running a full simulation for every candidate plan is expensive. A surrogate model will learn to predict the key results of a run (total waiting, longest queue, peak severity, ritual completion) from the plan parameters (departure offsets, buses per route, staff positions). Candidate models are gradient-boosted trees and Gaussian-process regression, both suited to small tabular data sets. Training data are produced by MANSAK itself: each completed run is one example.
+
+\section{M7 -- Multi-objective plan search (Senior 2)}
+The plan search will use NSGA-II \cite{Deb2002NSGA2} to find plans that trade off waiting, severity, ritual completion and fleet size. The surrogate pre-screens many candidates cheaply; only the most promising plans are confirmed by full simulation with the same seeds as the baseline. Every suggested plan stays under human approval.
+
+\begin{table}[H]
+\centering
+\caption{Summary of models}
+\label{tab:models}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.4cm}L{3.3cm}YL{2.2cm}@{}}
+\tabhead \hd{Model} & \hd{Type} & \hd{Key technique} & \hd{Status}\\
+M1 Decision policy & Hosted LLM (Gemini) & Persona prompt, triggers, batching, feasible actions & Implemented\\
+\rowcolor{lightnavy!45} M2 Fallback & Rule-based policy & Deterministic thresholds; baseline & Implemented\\
+M3 Physical state & Equation-based & Heat, hydration, fatigue, density, bus queues & Implemented\\
+\rowcolor{lightnavy!45} M4 Danger score & Weighted risk model & Five named risks, alerts with verdicts & Implemented\\
+M5 Analysis agent & Hosted LLM & Grounded six-part report & Implemented\\
+\rowcolor{lightnavy!45} M6 Surrogate & Supervised regression & Boosted trees / Gaussian process & Senior 2\\
+M7 Plan search & Evolutionary optimisation & NSGA-II with simulation check & Senior 2\\
+\bottomrule
+\end{tabularx}
+\end{table}

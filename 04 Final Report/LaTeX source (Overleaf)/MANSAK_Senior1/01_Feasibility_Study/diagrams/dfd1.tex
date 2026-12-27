@@ -1,0 +1,49 @@
+% Data flow diagram, level 1
+\begin{tikzpicture}
+\input{diagrams/dfdstyle.tex}
+% processes
+\node[prc] (p1) at (0,4.2) {\textbf{1.0}\nodepart{two}Manage plan\\and virtual world};
+\node[prc] (p2) at (5.2,4.2) {\textbf{2.0}\nodepart{two}Generate population\\and agents};
+\node[prc] (p3) at (5.2,0) {\textbf{3.0}\nodepart{two}Run simulation\\step by step};
+\node[prc] (p4) at (10.4,0) {\textbf{4.0}\nodepart{two}Detect risks\\and manage alerts};
+\node[prc] (p5) at (5.2,-4.3) {\textbf{5.0}\nodepart{two}Analyse run and\\write report};
+\node[prc] (p6) at (0,-4.3) {\textbf{6.0}\nodepart{two}Revise and compare\\plan versions};
+% stores
+\node[ds] (d1) at (0,1.8) {D1\quad Plans and versions};
+\node[ds] (d2) at (10.4,4.2) {D2\quad World, map, capacities};
+\node[ds] (d3) at (10.4,2.3) {D3\quad Population and agents};
+\node[ds] (d4) at (10.4,-2.4) {D4\quad Event and decision log};
+\node[ds] (d5) at (5.2,-6.6) {D5\quad Reports and comparisons};
+% entities
+\node[ent] (pl) at (-4.6,0) {Operations\\Planner};
+\node[ent] (ad) at (0,7.0) {Administrator /\\Modeller};
+\node[ent] (mp) at (5.2,7.0) {Map and\\reference data};
+\node[ent] (ai) at (13.6,-4.3) {AI language-\\model service};
+\node[ent] (dm) at (-4.6,-6.6) {Decision-maker};
+\node[ent] (co) at (14.3,0) {Field\\coordinators};
+% flows
+\draw[fl] (pl.north) |- node[fll, pos=0.75]{draft plan, edits} (p1.west);
+\draw[fl] (ad.south) -- node[fll]{map, capacities,\\parameters} (p1.north);
+\draw[fl] (mp.east) -| node[fll, pos=0.25]{roads, sites, statistics} (d2.north);
+\draw[fl] (p1.south) -- node[fll]{plan v$n$} (d1.north);
+\draw[fl] (p1.east) -- node[fll, above=1pt]{world model} (p2.west);
+\draw[fl] (p1) to[bend left=14] node[fll, pos=0.5]{sites, timetable} (d2.west);
+\draw[fl] (d2.south west) -- node[fll]{profiles mix,\\capacities} (p2.east);
+\draw[fl] (p2.south east) -- node[fll]{agents} (d3.west);
+\draw[fl] (d1.east) -- node[fll]{plan v$n$} (p3.north west);
+\draw[fl] ([yshift=4pt]pl.east) -- node[fll, above=1pt, pos=0.3]{run settings, hazards, controls} ([yshift=4pt]p3.west);
+\draw[fl] ([yshift=-6pt]p3.west) -- node[fll, below=1pt, pos=0.7]{live map, heatmap, alerts} ([yshift=-6pt]pl.east);
+\draw[fl] (d3.south) -- node[fll]{agent states} (p3.north east);
+\draw[fl] (p3.east) -- node[fll, above=1pt]{states, density} (p4.west);
+\draw[fl] (p4.south) -- node[fll, pos=0.25]{alerts, verdicts} (d4.north);
+\draw[fl] (p3.south east) -- node[fll, pos=0.7]{decisions, events} (d4.west);
+\draw[fl,{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]}] ([xshift=12pt]p3.south) |- node[fll, pos=0.88, above=1pt]{situation + feasible actions / action + reason} (13.6,-1.45) -- (ai.north);
+\draw[fl] (p4.east) -- node[fll, above=1pt]{alerts, risk per zone} (co.west);
+\draw[fl] (d4.south west) -- node[fll]{run data} (p5.east);
+\draw[fl,{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]}] (p5.east) -- node[fll, below=1pt, pos=0.75]{analysis prompt / text} (ai.west);
+\draw[fl] (p5.south) -- node[fll]{six-part report} (d5.north);
+\draw[fl] (d5.west) -| node[fll, pos=0.7]{report, KPIs} (p6.south);
+\draw[fl] (p6.north) -- node[fll]{plan v$n{+}1$} (d1.south);
+\draw[fl] (pl.south) |- node[fll, pos=0.25]{revisions} (p6.west);
+\draw[fl] (p6.south west) -- node[fll]{comparison,\\recommended plan} (dm.north east);
+\end{tikzpicture}

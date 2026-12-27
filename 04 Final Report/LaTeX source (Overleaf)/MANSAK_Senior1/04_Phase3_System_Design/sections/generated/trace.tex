@@ -1,0 +1,64 @@
+\begin{longtable}{@{}L{1.4cm}L{8.2cm}L{1.3cm}L{3.8cm}@{}}
+\tabhead \hd{FR} & \hd{Requirement (short)} & \hd{Comp.} & \hd{Use cases}\\ \endfirsthead
+\tabhead \hd{FR} & \hd{Requirement (short)} & \hd{Comp.} & \hd{Use cases}\\ \endhead
+\textbf{FR-01} & Accept an operational plan that contains, for each ritual day, the group movement... & C1 & UC-01\\
+\rowcolor{lightnavy!45}\textbf{FR-02} & Validate a plan when it is loaded and list every inconsistency (for example an unknown... & C1 & UC-01\\
+\textbf{FR-03} & Represent the holy sites (airport, Masjid al-Haram, Aziziyah, Mina camps, Arafat,... & C1 & UC-02\\
+\rowcolor{lightnavy!45}\textbf{FR-04} & Follow the complete Hajj timetable from the arrival tawaf through Tawaf al-Ifadah to Tawaf al-Wadaa... & C1 & UC-02\\
+\textbf{FR-05} & Generate a synthetic pilgrim population of configurable size, with configurable... & C1 & UC-03\\
+\rowcolor{lightnavy!45}\textbf{FR-06} & Assign every pilgrim to a Hajj group (Hamlah) of one nationality, and every group to a... & C1 & UC-02, UC-03\\
+\textbf{FR-07} & Provide five operational agent types: pilgrim, bus, police, marshal and ambulance. & C2 & UC-04\\
+\rowcolor{lightnavy!45}\textbf{FR-08} & Each pilgrim agent shall have four elements: a profile, feelings (stress, tiredness,... & C3 & UC-04\\
+\textbf{FR-09} & In every time step each pilgrim shall observe its surroundings, compute a danger score from... & C3 & UC-04\\
+\rowcolor{lightnavy!45}\textbf{FR-10} & Support AI-assisted pilgrim decisions in which a language model chooses one action from a... & C3 & UC-04\\
+\textbf{FR-11} & Make the decision with built-in rules when the AI service is unavailable or returns an... & C3 & UC-04\\
+\rowcolor{lightnavy!45}\textbf{FR-12} & A pilgrim shall consult the AI service only when something changes for it (a ritual window... & C3 & UC-04\\
+\textbf{FR-13} & A bus agent shall leave only when enough riders have boarded or the waiting limit is... & C2 & UC-04\\
+\rowcolor{lightnavy!45}\textbf{FR-14} & A police agent shall patrol its zone and switch to crowd-control mode when a hazard appears. & C2 & UC-04\\
+\textbf{FR-15} & A marshal agent shall patrol its zone, move to the place where a hazard occurs and help... & C2 & UC-04\\
+\rowcolor{lightnavy!45}\textbf{FR-16} & An ambulance agent shall go to the pilgrim in the most danger and then return to its base. & C2 & UC-04\\
+\textbf{FR-17} & Pilgrims shall keep group cohesion: a separated pilgrim shall try to rejoin its group. & C3 & UC-04\\
+\rowcolor{lightnavy!45}\textbf{FR-18} & Pilgrims in a group shall exchange information and warnings, and group leaders shall be... & C3 & UC-04\\
+\textbf{FR-19} & Calculate walking speed, distance and travel time with mathematical and physics models... & C4 & UC-04\\
+\rowcolor{lightnavy!45}\textbf{FR-20} & Calculate crowd density per place and compare it with the place's capacity. & C4 & UC-04\\
+\textbf{FR-21} & Model heat exposure from the environmental temperature and its effect on pilgrims. & C4 & UC-04\\
+\rowcolor{lightnavy!45}\textbf{FR-22} & Model how effort and heat change a pilgrim's fatigue and hydration (on a scale from 0 to 100). & C4 & UC-04\\
+\textbf{FR-23} & Calculate bus movement, travel time, capacity and schedule delay. & C4 & UC-04\\
+\rowcolor{lightnavy!45}\textbf{FR-24} & The system may switch to a force-based pedestrian model in the densest areas (for example... & C4 & UC-04\\
+\textbf{FR-25} & The user shall be able to configure the length of a simulation time step (for example one... & C5 & UC-04\\
+\rowcolor{lightnavy!45}\textbf{FR-26} & Make a run repeatable from its plan, population and random seed, so that two plan versions... & C5 & UC-03, UC-04, UC-10\\
+\textbf{FR-27} & The user shall be able to inject a hazard (blocked gate, dropped luggage, crowd bottleneck,... & C5 & UC-06, UC-15\\
+\rowcolor{lightnavy!45}\textbf{FR-28} & The user shall be able to pause, resume and stop a running simulation. & C5 & UC-04\\
+\textbf{FR-29} & Keep an event log that records, for every agent and step, what the agent saw, what it... & C5 & UC-04, UC-13\\
+\rowcolor{lightnavy!45}\textbf{FR-30} & Run the same plan with several random seeds and use the average result, because crowd... & C5 & UC-04, UC-11\\
+\textbf{FR-31} & Let the user save a set of hazard scenarios and reuse it to test every plan version against... & C5 & UC-11, UC-15\\
+\rowcolor{lightnavy!45}\textbf{FR-32} & Detect five categories of risk: crowding, heat, dehydration, exhaustion and separation from... & C6 & UC-04, UC-07\\
+\textbf{FR-33} & Compute a crowd severity index from 0 to 100 for every time step. & C6 & UC-04, UC-07\\
+\rowcolor{lightnavy!45}\textbf{FR-34} & Open a danger alert when a pilgrim enters a high-risk state and close it with a verdict:... & C6 & UC-04, UC-07\\
+\textbf{FR-35} & Flag a route or place as a bottleneck when its load-to-capacity ratio exceeds a... & C6 & UC-04, UC-11\\
+\rowcolor{lightnavy!45}\textbf{FR-36} & A planning and analysis agent shall analyse the simulation results, identify weaknesses and... & C6 & UC-08\\
+\textbf{FR-37} & Write a six-part report at the end of each run: overview, decisions taken, every danger... & C6 & UC-08\\
+\rowcolor{lightnavy!45}\textbf{FR-38} & Every report shall state its assumptions, its limitations and the evidence behind each... & C6 & UC-08\\
+\textbf{FR-39} & Produce reports in Arabic and in English. & C6 & UC-08\\
+\rowcolor{lightnavy!45}\textbf{FR-40} & Support a human-supervised improvement loop: the planner changes the plan after reading a... & C8 & UC-09\\
+\textbf{FR-41} & Compare two or more plan versions side by side on the same indicators (for example total... & C8 & UC-10\\
+\rowcolor{lightnavy!45}\textbf{FR-42} & Keep a version history of the plan with the results and the changes made in each version. & C8 & UC-01, UC-09\\
+\textbf{FR-43} & Search for a better plan automatically: generate candidate plans, simulate them, score them... & C8 & UC-11\\
+\rowcolor{lightnavy!45}\textbf{FR-44} & Output the optimised plan with the number of pilgrims per zone and time slot, the buses per... & C8 & UC-11, UC-12\\
+\textbf{FR-45} & The automatic search shall stop when the score improves by less than a set margin for three... & C8 & UC-11\\
+\rowcolor{lightnavy!45}\textbf{FR-46} & The user shall be able to set the weights and constraints of the plan score (safety, speed,... & C8 & UC-11\\
+\textbf{FR-47} & Recommend only fixes that were tested in simulation, each with its before and after numbers... & C8 & UC-09, UC-11\\
+\rowcolor{lightnavy!45}\textbf{FR-48} & The dashboard shall show a live map on which every pilgrim appears as an icon coloured by... & C7 & UC-05\\
+\textbf{FR-49} & The dashboard shall show a heatmap of where pressure is building. & C7 & UC-05\\
+\rowcolor{lightnavy!45}\textbf{FR-50} & The dashboard shall show a crowd summary: counts per status, the severity index and average... & C7 & UC-05\\
+\textbf{FR-51} & The dashboard shall list danger alerts with their cause, place, time and verdict, and let... & C7 & UC-07\\
+\rowcolor{lightnavy!45}\textbf{FR-52} & The user shall be able to replay a run and move through time with a slider. & C7 & UC-05\\
+\textbf{FR-53} & The user shall be able to select an agent and a step and see the reason behind that decision. & C7 & UC-13\\
+\rowcolor{lightnavy!45}\textbf{FR-54} & The system may show the simulation inside a 3D model of the holy sites. & C7 & UC-05\\
+\textbf{FR-55} & An administrator shall be able to edit places, capacities, routes and model parameters, and... & C9 & UC-02, UC-14\\
+\rowcolor{lightnavy!45}\textbf{FR-56} & Export plans, results and reports in readable formats (for example PDF and CSV). & C9 & UC-12\\
+\textbf{FR-57} & The user interface shall be available in Arabic and English, with a fully mirrored... & C9 & UC-16\\
+\rowcolor{lightnavy!45}\textbf{FR-58} & The system may restrict functions by role (planner, viewer, administrator). & C9 & UC-05, UC-14\\
+\textbf{FR-59} & The system may import official planning data (groups, hotels, schedules, transport... & C9 & UC-02\\
+\rowcolor{lightnavy!45}\textbf{FR-60} & A pilgrim-facing layer (RAFEEQ) may show a pilgrim the personal ritual time windows taken... & C9 & UC-16\\
+\bottomrule\end{longtable}

@@ -1,0 +1,33 @@
+% Sequence diagram 4: report, revise and compare plan versions (UC-08, UC-09, UC-10)
+{\sffamily\scriptsize
+\begin{sequencediagram}
+\tikzstyle{inststyle}+=[fill=lightnavy, draw=effatnavy, rounded corners=1pt]
+\newthread[lightgold]{pl}{:Operations Planner}
+\newinst[0.6]{ui}{:Dashboard UI}
+\newinst[0.6]{an}{:Planning and Analysis Agent}
+\newinst[0.6]{log}{:Event Log}
+\newinst[0.6]{llm}{:LLM API}
+\newinst[0.6]{pm}{:Plan Manager}
+\newinst[0.6]{cmp}{:Plan Comparator}
+\begin{call}{pl}{request report for run}{ui}{six-part report}
+  \begin{call}{ui}{analyse run}{an}{report}
+    \begin{call}{an}{read events, KPIs, alerts}{log}{run data}
+    \end{call}
+    \begin{callself}{an}{compute KPIs, find bottlenecks}{}\end{callself}
+    \begin{call}{an}{write findings from evidence}{llm}{text}
+    \end{call}
+  \end{call}
+\end{call}
+\begin{call}{pl}{revise plan: buses, spacing, staff}{ui}{plan v$n{+}1$ saved}
+  \begin{call}{ui}{save new version with change note}{pm}{v$n{+}1$}
+  \end{call}
+\end{call}
+\begin{sdblock}{ref}{UC-04, same seed and same pilgrims}
+\begin{call}{pl}{run plan v$n{+}1$}{ui}{run complete}
+\end{call}
+\end{sdblock}
+\begin{call}{pl}{compare v$n$ and v$n{+}1$}{ui}{comparison table and winner}
+  \begin{call}{ui}{compare KPIs}{cmp}{per-KPI change}
+  \end{call}
+\end{call}
+\end{sequencediagram}}

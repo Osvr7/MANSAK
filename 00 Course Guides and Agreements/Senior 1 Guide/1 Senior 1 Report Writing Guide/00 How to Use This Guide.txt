@@ -1,0 +1,14 @@
+How to Use This Guide
+
+Senior Project 1 is the planning and design stage of your capstone. At the end of the semester you submit a report and present your proposal. Senior Project 2 is where you implement, test, and evaluate the system.
+
+Use this guide in four steps.
+
+1.  Read the General Rules before you start writing.
+2.  Write each chapter using the Report Structure table as a checklist of content.
+3.  When a chapter is ready, copy its review prompt into an AI assistant and paste your chapter at the end. Use the feedback to revise. The prompts check content and writing. They do not force a fixed set of headings.
+4.  Before the presentation, follow Part B and run the Presentation Review Prompt on your slides.
+
+Important. The review prompts help you find weaknesses. They do not replace your supervisor’s feedback. Never paste AI-generated text into your report without checking every claim, number, and reference yourself.
+
+Same rules as Senior Project 2. This guide follows the same rules as the Senior Project 2 guide. The main difference is that Senior Project 1 reports a plan, a design, and a prototype. It does not report implementation results.

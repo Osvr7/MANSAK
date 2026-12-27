@@ -1,0 +1,153 @@
+General Rules for the Entire Report
+
+3.1 Write for an Independent Reader
+
+Assume that the examiner knows nothing about your project.
+
+-   Introduce important concepts before technical details.
+-   Explain the problem, the proposed solution, the methodology, and the plan clearly.
+-   Define technical terms and abbreviations when they first appear.
+-   Do not rely on slides, demonstrations, or previous submissions to explain your work.
+
+Remember. Your report must stand on its own.
+
+3.2 Begin Every Chapter with a Proper Introduction
+
+Each chapter opens with a short paragraph of about three to five sentences. It explains what the chapter discusses, why it matters to the project, how it connects to the previous chapter, and how it is organized when useful.
+
+Weak. “This chapter discusses the design.”
+
+Better. “Following the requirements identified in Chapter 3, this chapter presents the design of the proposed system. It defines the system users and their functional requirements. It then presents the architecture, the main workflows, and the data design.”
+
+3.3 Provide Sufficient Technical and Academic Depth
+
+Every chapter must contain meaningful content that is specific to your project.
+
+-   Explain important design decisions and planned methods.
+-   Support explanations with diagrams, tables, examples, or prototype screens.
+-   Avoid pages of general definitions, repeated content, or unnecessary screenshots.
+
+A chapter with half a page of real content is usually incomplete. Quality and relevance matter more than page count.
+
+3.4 Support Every Important Claim with Evidence
+
+In Senior Project 1 your evidence is different from Senior Project 2. You do not have test results yet. Your evidence is credible sources, stakeholder input, data descriptions, design reasoning, and your prototype.
+
+Weak. “Our system will be very accurate and useful for users.”
+
+Better. “Two recent studies report F1 scores between 0.81 and 0.87 for this task [12], [14]. The project will evaluate its model on a held-out test set using the F1 score and compare it with these baselines.”
+
+-   Cite every statistic and every claim about existing research or products.
+-   Do not predict your own results. State how you will measure them.
+
+3.5 Distinguish What Is Completed, Prototyped, and Planned
+
+This is the most important rule for Senior Project 1. Clearly distinguish between
+
+-   Completed in Senior Project 1. Analysis, requirements, design, and any work that is actually finished.
+-   Prototyped. A mockup or partial prototype. State what it shows and what it does not do. For example, state when results are simulated.
+-   Planned for Senior Project 2. Implementation, integration, testing, and evaluation.
+
+Do not present planned features as completed achievements. Avoid claims such as “the system detects risk accurately” when no model exists yet.
+
+3.6 Make the Report Self-Contained
+
+-   Integrate relevant material from your proposal and earlier assignments into the right chapters.
+-   Revise that material to match your current design.
+-   Do not use earlier submissions or private notes as a substitute for explanation.
+
+Avoid. “As explained in our proposal, the system has four modules.”
+
+Better. “The system consists of four modules. Figure 4.2 shows how they communicate.”
+
+3.7 Use Figures and Tables Purposefully
+
+For every figure and table
+
+-   introduce it in the text before it appears,
+-   refer to it by its number, such as Figure 4.1,
+-   give it a descriptive caption,
+-   explain its key information in the text, and
+-   cite its source if it was adapted from external material.
+
+Avoid screenshots or diagrams that are too small to read. Put large diagrams such as a Gantt chart on a landscape page or split them.
+
+3.8 Maintain Consistency Throughout the Report
+
+Check that the following are identical across the title page, the chapters, the figures, and the slides.
+
+-   The official Senior Project 1 course code and title. Verify the code with your supervisor.
+-   The project title and acronym.
+-   Team member names, spelled the same way everywhere, and supervisor and collaborator names.
+-   The institution name, written as Effat College of Engineering.
+-   Names of users, components, datasets, models, and tools.
+-   Dates, semesters, and years in schedules.
+
+Do not call the same component “AI Engine,” “Prediction Module,” and “Smart Processor.” Use one name.
+
+3.9 Follow the Official Effat University Template
+
+The official template is mandatory. Do not delete required chapters, redesign the title page, or change fonts, margins, and spacing. You may add subheadings, tables, and diagrams inside the existing structure. If a section seems less relevant, explain why rather than removing it silently.
+
+3.10 Use Clear, Formal, and Precise Academic Language
+
+-   Write short sentences. Aim for fewer than 25 words per sentence.
+-   Do not use dashes or colons inside running sentences.
+-   Use the past tense for work completed in Senior Project 1.
+-   Use the future tense for work planned in Senior Project 2.
+-   Use the present tense to describe the design and figures.
+-   Avoid conversational and exaggerated words such as “amazing,” “perfect,” or “the best.”
+
+Use AI writing tools responsibly. Verify every explanation, reference, and technical claim. Never include fabricated citations or features that do not exist.
+
+3.11 Explain Decisions, Not Only Activities
+
+Explain why you chose your approach, architecture, data, model family, and tools.
+
+Weak. “We will use Python.”
+
+Better. “Python was selected because the planned machine learning models and explanation methods are available in mature libraries such as scikit-learn.”
+
+3.12 Ensure Traceability from Objectives to Evaluation
+
+A strong Senior Project 1 report shows a clear chain.
+
+  Objective                                     Requirement                    Design element                       Planned verification
+  --------------------------------------------- ------------------------------ ------------------------------------ -------------------------------------------
+  O1. Let users book a session online           FR-US-03 Book a session        Booking service and calendar table   TC-05 Valid and conflicting booking tests
+  O3. Provide an Arabic and English interface   NFR-02 Bilingual consistency   Localization layer                   Usability test in both languages
+
+Every objective should have at least one requirement, one design element, and one planned test.
+
+3.13 Apply Proper Referencing and Academic Integrity
+
+-   Cite external ideas, methods, datasets, figures, and statistics.
+-   Prefer peer-reviewed journal and conference papers and official documentation.
+-   Do not use arXiv or other unpublished preprints as research evidence. Use the published version.
+-   Use IEEE style as required by the template.
+-   Every in-text citation must appear in the reference list, and every reference must be cited.
+-   Give website references a URL and an access date.
+
+3.14 Proofread the Final Document
+
+Before you submit, open the final PDF and check it from the first page to the last.
+
+-   Every chapter starts with an introduction and contains project-specific content.
+-   Completed, prototyped, and planned work are clearly separated.
+-   Figures and tables are numbered, readable, and explained.
+-   Names, dates, and course details are consistent.
+-   References are complete and correctly formatted.
+-   Each chapter has been checked with its review prompt.
+
+Final Expectations
+
+Your Senior Project 1 report should answer six questions.
+
+1.  What problem are you solving, and for whom?
+2.  Why does it matter, and what solutions already exist?
+3.  What do you propose, and what makes it distinctive?
+4.  How have you designed the system to meet its requirements?
+5.  How will you build and evaluate it in Senior Project 2?
+6.  Is the plan feasible, and what are the main risks?
+
+Final principle. A strong Senior Project 1 report is not a collection of diagrams and definitions. It is a coherent plan that connects the problem, the gap, the requirements, the design, and a credible evaluation plan.

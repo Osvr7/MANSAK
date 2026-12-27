@@ -1,0 +1,34 @@
+% Sequence diagram 1: configure, run and monitor a simulation (UC-04, UC-05)
+{\sffamily\scriptsize
+\begin{sequencediagram}
+\tikzstyle{inststyle}+=[fill=lightnavy, draw=effatnavy, rounded corners=1pt]
+\newthread[lightgold]{pl}{:Operations Planner}
+\newinst[0.6]{ui}{:Dashboard UI}
+\newinst[0.6]{pm}{:Plan Manager}
+\newinst[0.6]{eng}{:Simulation Engine}
+\newinst[0.6]{ag}{:Agents}
+\newinst[0.6]{rk}{:Risk Detector}
+\newinst[0.6]{log}{:Event Log}
+\begin{call}{pl}{configure run (plan v$n$, step, seed, hazards)}{ui}{run started}
+  \begin{call}{ui}{validate(plan v$n$)}{pm}{validation report}
+  \end{call}
+  \begin{call}{ui}{start(run config)}{eng}{run id}
+    \mess{eng}{create agents, same seed}{ag}
+  \end{call}
+\end{call}
+\begin{sdblock}{loop}{for each time step until end of timetable or stop}
+  \begin{call}{eng}{step($t$)}{ag}{states}
+    \begin{callself}{ag}{observe, decide, move}{}\end{callself}
+  \end{call}
+  \begin{call}{eng}{evaluate(states)}{rk}{danger scores, alerts, severity index}
+  \end{call}
+  \mess{eng}{record decisions and events}{log}
+  \mess{eng}{push map, heatmap, KPIs}{ui}
+  \mess{ui}{live view updated}{pl}
+\end{sdblock}
+\begin{sdblock}{opt}{planner pauses or stops}
+  \begin{call}{pl}{pause / resume / stop}{ui}{state}
+    \mess{ui}{control run}{eng}
+  \end{call}
+\end{sdblock}
+\end{sequencediagram}}

@@ -1,0 +1,32 @@
+\chapter{Class Diagram}
+\label{ch:class}
+Figure~\ref{fig:class} shows the domain and service classes of MANSAK. Composition (filled diamond) marks parts that cannot exist without their whole, for example a plan version without its plan; generalisation (open triangle) marks the agent hierarchy and the two implementations of the decision service.
+
+\begin{landscape}
+\begin{figure}[p]\centering
+\resizebox{\linewidth}{!}{\diag{class}}
+\caption{UML class diagram of MANSAK}\label{fig:class}
+\end{figure}
+\end{landscape}
+
+\begin{table}[H]\centering\small
+\caption{Main classes and their responsibilities}\label{tab:classes}
+\begin{tabularx}{\linewidth}{@{}L{3.6cm}Y@{}}
+\toprule
+\textbf{Class} & \textbf{Responsibility}\\\midrule
+OperationalPlan, PlanVersion & Hold the plan and every numbered version with its change note; validate and export.\\
+GroupSchedule, StaffPost & Departure times, routes and buses per group and day; staff placement per location.\\
+World, Location, RoadSegment, RitualWindow & The virtual Hajj: sites with capacity and area, roads with length and width, ritual time windows.\\
+Agent (abstract) & Common identity, position and zone; one \texttt{step(t)} per time step.\\
+PilgrimAgent with PilgrimProfile, PilgrimState, Memory & The four-layer pilgrim: who it is, how it feels now, what it remembers, and how it decides.\\
+BusAgent, StaffAgent & Shared buses with seats and routes; police, marshals and ambulances with patrol and respond modes.\\
+HamlahGroup & A group of the same nationality with its hotel; basis of cohesion and separation risk.\\
+SimulationRun, EventRecord, Hazard, DangerAlert & One run with seed and step; its log; injected hazards; alerts with cause and verdict.\\
+DecisionService, LLMDecider, RuleFallback & Interface for decisions; the AI implementation chooses from feasible actions and falls back to rules.\\
+PlanningAnalysisAgent, Report & Reads a run, finds weak points and writes the six-part report.\\
+PlanComparison, PlanOptimizer & Compares versions on the same seed; searches for better plans automatically (Senior 2).\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Design principles.} The decision service is an interface so that the AI model can be replaced or switched off without changing the agents (NFR-12, NFR-17). Every run references exactly one plan version and one seed, which makes runs reproducible (NFR-05) and comparisons fair.

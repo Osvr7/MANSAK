@@ -1,0 +1,22 @@
+\begin{tikzpicture}[execute at begin node={\hyphenpenalty=10000},x=0.62cm,y=0.62cm]
+\input{diagrams/uistyle.tex}
+\uiframe{Danger alerts and decision explanation}{4}
+\node[tb] at (2.8,8.85) {Alerts (365)}; \node[field, minimum width=2.2cm] at (6.4,8.85) {Cause: all \hfill $\blacktriangledown$}; \node[field, minimum width=2.2cm] at (10.3,8.85) {Place: all \hfill $\blacktriangledown$};
+\draw[card] (2.7,1.0) rectangle (8.8,8.2);
+\draw[cardg] (2.9,7.0) rectangle (8.6,7.9);
+\foreach \ii/\aa/\va in {1/Dehydration -- Mina West Gate/reduced, 2/Dehydration -- Haram perimeter/reduced, 3/Dehydration -- Arafat field/reduced, 4/Dehydration -- Jamarat L1/open, 5/Dehydration -- Mina camps/reduced, 6/Dehydration -- Aziziyah/reduced} {
+  \draw[card, fill=none] (2.9,{8.1-1.1*\ii}) rectangle (8.6,{8.1-1.1*\ii+0.9});
+  \node[t] at (3.05,{8.1-1.1*\ii+0.6}) {\aa}; \node[t, text=gray] at (3.05,{8.1-1.1*\ii+0.25}) {verdict: \va};}
+\draw[card] (9.1,1.0) rectangle (15.8,8.2);
+\node[tb] at (9.3,7.8) {Pilgrim P-0188 \textbullet{} 10th, 13:00};
+\node[t] at (9.3,7.15) {Danger score: \textbf{78 / 100}};
+\node[t] at (9.3,6.65) {Reasons: severe dehydration; place over capacity};
+\node[t] at (9.3,6.15) {Profile: 64 years, Nigeria, chronic condition};
+\draw[cardg] (9.3,3.2) rectangle (15.6,5.7);
+\node[t, font=\sffamily\tiny\bfseries] at (9.5,5.35) {AI decision};
+\node[t] at (9.5,4.85) {Feasible: continue, wait, rest, avoid crowd};
+\node[t] at (9.5,4.35) {Chosen: \textbf{rest at shaded point}};
+\node[t, text width=3.4cm, align=left] at (9.5,3.75) {Reason: ``I am very thirsty and the gate is too crowded; I will rest and drink first.''};
+\node[t] at (9.3,2.6) {Decided by: AI model \textbullet{} fallback not used};
+\node[btno, anchor=west] at (9.3,1.6) {Show on map}; \node[btno, anchor=west] at (11.6,1.6) {Open event log};
+\end{tikzpicture}

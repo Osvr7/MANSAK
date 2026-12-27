@@ -1,0 +1,32 @@
+% Seven-layer architecture of MANSAK
+\begin{tikzpicture}[execute at begin node={\hyphenpenalty=10000},
+  font=\sffamily\scriptsize,
+  lay/.style={draw=none, fill=effatnavy, text=white, minimum width=2.5cm, minimum height=0.95cm, align=left, font=\sffamily\scriptsize\bfseries, inner xsep=5pt, anchor=west},
+  laysim/.style={lay, fill=mansakgold},
+  cell/.style={draw=effatnavy!40, fill=lightnavy, minimum width=2.55cm, minimum height=0.95cm, align=center, anchor=west, text width=2.4cm, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  cellsim/.style={cell, fill=lightgold, draw=mansakgold!60},
+  cross/.style={draw=mansakgold, fill=white, dashed, minimum width=2.9cm, minimum height=0.8cm, align=center, text width=2.7cm, execute at begin node={\hyphenpenalty=10000}}
+]
+\def\gap{0.12}
+\foreach \y/\L/\N/\a/\b/\c/\d/\st in {
+  6/L7/Interaction/Live map and replay/Chat with agents/What-if console/Plan comparison and export/n,
+  5/L6/Planning/Planner agent/Constraint checker/{Simulate, score, revise}/Approved plan v$n$/n,
+  4/L5/Analysis/KPI monitor/Report agent (ReAct)/Interview pilgrims/Decision trace/n,
+  3/L4/Simulation/Orchestrator and clock/Pilgrim and staff agents/Crowd physics/Message network/s,
+  2/L3/Population/Agent factory/Persona generator/Scenario and hazard builder/Simulation config/n,
+  1/L2/World model/Hajj ontology/Temporal knowledge graph/Spatial network twin/Shared agent memory/n,
+  0/L1/Data/Plans and circulars/Mashaer maps (GIS)/Transport timetables/Past seasons and weather/n} {
+  \pgfmathsetmacro{\yy}{\y*1.07}
+  \if\st s
+    \node[laysim] at (0,\yy) {\L\\\N};
+    \node[cellsim] at (2.62,\yy) {\a}; \node[cellsim] at (5.29,\yy) {\b}; \node[cellsim] at (7.96,\yy) {\c}; \node[cellsim] at (10.63,\yy) {\d};
+  \else
+    \node[lay] at (0,\yy) {\L\\\N};
+    \node[cell] at (2.62,\yy) {\a}; \node[cell] at (5.29,\yy) {\b}; \node[cell] at (7.96,\yy) {\c}; \node[cell] at (10.63,\yy) {\d};
+  \fi
+}
+\node[font=\sffamily\scriptsize\bfseries, color=mansakgold] at (15.15,6.55) {CROSS-CUTTING};
+\foreach \i/\t in {0/Governance and guardrails,1/{LLM gateway: routing, cache, cost},2/Validation and calibration,3/Data access and privacy,4/{Logging, seeds and replay}} {
+  \node[cross] at (15.15,{5.75-1.2*\i}) {\t};}
+\draw[-{Stealth[length=3mm]}, line width=1pt, color=mansakgold] (-0.35,0) -- node[rotate=90, above, font=\sffamily\tiny, color=mansakink]{data flows up} (-0.35,6.42);
+\end{tikzpicture}

@@ -1,0 +1,32 @@
+% Use case diagram B: simulation, analysis and plan improvement
+\begin{tikzpicture}
+\input{diagrams/ucstyle.tex}
+\def\dy{1.3}
+\node[uc] (u4) at (0,5.2) {UC-04\\Configure and run a simulation};
+\node[uc] (u5) at (0,5.2-\dy) {UC-05\\Monitor the simulation live};
+\node[uc] (u6) at (0,5.2-2*\dy) {UC-06\\Inject a hazard};
+\node[uc] (u7) at (0,5.2-3*\dy) {UC-07\\Review danger alerts and risks};
+\node[ucs2] (u15) at (0,5.2-4*\dy) {UC-15\\Manage hazard scenario sets};
+\node[uc] (u8) at (0,5.2-5*\dy) {UC-08\\Generate and read the six-part report};
+\node[uc] (u9) at (0,5.2-6*\dy) {UC-09\\Revise the plan from recommendations};
+\node[uc] (u10) at (0,5.2-7*\dy) {UC-10\\Re-run and compare plan versions};
+\node[ucs2] (u11) at (0,5.2-8*\dy) {UC-11\\Generate an optimised plan automatically};
+\node[sysbox, fit=(u4)(u11), inner xsep=0.55cm, inner ysep=0.75cm, yshift=0.25cm] (sys) {};
+\node[font=\sffamily\small\bfseries, color=effatnavy, anchor=north] at (sys.north) {\rule{0pt}{11pt}MANSAK: simulation, analysis and improvement};
+\pic at (-5.6, 0.2) {actor}; \node[alab] at (-5.6,-0.55) {Operations\\Planner}; \coordinate (Pl) at (-5.25,0.4);
+\pic at (5.6, 5.0) {actor}; \node[alab] at (5.6,4.25) {AI language-model\\service \guillemotleft system\guillemotright}; \coordinate (AI) at (5.25,5.2);
+\pic at (5.6, 2.6) {actor}; \node[alab] at (5.6,1.85) {Transport\\Coordinator}; \coordinate (Tr) at (5.25,2.8);
+\pic at (5.6, 0.4) {actor}; \node[alab] at (5.6,-0.35) {Security\\Commander}; \coordinate (Se) at (5.25,0.6);
+\pic at (5.6,-1.8) {actor}; \node[alab] at (5.6,-2.55) {Medical\\Coordinator}; \coordinate (Me) at (5.25,-1.6);
+\pic at (5.6,-4.2) {actor}; \node[alab] at (5.6,-4.95) {Decision-maker}; \coordinate (Dm) at (5.25,-4.0);
+\begin{scope}[on background layer]
+\foreach \u in {u4,u5,u6,u7,u15,u8,u9,u10,u11} \draw[assoc] (Pl) -- (\u.west);
+\foreach \u in {u4,u8,u11} \draw[assoc] (AI) -- (\u.east);
+\foreach \u in {u5,u7,u10} \draw[assoc] (Tr) -- (\u.east);
+\foreach \u in {u5,u6,u7,u15} \draw[assoc] (Se) -- (\u.east);
+\foreach \u in {u5,u7} \draw[assoc] (Me) -- (\u.east);
+\foreach \u in {u7,u8,u10} \draw[assoc] (Dm) -- (\u.east);
+\end{scope}
+\draw[-{Stealth[length=2mm]}, dashed, effatnavy] ([xshift=-1.2cm]u6.south) -- node[left=1pt, font=\sffamily\tiny]{\guillemotleft extend\guillemotright} ([xshift=-1.2cm]u5.north |- u5.south);
+\node[anchor=north, font=\sffamily\tiny] at (sys.south) {\tikz\node[ellipse,draw=effatnavy,fill=lightnavy,minimum width=0.5cm,minimum height=0.22cm]{}; Senior 1 \quad \tikz\node[ellipse,draw=mansakgold,fill=lightgold,minimum width=0.5cm,minimum height=0.22cm]{}; Senior 2 target \quad \tikz\node[ellipse,draw=effatnavy,dashed,minimum width=0.5cm,minimum height=0.22cm]{}; Future};
+\end{tikzpicture}

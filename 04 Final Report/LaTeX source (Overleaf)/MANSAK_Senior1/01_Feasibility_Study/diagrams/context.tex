@@ -1,0 +1,42 @@
+% Context diagram (DFD level 0) of MANSAK
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  ext/.style={draw=effatnavy, fill=lightnavy, line width=0.8pt, minimum width=3.3cm, minimum height=1.05cm, align=center},
+  extf/.style={ext, dashed, fill=white},
+  proc/.style={circle, draw=mansakgold, fill=lightgold, line width=1.4pt, minimum size=4.1cm, align=center},
+  flow/.style={-{Stealth[length=2.4mm]}, line width=0.7pt, color=mansakink},
+  lab/.style={font=\sffamily\scriptsize, fill=white, inner sep=1.5pt, align=center}
+]
+\node[proc] (P) at (0,0) {\textbf{\large 0}\\[2pt]\textbf{\large MANSAK}\\[1pt]Cognitive digital twin\\of the Hajj operational plan};
+
+\node[ext] (planner) at (-7.2, 3.3) {\textbf{Operations Planner}\\(Ministry Tafweej Unit)};
+\node[ext] (dm) at (-7.2, 0) {\textbf{Decision-maker}};
+\node[ext] (coord) at (-7.2,-3.3) {\textbf{Field coordinators}\\Transport, Security, Medical};
+\node[ext] (admin) at (0, 5.0) {\textbf{Administrator / Modeller}};
+\node[ext] (llm) at (7.2, 3.3) {\textbf{AI language-model service}\\(LLM API)};
+\node[ext] (map) at (7.2, 0) {\textbf{Map and reference data}\\OpenStreetMap, GASTAT, research};
+\node[extf] (off) at (7.2,-3.3) {\textbf{Official platforms and data}\\(future, with approval)};
+\node[extf] (pil) at (0,-5.0) {\textbf{Pilgrim}\\(future RAFEEQ layer)};
+
+% planner
+\draw[flow] ([yshift=3pt]planner.east) to[bend left=8] node[lab, pos=0.45, above=1pt] {operational plan, scenarios,\\hazards, revisions} (P.150);
+\draw[flow] (P.165) to[bend left=8] node[lab, pos=0.55, below=1pt] {live map, alerts, six-part report,\\plan comparison} ([yshift=-3pt]planner.east);
+% decision maker
+\draw[flow] (P.180) -- node[lab, above] {comparison, recommended plan} (dm.east);
+\draw[flow] ([yshift=-6pt]dm.east) -- node[lab, below] {approval decision} ([yshift=-6pt]P.180);
+% coordinators
+\draw[flow] (P.205) to[bend left=6] node[lab, pos=0.5, above=1pt] {queues, response times,\\risk per zone} ([yshift=4pt]coord.east);
+\draw[flow] ([yshift=-5pt]coord.east) to[bend right=6] node[lab, pos=0.5, below=2pt] {fleet, staff posts, feedback} (P.220);
+% admin
+\draw[flow] ([xshift=-8pt]admin.south) -- node[lab, left] {map, capacities,\\parameters, populations} ([xshift=-8pt]P.north);
+\draw[flow] ([xshift=10pt]P.north) -- node[lab, right] {validation and\\data-quality report} ([xshift=10pt]admin.south);
+% llm
+\draw[flow] (P.25) to[bend left=8] node[lab, pos=0.5, above=1pt] {situation prompts with\\feasible actions; run data} ([yshift=3pt]llm.west);
+\draw[flow] ([yshift=-4pt]llm.west) to[bend left=8] node[lab, pos=0.5, below=1pt] {chosen action + reason;\\analysis text} (P.12);
+% map
+\draw[flow] (map.west) -- node[lab, above] {road network, sites,} node[lab, below] {statistics, reference values} (P.0);
+% official
+\draw[flow, dashed] (off.west) to[bend left=6] node[lab, pos=0.5, below=2pt] {approved schedules, groups,\\camp layouts} (P.-25);
+% pilgrim
+\draw[flow, dashed] ([xshift=8pt]P.south) -- node[lab, right] {tested personal\\ritual windows} ([xshift=8pt]pil.north);
+\end{tikzpicture}

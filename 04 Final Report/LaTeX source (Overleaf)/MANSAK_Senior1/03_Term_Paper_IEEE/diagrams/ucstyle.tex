@@ -1,0 +1,12 @@
+% shared styles for the use case diagrams
+\tikzset{
+  uc/.style={ellipse, draw=effatnavy, line width=0.7pt, fill=lightnavy, minimum width=4.6cm, minimum height=1.0cm, align=center, inner sep=1pt, font=\sffamily\scriptsize},
+  ucs2/.style={uc, fill=lightgold, draw=mansakgold},
+  ucf/.style={uc, fill=white, dashed},
+  assoc/.style={line width=0.5pt, color=mansakink!75},
+  sysbox/.style={draw=effatnavy, line width=1pt, rounded corners=4pt},
+  alab/.style={align=center, font=\sffamily\scriptsize\bfseries},
+  actor/.pic={
+    \draw[line width=0.8pt, effatnavy] (0,0.55) circle (0.17);
+    \draw[line width=0.8pt, effatnavy] (0,0.38) -- (0,-0.05) (-0.28,0.24) -- (0.28,0.24) (0,-0.05) -- (-0.22,-0.42) (0,-0.05) -- (0.22,-0.42);}
+}

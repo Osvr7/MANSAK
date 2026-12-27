@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiroFish, Explained for MANSAK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}*{box-sizing:border-box}
+/* Layout: single reading column (~72ch) with wide diagram plates that scroll inside their own frame on phones */
+:root{
+  --bg:#f3f6f6; --surface:#ffffff; --fg:#14232a; --muted:#566a71; --line:#c9d6d8;
+  --accent:#0f7c80; --accent-soft:#d6ecec; --warm:#c8641e; --warm-soft:#f8e5d6;
+  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d171b; --surface:#14232a; --fg:#e3eced; --muted:#93a8ad; --line:#2a3d44;
+  --accent:#45b8bb; --accent-soft:#16383b; --warm:#eb9358; --warm-soft:#3d2615; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d171b; --surface:#14232a; --fg:#e3eced; --muted:#93a8ad; --line:#2a3d44;
+  --accent:#45b8bb; --accent-soft:#16383b; --warm:#eb9358; --warm-soft:#3d2615; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding-inline:20px;padding-block:40px 80px}
+.prose{max-width:70ch}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,3.1rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.65rem;font-weight:700;margin-top:56px;display:flex;gap:14px;align-items:baseline}
+h2 .n{font-family:var(--f-mono);font-size:.9rem;color:var(--accent);font-weight:500}
+h3{font-size:1.15rem;font-weight:500;margin-top:26px}
+p{margin:12px 0}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.lede{font-size:1.15rem;color:var(--muted);margin-top:14px}
+code,.mono{font-family:var(--f-mono);font-size:.88em}
+code{background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+ol.steps{padding-left:1.3em;margin:12px 0}
+ol.steps li{margin:6px 0;padding-left:4px}
+ol.steps li::marker{font-family:var(--f-mono);color:var(--accent);font-weight:500}
+ul{padding-left:1.2em}
+.plate{margin:24px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+.plate svg{display:block;min-width:680px;width:100%;height:auto}
+.plate figcaption{font-size:.85rem;color:var(--muted);padding:10px 16px 14px;border-top:1px solid var(--line)}
+.note{border-left:3px solid var(--warm);background:var(--warm-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:20px 0}
+.tbl{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.94rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td:first-child{font-weight:600}
+.mansak h2 .n{color:var(--warm)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.toc a{font-family:var(--f-mono);font-size:.8rem;color:var(--fg);text-decoration:none;border:1px solid var(--line);padding:4px 10px;border-radius:999px;background:var(--surface)}
+.toc a:hover,.toc a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.src{font-size:.85rem;color:var(--muted)}
+.src a{color:var(--accent)}
+/* SVG tokens */
+.bx{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.bxa{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.bxw{fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5}
+.t{fill:var(--fg);font-family:var(--f-body);font-size:14px}
+.tb{fill:var(--fg);font-family:var(--f-display);font-size:15px;font-weight:700}
+.ts{fill:var(--muted);font-family:var(--f-body);font-size:12px}
+.tm{fill:var(--accent);font-family:var(--f-mono);font-size:11px;letter-spacing:.06em}
+.tw{fill:var(--warm);font-family:var(--f-mono);font-size:11px;letter-spacing:.06em}
+.ar{stroke:var(--accent);stroke-width:1.8;fill:none}
+.arw{stroke:var(--warm);stroke-width:1.8;fill:none;stroke-dasharray:5 4}
+.arm{stroke:var(--muted);stroke-width:1.3;fill:none;stroke-dasharray:3 4}
+.hd{fill:var(--accent)} .hdw{fill:var(--warm)} .hdm{fill:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header class="prose">
+  <div class="eyebrow">Reference · MANSAK project</div>
+  <h1>MiroFish, explained</h1>
+  <p class="lede">How the open-source "swarm intelligence engine" turns a pile of documents into a simulated society of LLM agents, runs it forward in time, and writes a prediction report. And what this means for building MANSAK on top of it.</p>
+  <nav class="toc" aria-label="Sections">
+    <a href="#what">What it is</a><a href="#pipeline">Pipeline</a><a href="#graph">1 Graph</a><a href="#env">2 Environment</a><a href="#sim">3 Simulation</a><a href="#report">4 Report</a><a href="#chat">5 Interaction</a><a href="#stack">Tech stack</a><a href="#limits">Limits</a><a href="#mansak">For MANSAK</a>
+  </nav>
+</header>
+
+<section id="what" class="prose">
+<h2><span class="n">00</span>What MiroFish is</h2>
+<p>MiroFish is an open-source project by developer 666ghj (Guo Hangjiang), supported by Shanda Group, released under AGPL-3.0. Its tagline is "a simple and universal swarm intelligence engine, predicting anything."</p>
+<p>The core idea in one sentence: <strong>instead of asking one LLM "what will happen?", build a small digital society of LLM agents grounded in real documents, let them interact for many rounds, and read the prediction off what emerges.</strong></p>
+<div class="note"><strong>One clarification.</strong> The "fish" is a metaphor. A shoal of fish behaves intelligently as a group though no single fish plans it. MiroFish does not simulate fish or physical schooling. Its agents are simulated <em>people and organisations</em> posting, replying and reacting on simulated social-media platforms. This distinction matters for MANSAK (see the last section).</div>
+<p>The project's own demos: public-opinion prediction around a university incident, and predicting the lost ending of the novel <em>Dream of the Red Chamber</em>. Financial and political prediction were announced as upcoming.</p>
+</section>
+
+<section id="pipeline">
+<div class="prose">
+<h2><span class="n">01</span>The whole pipeline at a glance</h2>
+<p>You give MiroFish two things: <strong>seed material</strong> (reports, news, policy text, a novel) and a <strong>prediction requirement</strong> written in plain language. It then runs five stages in order:</p>
+</div>
+<figure class="plate">
+<svg viewBox="0 0 900 330" role="img" aria-label="Five-stage MiroFish pipeline">
+  <defs>
+    <marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" class="hd"/></marker>
+    <marker id="hw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" class="hdw"/></marker>
+    <marker id="hm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" class="hdm"/></marker>
+  </defs>
+  <!-- inputs -->
+  <rect x="20" y="30" width="150" height="56" rx="8" class="bxw"/>
+  <text x="95" y="54" text-anchor="middle" class="tb">Seed documents</text>
+  <text x="95" y="72" text-anchor="middle" class="ts">news, reports, text</text>
+  <rect x="20" y="100" width="150" height="56" rx="8" class="bxw"/>
+  <text x="95" y="124" text-anchor="middle" class="tb">Prediction goal</text>
+  <text x="95" y="142" text-anchor="middle" class="ts">plain-language question</text>
+  <path d="M170 93 H198" class="ar" marker-end="url(#h)"/>
+  <!-- stages -->
+  <g>
+    <rect x="200" y="62" width="120" height="64" rx="8" class="bxa"/>
+    <text x="260" y="84" text-anchor="middle" class="tm">STAGE 1</text>
+    <text x="260" y="104" text-anchor="middle" class="tb">Graph build</text>
+    <rect x="340" y="62" width="120" height="64" rx="8" class="bxa"/>
+    <text x="400" y="84" text-anchor="middle" class="tm">STAGE 2</text>
+    <text x="400" y="104" text-anchor="middle" class="tb">Env. setup</text>
+    <rect x="480" y="62" width="120" height="64" rx="8" class="bxa"/>
+    <text x="540" y="84" text-anchor="middle" class="tm">STAGE 3</text>
+    <text x="540" y="104" text-anchor="middle" class="tb">Simulation</text>
+    <rect x="620" y="62" width="120" height="64" rx="8" class="bxa"/>
+    <text x="680" y="84" text-anchor="middle" class="tm">STAGE 4</text>
+    <text x="680" y="104" text-anchor="middle" class="tb">Report</text>
+    <rect x="760" y="62" width="120" height="64" rx="8" class="bxa"/>
+    <text x="820" y="84" text-anchor="middle" class="tm">STAGE 5</text>
+    <text x="820" y="104" text-anchor="middle" class="tb">Interaction</text>
+    <path d="M320 94 H338" class="ar" marker-end="url(#h)"/>
+    <path d="M460 94 H478" class="ar" marker-end="url(#h)"/>
+    <path d="M600 94 H618" class="ar" marker-end="url(#h)"/>
+    <path d="M740 94 H758" class="ar" marker-end="url(#h)"/>
+  </g>
+  <!-- outputs of each stage -->
+  <text x="260" y="150" text-anchor="middle" class="ts">knowledge graph</text>
+  <text x="400" y="150" text-anchor="middle" class="ts">agent personas</text>
+  <text x="400" y="166" text-anchor="middle" class="ts">+ sim config</text>
+  <text x="540" y="150" text-anchor="middle" class="ts">action logs,</text>
+  <text x="540" y="166" text-anchor="middle" class="ts">evolving memory</text>
+  <text x="680" y="150" text-anchor="middle" class="ts">prediction report</text>
+  <text x="820" y="150" text-anchor="middle" class="ts">Q&amp;A with agents</text>
+  <!-- interview loop -->
+  <path d="M820 62 C820 20, 540 20, 540 60" class="arw" marker-end="url(#hw)"/>
+  <text x="680" y="30" text-anchor="middle" class="tw">INTERVIEW LIVE AGENTS</text>
+  <!-- shared services -->
+  <rect x="200" y="230" width="400" height="66" rx="8" class="bx"/>
+  <text x="400" y="256" text-anchor="middle" class="tb">Zep: graph memory</text>
+  <text x="400" y="276" text-anchor="middle" class="ts">entities · relations · time-stamped facts · agent activity</text>
+  <rect x="620" y="230" width="260" height="66" rx="8" class="bx"/>
+  <text x="750" y="256" text-anchor="middle" class="tb">LLM API</text>
+  <text x="750" y="276" text-anchor="middle" class="ts">any OpenAI-compatible model</text>
+  <path d="M260 126 V228" class="arm" marker-end="url(#hm)"/>
+  <path d="M400 228 V176" class="arm" marker-end="url(#hm)"/>
+  <path d="M540 176 V228" class="arm" marker-end="url(#hm)"/>
+  <path d="M680 176 V228" class="arm" marker-end="url(#hm)"/>
+  <text x="140" y="268" text-anchor="end" class="tm">SHARED</text>
+  <text x="140" y="284" text-anchor="end" class="tm">SERVICES</text>
+</svg>
+<figcaption>Each stage hands a concrete artefact to the next. Zep is the shared memory every stage reads from or writes to. Stage 5 loops back into the still-running simulation to question individual agents.</figcaption>
+</figure>
+</section>
+
+<section id="graph" class="prose">
+<h2><span class="n">02</span>Stage 1: Graph building</h2>
+<p>Goal: turn unstructured text into a structured "world model" so agents are grounded in facts rather than inventing them. Steps:</p>
+<ol class="steps">
+  <li><strong>Parse and chunk.</strong> Uploaded files (PDF, Markdown, TXT) are extracted to text and split into overlapping chunks.</li>
+  <li><strong>Design an ontology for this scenario.</strong> An LLM reads the text together with the prediction goal and proposes a custom schema: about 10 entity types (for example <code>Student</code>, <code>University</code>, <code>MediaOutlet</code>, <code>GovernmentAgency</code>) and the relation types between them (<code>WORKS_FOR</code>, <code>REPORTS_ON</code>, <code>OPPOSES</code>…). The schema changes with every scenario.</li>
+  <li><strong>Extract into Zep.</strong> Chunks are sent to Zep with that ontology. Zep extracts entities and relationships, merges duplicates of the same entity, and stores each fact with time validity (when it became true, when it stopped being true).</li>
+  <li><strong>Result: a temporal knowledge graph.</strong> This is what the project calls "individual and collective memory". It is shown in the UI as an interactive graph.</li>
+</ol>
+</section>
+<figure class="plate">
+<svg viewBox="0 0 900 250" role="img" aria-label="Graph building flow">
+  <rect x="20" y="80" width="140" height="70" rx="8" class="bxw"/>
+  <text x="90" y="110" text-anchor="middle" class="tb">Seed text</text>
+  <text x="90" y="130" text-anchor="middle" class="ts">PDF · MD · TXT</text>
+  <path d="M160 115 H198" class="ar" marker-end="url(#h)"/>
+  <rect x="200" y="80" width="140" height="70" rx="8" class="bx"/>
+  <text x="270" y="110" text-anchor="middle" class="tb">Chunker</text>
+  <text x="270" y="130" text-anchor="middle" class="ts">overlapping chunks</text>
+  <path d="M340 115 H378" class="ar" marker-end="url(#h)"/>
+  <rect x="380" y="20" width="160" height="70" rx="8" class="bxa"/>
+  <text x="460" y="50" text-anchor="middle" class="tb">LLM ontology</text>
+  <text x="460" y="70" text-anchor="middle" class="ts">~10 entity + edge types</text>
+  <rect x="380" y="140" width="160" height="70" rx="8" class="bxa"/>
+  <text x="460" y="170" text-anchor="middle" class="tb">Zep extraction</text>
+  <text x="460" y="190" text-anchor="middle" class="ts">entities, edges, dedupe</text>
+  <path d="M460 90 V138" class="ar" marker-end="url(#h)"/>
+  <text x="470" y="118" class="tm">SCHEMA</text>
+  <path d="M360 115 C370 175, 370 175, 378 175" class="ar" marker-end="url(#h)"/>
+  <path d="M540 175 H598" class="ar" marker-end="url(#h)"/>
+  <!-- mini graph -->
+  <rect x="600" y="20" width="280" height="210" rx="8" class="bx"/>
+  <text x="740" y="44" text-anchor="middle" class="tm">TEMPORAL KNOWLEDGE GRAPH</text>
+  <g>
+    <line x1="660" y1="100" x2="750" y2="80" class="ar"/>
+    <line x1="660" y1="100" x2="700" y2="180" class="ar"/>
+    <line x1="750" y1="80" x2="830" y2="130" class="ar"/>
+    <line x1="700" y1="180" x2="830" y2="130" class="arw"/>
+    <line x1="750" y1="80" x2="700" y2="180" class="ar"/>
+    <circle cx="660" cy="100" r="16" class="bxa"/><circle cx="750" cy="80" r="16" class="bxa"/>
+    <circle cx="700" cy="180" r="16" class="bxw"/><circle cx="830" cy="130" r="16" class="bxa"/>
+    <text x="660" y="132" text-anchor="middle" class="ts">Student</text>
+    <text x="750" y="112" text-anchor="middle" class="ts">University</text>
+    <text x="700" y="212" text-anchor="middle" class="ts">Media</text>
+    <text x="830" y="162" text-anchor="middle" class="ts">Agency</text>
+    <text x="775" y="168" class="tw">valid_at → invalid_at</text>
+  </g>
+</svg>
+<figcaption>The ontology is generated per scenario, then used to guide extraction. Each edge in the graph is a fact that can expire over time (dashed edge).</figcaption>
+</figure>
+
+<section id="env" class="prose">
+<h2><span class="n">03</span>Stage 2: Environment setup</h2>
+<p>Goal: turn graph entities into actors and decide how the simulated world runs.</p>
+<ol class="steps">
+  <li><strong>Select actor entities.</strong> Entities that can act (people, organisations, media) are read from the graph with their related facts.</li>
+  <li><strong>Generate a persona per entity.</strong> An LLM writes a profile for each one: name, bio, detailed persona, age, profession, MBTI-style personality, interests, and the stance it takes on the topic. The graph context keeps the persona faithful to the source documents.</li>
+  <li><strong>Generate the simulation config.</strong> From the prediction goal the LLM sets: how much simulated time to run and how much each round represents; a daily activity curve (quiet night hours, evening peaks); and per-agent settings such as activity level, posting frequency, reaction delay, sentiment bias and influence weight.</li>
+  <li><strong>Seed events.</strong> Initial posts and hot topics are created so the world starts from the situation described in the documents.</li>
+  <li><strong>Write files for OASIS.</strong> Profiles are exported in the formats the two platforms need (Twitter-style and Reddit-style).</li>
+</ol>
+</section>
+
+<section id="sim">
+<div class="prose">
+<h2><span class="n">04</span>Stage 3: Simulation</h2>
+<p>The engine underneath is <strong>OASIS</strong> (Open Agent Social Interaction Simulations) from the CAMEL-AI community, a research simulator that can run up to very large numbers of LLM agents on social platforms. MiroFish runs <strong>two worlds in parallel</strong>: a Twitter-like feed and a Reddit-like forum, so the same population is observed under two different social structures.</p>
+<p>Each round, every agent that the activity schedule wakes up runs this loop:</p>
+</div>
+<figure class="plate">
+<svg viewBox="0 0 900 360" role="img" aria-label="Agent loop">
+  <!-- center world -->
+  <rect x="330" y="125" width="240" height="110" rx="10" class="bxw"/>
+  <text x="450" y="152" text-anchor="middle" class="tw">ENVIRONMENT (OASIS)</text>
+  <text x="450" y="178" text-anchor="middle" class="tb">Twitter-like feed</text>
+  <text x="450" y="200" text-anchor="middle" class="tb">Reddit-like forum</text>
+  <text x="450" y="222" text-anchor="middle" class="ts">recommendation system ranks posts</text>
+  <!-- four steps -->
+  <rect x="360" y="20" width="180" height="70" rx="8" class="bxa"/>
+  <text x="450" y="45" text-anchor="middle" class="tm">1 · PERCEIVE</text>
+  <text x="450" y="68" text-anchor="middle" class="t">read feed + memory</text>
+  <rect x="660" y="145" width="200" height="70" rx="8" class="bxa"/>
+  <text x="760" y="170" text-anchor="middle" class="tm">2 · DELIBERATE</text>
+  <text x="760" y="193" text-anchor="middle" class="t">LLM reasons as persona</text>
+  <rect x="360" y="270" width="180" height="70" rx="8" class="bxa"/>
+  <text x="450" y="295" text-anchor="middle" class="tm">3 · ACT</text>
+  <text x="450" y="318" text-anchor="middle" class="t">post, reply, like, follow…</text>
+  <rect x="40" y="145" width="200" height="70" rx="8" class="bxa"/>
+  <text x="140" y="170" text-anchor="middle" class="tm">4 · PERSIST</text>
+  <text x="140" y="193" text-anchor="middle" class="t">log action, update graph</text>
+  <path d="M540 55 C640 55, 760 80, 760 143" class="ar" marker-end="url(#h)"/>
+  <path d="M760 215 C760 290, 640 305, 542 305" class="ar" marker-end="url(#h)"/>
+  <path d="M360 305 C240 305, 140 290, 140 217" class="ar" marker-end="url(#h)"/>
+  <path d="M140 145 C140 80, 260 55, 358 55" class="ar" marker-end="url(#h)"/>
+  <path d="M450 90 V123" class="arm" marker-end="url(#hm)"/>
+  <path d="M450 268 V237" class="arm" marker-end="url(#hm)"/>
+</svg>
+<figcaption>The loop runs for every active agent, every round. Step 3 changes the shared environment that other agents perceive next round; step 4 writes the activity back to Zep so the graph and agent memory evolve with the simulation.</figcaption>
+</figure>
+<div class="prose">
+<ol class="steps">
+  <li><strong>Perceive.</strong> The platform's recommender gives the agent a feed of posts. Relevant memory is retrieved.</li>
+  <li><strong>Deliberate.</strong> The LLM, prompted with the persona, stance and feed, decides what this person would do.</li>
+  <li><strong>Act.</strong> The agent picks one action from the platform's action set (OASIS defines about two dozen: create post, comment, repost, quote, like, dislike, follow, mute, search, do nothing…).</li>
+  <li><strong>Persist.</strong> Actions are logged to the platform database, and MiroFish pushes agent activity back into the Zep graph. This is the "dynamic temporal memory update" in the README.</li>
+</ol>
+<p>Emergent outcomes appear from these local decisions: opinion clusters, polarisation, which narratives spread, which actors become influential. The UI streams progress round by round.</p>
+</div>
+</section>
+
+<section id="report">
+<div class="prose">
+<h2><span class="n">05</span>Stage 4: Report generation</h2>
+<p>A dedicated <strong>ReportAgent</strong> writes the prediction. It uses a ReACT pattern (think, call a tool, observe, repeat) and does not just summarise logs.</p>
+<ol class="steps">
+  <li><strong>Plan.</strong> Read the prediction goal and simulation summary, then draft a report outline.</li>
+  <li><strong>Research each section.</strong> For each section, loop through thought, tool call and observation until it has enough evidence.</li>
+  <li><strong>Write.</strong> Compose the section, citing what agents said and did.</li>
+  <li><strong>Assemble.</strong> Output the full report, viewable in the UI.</li>
+</ol>
+</div>
+<figure class="plate">
+<svg viewBox="0 0 900 270" role="img" aria-label="ReportAgent tool loop">
+  <rect x="20" y="95" width="150" height="70" rx="8" class="bxw"/>
+  <text x="95" y="125" text-anchor="middle" class="tb">Report outline</text>
+  <text x="95" y="145" text-anchor="middle" class="ts">one section at a time</text>
+  <path d="M170 130 H218" class="ar" marker-end="url(#h)"/>
+  <rect x="220" y="40" width="130" height="50" rx="8" class="bxa"/><text x="285" y="70" text-anchor="middle" class="tb">Thought</text>
+  <rect x="220" y="110" width="130" height="50" rx="8" class="bxa"/><text x="285" y="140" text-anchor="middle" class="tb">Tool call</text>
+  <rect x="220" y="180" width="130" height="50" rx="8" class="bxa"/><text x="285" y="210" text-anchor="middle" class="tb">Observation</text>
+  <path d="M285 90 V108" class="ar" marker-end="url(#h)"/>
+  <path d="M285 160 V178" class="ar" marker-end="url(#h)"/>
+  <path d="M220 205 C185 205, 185 65, 218 65" class="ar" marker-end="url(#h)"/>
+  <path d="M350 135 H418" class="ar" marker-end="url(#h)"/>
+  <!-- tools -->
+  <rect x="420" y="20" width="230" height="230" rx="8" class="bx"/>
+  <text x="535" y="44" text-anchor="middle" class="tm">TOOLBOX</text>
+  <text x="440" y="76" class="tb">InsightForge</text><text x="440" y="94" class="ts">breaks a hard question into sub-queries</text>
+  <text x="440" y="124" class="tb">PanoramaSearch</text><text x="440" y="142" class="ts">full history, incl. expired facts</text>
+  <text x="440" y="172" class="tb">QuickSearch</text><text x="440" y="190" class="ts">fast targeted graph lookup</text>
+  <text x="440" y="220" class="tb">InterviewAgents</text><text x="440" y="238" class="ts">ask simulated agents directly</text>
+  <path d="M650 135 H718" class="ar" marker-end="url(#h)"/>
+  <rect x="720" y="95" width="160" height="70" rx="8" class="bxw"/>
+  <text x="800" y="125" text-anchor="middle" class="tb">Section text</text>
+  <text x="800" y="145" text-anchor="middle" class="ts">→ final report</text>
+</svg>
+<figcaption>The ReportAgent's tools query the Zep graph (first three) or talk to running agents (InterviewAgents) to explain <em>why</em> an outcome happened.</figcaption>
+</figure>
+</section>
+
+<section id="chat" class="prose">
+<h2><span class="n">06</span>Stage 5: Deep interaction</h2>
+<ol class="steps">
+  <li><strong>Chat with any agent.</strong> The simulation environment stays alive after the run. You pick an agent and ask it questions ("why did you change your view in round 30?"). The question is passed to the live OASIS process and answered in character, with that agent's memory.</li>
+  <li><strong>Chat with the ReportAgent.</strong> Ask follow-up questions about the report; it reuses the same toolbox.</li>
+  <li><strong>Inject "what-ifs".</strong> The intended use is to change a variable (a new policy, a new announcement) and rerun to compare futures. The authors describe this as a "rehearsal lab" for decision-makers.</li>
+</ol>
+</section>
+
+<section id="stack">
+<div class="prose"><h2><span class="n">07</span>Tech stack</h2></div>
+<figure class="plate">
+<svg viewBox="0 0 900 300" role="img" aria-label="Technology layers">
+  <rect x="20" y="20" width="860" height="56" rx="8" class="bxw"/>
+  <text x="40" y="44" class="tw">FRONTEND</text>
+  <text x="40" y="64" class="t">Vue 3 web app (Node 18+) · graph visualisation · step-by-step workflow UI · live progress</text>
+  <rect x="20" y="90" width="860" height="56" rx="8" class="bxa"/>
+  <text x="40" y="114" class="tm">BACKEND</text>
+  <text x="40" y="134" class="t">Python 3.11–3.12 · Flask API · services: ontology, graph builder, profile generator, sim config, runner, ReportAgent</text>
+  <rect x="20" y="160" width="420" height="56" rx="8" class="bx"/>
+  <text x="40" y="184" class="tm">SIMULATION</text>
+  <text x="40" y="204" class="t">OASIS (CAMEL-AI) · SQLite per platform</text>
+  <rect x="460" y="160" width="420" height="56" rx="8" class="bx"/>
+  <text x="480" y="184" class="tm">MEMORY</text>
+  <text x="480" y="204" class="t">Zep Cloud (temporal knowledge graph)</text>
+  <rect x="20" y="230" width="860" height="56" rx="8" class="bx"/>
+  <text x="40" y="254" class="tm">MODELS + OPS</text>
+  <text x="40" y="274" class="t">OpenAI-compatible LLM (Qwen-plus suggested) · Docker / docker-compose · uv for Python packages</text>
+</svg>
+<figcaption>A community fork, MiroFish-Offline, swaps Zep for Neo4j and the cloud LLM for local Ollama models, which matters if Hajj data cannot leave the university.</figcaption>
+</figure>
+</section>
+
+<section id="limits" class="prose">
+<h2><span class="n">08</span>Limits to keep in mind</h2>
+<ol class="steps">
+  <li><strong>Cost and time.</strong> Every agent decision is an LLM call. Thousands of agents over many rounds means large token bills and long runs.</li>
+  <li><strong>Agreeable agents.</strong> LLM agents tend to converge and polarise faster than real people. Results need calibration against real outcomes.</li>
+  <li><strong>No validation built in.</strong> The report is persuasive text. There is no metric that tells you the prediction was right.</li>
+  <li><strong>Social space only.</strong> The world is a social-media feed. There is no physical space, no movement, no capacity, no clock tied to real logistics.</li>
+  <li><strong>Data residency.</strong> The default setup sends documents to cloud LLM and memory providers.</li>
+</ol>
+</section>
+
+<section id="mansak" class="mansak">
+<div class="prose">
+<h2><span class="n">09</span>What this means for MANSAK</h2>
+<p>MANSAK's goal is generating the operational plan for the next Hajj season. MiroFish gives you most of the cognitive machinery for that. It does not give you the physical side. Here is how each piece maps:</p>
+</div>
+<div class="tbl"><table>
+<thead><tr><th>MiroFish piece</th><th>MANSAK equivalent</th><th>Change needed</th></tr></thead>
+<tbody>
+<tr><td>Seed documents</td><td>Past-season reports, ministry plans, camp allocations, transport schedules, incident reports</td><td>Add structured data (CSV, schedules), not only text</td></tr>
+<tr><td>Ontology</td><td>Fixed Hajj ontology: Pilgrim group, Hajj company, Camp, Holy site, Train/bus route, Ritual window, Authority</td><td>Hand-design once instead of LLM-generated each run</td></tr>
+<tr><td>Agents</td><td>Pilgrim group leaders, Hajj company operators, transport dispatchers, civil defence, health teams</td><td>Personas built from operational roles, not social profiles</td></tr>
+<tr><td>Twitter / Reddit worlds</td><td>Mina, Arafat, Muzdalifah, Jamarat, routes between them</td><td><strong>Replace</strong> with a spatial environment</td></tr>
+<tr><td>Social actions</td><td>Move group, delay departure, reroute, request bus, close gate, dispatch team</td><td>New action set with capacity constraints</td></tr>
+<tr><td>Time config</td><td>Ritual calendar 8–13 Dhul Hijjah, prayer times, heat hours</td><td>Swap social activity curve for ritual timetable</td></tr>
+<tr><td>ReportAgent</td><td>Plan generator: schedules, allocations, risk hotspots</td><td>Structured plan output plus KPIs (density, wait time)</td></tr>
+</tbody></table></div>
+<div class="prose"><p>The architecture this suggests is a <strong>two-layer twin</strong>: MiroFish-style LLM agents decide, and a crowd-physics layer executes those decisions in space and reports back what actually happened.</p></div>
+<figure class="plate">
+<svg viewBox="0 0 900 330" role="img" aria-label="Proposed MANSAK two-layer architecture">
+  <rect x="20" y="20" width="860" height="110" rx="10" class="bxa"/>
+  <text x="40" y="46" class="tm">COGNITIVE LAYER · reused from MiroFish</text>
+  <rect x="40" y="60" width="190" height="54" rx="6" class="bx"/><text x="135" y="92" text-anchor="middle" class="t">Hajj knowledge graph</text>
+  <rect x="250" y="60" width="190" height="54" rx="6" class="bx"/><text x="345" y="92" text-anchor="middle" class="t">Role agents (LLM)</text>
+  <rect x="460" y="60" width="190" height="54" rx="6" class="bx"/><text x="555" y="92" text-anchor="middle" class="t">Plan-writing agent</text>
+  <rect x="670" y="60" width="190" height="54" rx="6" class="bx"/><text x="765" y="92" text-anchor="middle" class="t">What-if scenarios</text>
+  <path d="M300 130 V196" class="ar" marker-end="url(#h)"/>
+  <text x="312" y="168" class="tm">DECISIONS</text>
+  <path d="M600 196 V132" class="arw" marker-end="url(#hw)"/>
+  <text x="612" y="168" class="tw">OBSERVED STATE</text>
+  <rect x="20" y="198" width="860" height="110" rx="10" class="bxw"/>
+  <text x="40" y="224" class="tw">PHYSICAL LAYER · new for MANSAK</text>
+  <rect x="40" y="238" width="190" height="54" rx="6" class="bx"/><text x="135" y="270" text-anchor="middle" class="t">Site maps + routes</text>
+  <rect x="250" y="238" width="190" height="54" rx="6" class="bx"/><text x="345" y="270" text-anchor="middle" class="t">Crowd movement model</text>
+  <rect x="460" y="238" width="190" height="54" rx="6" class="bx"/><text x="555" y="270" text-anchor="middle" class="t">Transport capacity</text>
+  <rect x="670" y="238" width="190" height="54" rx="6" class="bx"/><text x="765" y="270" text-anchor="middle" class="t">KPIs: density, waits</text>
+</svg>
+<figcaption>Suggested design for MANSAK: keep MiroFish's graph, agents and report agent; replace its social-media worlds with a spatial crowd and transport layer that checks whether a plan is physically feasible.</figcaption>
+</figure>
+<div class="prose">
+<h3>Suggested build order for the student teams</h3>
+<ol class="steps">
+  <li>Run stock MiroFish (or the Offline fork) on a set of past Hajj reports, to learn the pipeline.</li>
+  <li>Fix the Hajj ontology and build the knowledge graph from real season data.</li>
+  <li>Replace persona generation with operational role agents.</li>
+  <li>Build a simple physical layer (graph of sites and routes with capacities) and connect it to the agents' actions.</li>
+  <li>Change the ReportAgent so it outputs a structured operational plan plus KPIs.</li>
+  <li>Validate by replaying a past season and comparing simulated congestion with what was reported.</li>
+</ol>
+<p class="src">Sources: <a href="https://github.com/666ghj/MiroFish">MiroFish on GitHub</a> · <a href="https://isuruig.medium.com/under-the-hood-of-mirofish-the-swarm-intelligence-engine-simulating-the-future-9243f4e28abf">Under the Hood of MiroFish (Medium)</a> · <a href="https://github.com/nikmcfly/MiroFish-Offline">MiroFish-Offline fork</a>. Internal details (tool names, config fields) reflect the public code at the time of writing and may change.</p>
+</div>
+</section>
+</div>
+
+</body>
+</html>

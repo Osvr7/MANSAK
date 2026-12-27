@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=0.62cm,y=0.62cm]
+\input{diagrams/uistyle.tex}
+\uiframe{Configure run}{3}
+\node[tb] at (2.8,8.85) {New simulation run};
+\draw[card] (2.7,2.0) rectangle (8.9,8.3);
+\node[tb] at (2.95,7.9) {Settings};
+\foreach \ii/\la/\va in {1/Plan version/v3 (Hajj 1448 draft), 2/Scenario/{Hot day 37$^\circ$C}, 3/Population/529 virtual pilgrims, 4/Time step/1 hour, 5/Random seed/2026, 6/AI decisions/On (rules as fallback)} {
+  \node[t] at (2.95,{7.7-0.88*\ii+0.35}) {\la}; \node[field, minimum width=2.25cm] at (5.4,{7.7-0.88*\ii+0.35}) {\va};}
+\draw[card] (9.2,2.0) rectangle (15.8,8.3);
+\node[tb] at (9.45,7.9) {Hazards};
+\foreach \ii/\hh in {1/Blocked gate -- Mina West Gate -- 10th 08:00, 2/Extreme heat -- all sites -- 9th 12:00, 3/Bus delay 45 min -- Mina to Arafat} {
+  \draw[card] (9.45,{7.6-0.95*\ii}) rectangle (15.55,{7.6-0.95*\ii+0.75}); \node[t] at (9.6,{7.6-0.95*\ii+0.37}) {\hh};}
+\node[btno, anchor=west] at (9.45,3.6) {+ Add hazard}; \node[btno, anchor=west] at (11.6,3.6) {Load scenario set};
+\node[btn, anchor=east, minimum width=2.6cm] at (15.8,1.2) {Start simulation};
+\node[t, text=gray] at (2.8,1.2) {Same seed = same pilgrims, so plan versions are compared fairly (FR-26)};
+\end{tikzpicture}

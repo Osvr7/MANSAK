@@ -1,0 +1,78 @@
+% UML class diagram of MANSAK (domain and service classes)
+\begin{tikzpicture}[execute at begin node={\hyphenpenalty=10000},
+  cls/.style={rectangle split, rectangle split parts=3, draw=effatnavy, line width=0.6pt, text width=3.55cm, font=\sffamily\tiny, align=left, inner sep=2.5pt, rectangle split part fill={lightnavy,white,white}},
+  clsg/.style={cls, draw=mansakgold, rectangle split part fill={lightgold,white,white}},
+  as/.style={line width=0.5pt, color=mansakink},
+  gen/.style={as, -{Triangle[open, length=2.6mm, width=2.6mm]}},
+  comp/.style={as, {Diamond[length=2.8mm, width=2mm]}-},
+  aggr/.style={as, {Diamond[open, length=2.8mm, width=2mm]}-},
+  dep/.style={as, dashed, -{Stealth[length=2mm]}},
+  m/.style={font=\sffamily\tiny, inner sep=1pt}
+]
+\newcommand{\cn}[1]{\centering\textbf{\scriptsize #1}}
+% ---------- column 1: plan
+\node[cls] (user) at (0,0) {\cn{User}\nodepart{two}- userId: String\\- name: String\\- role: Role\nodepart{three}+ login(): Session\\+ hasPermission(a): bool};
+\node[cls] (plan) at (0,-3.2) {\cn{OperationalPlan}\nodepart{two}- planId: String\\- name: String\\- season: String\nodepart{three}+ validate(): ValidationReport\\+ newVersion(note): PlanVersion};
+\node[cls] (ver) at (0,-6.6) {\cn{PlanVersion}\nodepart{two}- versionNo: int\\- createdAt: DateTime\\- changeNote: String\nodepart{three}+ diff(other): PlanDiff\\+ export(format): File};
+\node[cls] (sched) at (0,-10.2) {\cn{GroupSchedule}\nodepart{two}- day: RitualDay\\- departTime: Time\\- route: Route\\- buses: int\nodepart{three}+ conflictsWith(s): bool};
+\node[cls] (post) at (0,-13.4) {\cn{StaffPost}\nodepart{two}- role: StaffRole\\- location: Location\\- count: int\nodepart{three}+ assign(): void};
+% ---------- column 2: world
+\node[cls] (world) at (4.6,0) {\cn{World}\nodepart{two}- name: String\\- weather: Weather\nodepart{three}+ locationAt(p): Location\\+ shortestPath(a,b): Route};
+\node[cls] (loc) at (4.6,-3.2) {\cn{Location}\nodepart{two}- locationId: String\\- type: SiteType\\- capacity: int\\- area: float [m\textsuperscript{2}]\nodepart{three}+ density(): float\\+ isOverCapacity(): bool};
+\node[cls] (road) at (4.6,-6.6) {\cn{RoadSegment}\nodepart{two}- from, to: Location\\- length: float [m]\\- width: float [m]\nodepart{three}+ travelTime(v): float};
+\node[cls] (rit) at (4.6,-10.2) {\cn{RitualWindow}\nodepart{two}- ritual: Ritual\\- day: RitualDay\\- start, end: Time\\- location: Location\nodepart{three}+ isOpen(t): bool};
+\node[cls] (haz) at (4.6,-13.4) {\cn{Hazard}\nodepart{two}- type: HazardType\\- location: Location\\- start: Time; duration: int\\- strength: float\nodepart{three}+ apply(world, t): void};
+% ---------- column 3: agents
+\node[cls] (agent) at (9.2,0) {\cn{\textit{Agent} \{abstract\}}\nodepart{two}- agentId: String\\- position: Point\\- zone: Location\nodepart{three}+ \textit{step(t): Action}};
+\node[cls] (pil) at (9.2,-4.0) {\cn{PilgrimAgent}\nodepart{two}- profile: PilgrimProfile\\- state: PilgrimState\\- memory: Memory\nodepart{three}+ perceive(world): Perception\\+ dangerScore(): int [0..100]\\+ decide(): Action\\+ move(): void};
+\node[cls] (prof) at (9.2,-8.2) {\cn{PilgrimProfile}\nodepart{two}- age: int; nationality\\- language: String\\- health: HealthLevel\\- mobility: float};
+\node[cls] (state) at (9.2,-11.0) {\cn{PilgrimState}\nodepart{two}- stress, fatigue: float\\- hydration: float\\- panic: float\\- status: RiskStatus};
+\node[cls] (mem) at (9.2,-13.6) {\cn{Memory}\nodepart{two}- visited: List$\langle$Location$\rangle$\\- groupLastSeen: Location\\- hazardsSeen: List$\langle$Hazard$\rangle$\nodepart{three}+ remember(e): void};
+% ---------- column 4: other agents and groups
+\node[cls] (bus) at (13.8,-2.4) {\cn{BusAgent}\nodepart{two}- seats: int\\- route: Route\\- load: int\nodepart{three}+ board(p): bool\\+ depart(): void};
+\node[cls] (staff) at (13.8,-5.8) {\cn{StaffAgent}\nodepart{two}- role: Police | Marshal |\\\quad Ambulance\\- mode: Patrol | Respond\nodepart{three}+ respond(alert): void};
+\node[cls] (grp) at (13.8,-9.6) {\cn{HamlahGroup}\nodepart{two}- groupId: String\\- nationality: String\\- hotel: Location\\- size: int\nodepart{three}+ members(): List};
+% ---------- column 5: simulation and analysis
+\node[cls] (run) at (18.4,0) {\cn{SimulationRun}\nodepart{two}- runId: String\\- seed: int\\- timeStep: Duration\\- status: RunStatus\nodepart{three}+ start(), pause(), stop()\\+ severityIndex(): float};
+\node[cls] (ev) at (18.4,-3.6) {\cn{EventRecord}\nodepart{two}- time: Time\\- agentId: String\\- action: Action\\- reason: String};
+\node[cls] (alert) at (18.4,-6.6) {\cn{DangerAlert}\nodepart{two}- cause: RiskCategory\\- openedAt, closedAt: Time\\- verdict: Verdict\nodepart{three}+ close(verdict): void};
+\node[cls] (rep) at (18.4,-9.9) {\cn{Report}\nodepart{two}- sections: Section[6]\\- createdAt: DateTime\\- language: ar | en\nodepart{three}+ export(format): File};
+\node[cls] (cmp) at (18.4,-13.2) {\cn{PlanComparison}\nodepart{two}- versions: PlanVersion[2..*]\\- kpis: Map$\langle$KPI, float$\rangle$\nodepart{three}+ winner(): PlanVersion};
+% ---------- column 6: services
+\node[clsg] (dsv) at (23.0,-2.0) {\cn{\guillemotleft interface\guillemotright\ DecisionService}\nodepart{two}\nodepart{three}+ decide(context, feasible): Decision};
+\node[clsg] (llm) at (21.0,-5.2) {\cn{LLMDecider}\nodepart{two}- model: String\\- batch: bool\nodepart{three}+ decide(...): Decision};
+\node[clsg] (rule) at (25.0,-5.2) {\cn{RuleFallback}\nodepart{two}- rules: List$\langle$Rule$\rangle$\nodepart{three}+ decide(...): Decision};
+\node[clsg] (ana) at (23.0,-9.3) {\cn{PlanningAnalysisAgent}\nodepart{two}- thresholds: Map\nodepart{three}+ analyse(run): Report\\+ recommend(): List$\langle$Change$\rangle$};
+\node[clsg] (opt) at (23.0,-12.9) {\cn{PlanOptimizer \{Senior 2\}}\nodepart{two}- objectives: KPI[*]\\- budget: int\nodepart{three}+ search(v0): PlanVersion};
+% ---------- relations
+\draw[as] (user.south) -- node[m, right, pos=0.2]{1} node[m, left]{creates} node[m, right, pos=0.85]{0..*} (plan.north);
+\draw[comp] (plan.south) -- node[m, right, pos=0.85]{1..*} (ver.north);
+\draw[comp] (ver.south) -- node[m, right, pos=0.85]{1..*} (sched.north);
+\draw[comp] (sched.south) -- node[m, right, pos=0.85]{0..*} (post.north);
+\draw[comp] (world.south) -- node[m, right, pos=0.85]{1..*} (loc.north);
+\draw[as] (loc.south) -- node[m, right, pos=0.15]{2} node[m, right, pos=0.85]{0..*} (road.north);
+\draw[as] (rit.north) -- node[m, right, pos=0.15]{0..*} node[m, right, pos=0.85]{1} (road.south);
+\draw[as] (haz.north) -- (rit.south);
+\draw[as] (sched.east) -- node[m, above, pos=0.5]{uses} (rit.west);
+\draw[gen] (pil.north) -- (agent.south);
+\draw[gen] (bus.west) -- (agent.east);
+\draw[gen] (staff.north west) -- (agent.south east);
+\draw[comp] (pil.south) -- node[m, right, pos=0.85]{1} (prof.north);
+\draw[comp] ([yshift=-4pt]pil.west) -- ++(-0.35,0) |- node[m, above, pos=0.9]{1} (state.west);
+\draw[comp] ([yshift=-4pt]pil.west) -- ++(-0.35,0) |- node[m, above, pos=0.93]{1} (mem.west);
+\draw[aggr] (grp.west) -- node[m, above, pos=0.15]{1} node[m, above, pos=0.85]{1..*} (pil.east);
+\draw[as] (agent.west) -- node[m, above, pos=0.2]{0..*} node[m, below]{in} node[m, above, pos=0.85]{1} (world.east);
+\draw[as] (run.west) -- node[m, above, pos=0.15]{*} node[m, above, pos=0.7]{simulates 1} (agent.east |- run.west);
+\draw[as] (run.north) |- node[m, above, pos=0.75]{tests exactly one PlanVersion; a PlanVersion has 0..* runs} (-2.4,1.6) |- (ver.west);
+\draw[comp] (run.south) -- node[m, right, pos=0.85]{0..*} (ev.north);
+\draw[comp] (ev.south) -- node[m, right, pos=0.85]{0..*} (alert.north);
+\draw[as] (alert.west) -- node[m, above]{about} (staff.east);
+\draw[dep] (pil.north east) -- node[m, above, sloped]{uses} (dsv.west);
+\draw[gen, dashed] (llm.north) -- (dsv.south);
+\draw[gen, dashed] (rule.north) -- (dsv.south);
+\draw[as] (llm.east) -- node[m, below]{falls back to} (rule.west);
+\draw[as] (ana.west) -- node[m, above]{writes} (rep.east);
+\draw[as] (rep.south) -- node[m, right]{input to} (cmp.north);
+\draw[dep] (ana.north) -- node[m, right]{reads} (dsv.south |- ana.north) -- ([xshift=-8pt]llm.south);
+\draw[dep] (opt.west) -- node[m, above]{uses} (cmp.east);
+\end{tikzpicture}

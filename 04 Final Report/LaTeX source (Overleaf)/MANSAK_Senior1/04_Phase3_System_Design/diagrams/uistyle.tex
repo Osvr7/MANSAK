@@ -1,0 +1,28 @@
+% shared wireframe styles (screen 16 x 10 units)
+\tikzset{
+  scr/.style={draw=mansakink!70, line width=0.8pt, fill=white, rounded corners=3pt},
+  bar/.style={fill=effatnavy, draw=none},
+  side/.style={fill=lightnavy, draw=none},
+  card/.style={draw=rulegrey, fill=white, rounded corners=2pt, line width=0.5pt},
+  cardg/.style={draw=mansakgold, fill=lightgold, rounded corners=2pt, line width=0.5pt},
+  btn/.style={fill=effatnavy, rounded corners=2pt, text=white, font=\sffamily\tiny\bfseries, inner sep=2.5pt},
+  btng/.style={fill=mansakgold, rounded corners=2pt, text=white, font=\sffamily\tiny\bfseries, inner sep=2.5pt},
+  btno/.style={draw=effatnavy, rounded corners=2pt, text=effatnavy, font=\sffamily\tiny\bfseries, inner sep=2.5pt},
+  field/.style={draw=rulegrey, fill=white, rounded corners=1pt, minimum height=0.42cm, font=\sffamily\tiny, text=gray, anchor=west, inner sep=2pt},
+  t/.style={font=\sffamily\tiny, anchor=west, inner sep=0pt, text=mansakink},
+  tb/.style={font=\sffamily\scriptsize\bfseries, anchor=west, inner sep=0pt, text=effatnavy},
+  tw/.style={font=\sffamily\tiny\bfseries, anchor=west, inner sep=0pt, text=white},
+  ln/.style={fill=rulegrey!70, draw=none, rounded corners=0.6pt}
+}
+% \uiframe{screen title}{active nav item 1..6}
+\newcommand{\uiframe}[2]{%
+  \draw[scr] (0,0) rectangle (16,10);
+  \fill[bar] (0.03,9.4) rectangle (15.97,9.97);
+  \node[tw] at (0.25,9.68) {MANSAK};
+  \node[font=\sffamily\tiny, text=white, anchor=west] at (1.6,9.68) {#1};
+  \node[font=\sffamily\tiny, text=white, anchor=east] at (15.75,9.68) {AR | EN \quad Planner: L. Al-Qahtani \quad Logout};
+  \fill[side] (0.03,0.03) rectangle (2.4,9.4);
+  \foreach \lab [count=\ii] in {Plans, World and data, Run simulation, Live dashboard, Reports, Compare} {
+    \ifnum\ii=#2\relax \fill[mansakgold!35] (0.03,{9.4-0.62*\ii-0.12}) rectangle (2.4,{9.4-0.62*\ii+0.38}); \fi
+    \node[font=\sffamily\tiny, anchor=west, text=effatnavy] at (0.25,{9.4-0.62*\ii+0.13}) {\lab};}
+}

@@ -1,0 +1,65 @@
+\chapter{UI/UX Designs}
+\label{ch:ui}
+
+\section{Design Principles}
+\begin{itemize}
+  \item \textbf{One task per screen.} The left navigation follows the planner's workflow: Plans $\rightarrow$ World and data $\rightarrow$ Run simulation $\rightarrow$ Live dashboard $\rightarrow$ Reports $\rightarrow$ Compare.
+  \item \textbf{Evidence before advice.} Every recommendation shows its evidence; every AI decision shows its feasible options, its choice and its reason (FR-53, NFR-06).
+  \item \textbf{Colour never carries meaning alone.} Pilgrim status is shown by colour and by label (stable, needs support, high risk, panicking) (NFR-19).
+  \item \textbf{Bilingual.} Arabic (right-to-left) and English, switchable on every screen (FR-57, NFR-11).
+  \item \textbf{Fair comparison by design.} The run screen keeps the random seed, so that plan versions are always compared on the same virtual pilgrims.
+\end{itemize}
+
+\section{Navigation Map}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize, s/.style={draw=effatnavy, fill=lightnavy, rounded corners=2pt, minimum width=2.3cm, minimum height=0.8cm, align=center}, a/.style={-{Stealth[length=2mm]}, effatnavy}]
+\node[s] (l) at (0,0) {Sign in};
+\node[s] (p) at (3,0) {Plan editor};
+\node[s] (w) at (3,-1.3) {World and data\\(administrator)};
+\node[s] (r) at (6,0) {Run\\configuration};
+\node[s] (d) at (9,0) {Live dashboard};
+\node[s] (al) at (9,-1.3) {Alerts and\\explanation};
+\node[s] (rep) at (12,0) {Report viewer};
+\node[s] (c) at (12,-1.3) {Plan comparison};
+\draw[a] (l) -- (p); \draw[a] (l.south) |- (w); \draw[a] (p) -- (r); \draw[a] (r) -- (d); \draw[a] (d) -- (al); \draw[a] (d) -- (rep); \draw[a] (rep) -- (c); \draw[a] (c.west) -| node[above, pos=0.25]{new version} (p.south);
+\end{tikzpicture}
+\caption{Navigation map of the MANSAK web application}\label{fig:nav}
+\end{figure}
+
+\section{Current Prototype}
+The Senior 1 prototype already provides the live map, the crowd summary and a pilgrim-creation form (Figure~\ref{fig:proto}). The mock-ups that follow define the target design for the complete system; the values shown are taken from the prototype runs where available and are otherwise illustrative.
+\begin{figure}[H]\centering
+\includegraphics[width=0.86\linewidth]{figures/prototype_dashboard.jpg}
+\caption{Current prototype: crowd summary, pilgrim creation form and live map of Mina on the 9th of Dhul-Hijjah}\label{fig:proto}
+\end{figure}
+
+\section{Screen Mock-ups}
+\newcommand{\uifig}[3]{\begin{figure}[H]\centering\resizebox{0.93\linewidth}{!}{\diag{#1}}\caption{#2}\label{#3}\end{figure}}
+
+\subsection{Sign-in}
+\uifig{ui_login}{Mock-up: sign-in with role assigned by the administrator (FR-58)}{fig:uilogin}
+Users sign in with an email and password. The role is assigned by the administrator and decides which screens and actions are available. The language can be chosen before signing in.
+
+\subsection{Plan Editor}
+\uifig{ui_plan}{Mock-up: plan editor with day tabs, group schedule table, route preview and validation report (UC-01, UC-09)}{fig:uiplan}
+The planner edits the schedule of each group per ritual day. The validation panel lists problems and blocks a run until they are fixed (FR-02). Saving always creates a new numbered version.
+
+\subsection{Run Configuration}
+\uifig{ui_run}{Mock-up: run configuration with settings and hazards (UC-04, UC-06)}{fig:uirun}
+The planner chooses the plan version, scenario, population, time step, seed and AI mode, and adds hazards one by one or from a saved scenario set (UC-15).
+
+\subsection{Live Dashboard}
+\uifig{ui_dash}{Mock-up: live dashboard with key figures, map, heatmap, alert feed and time controls (UC-05)}{fig:uidash}
+The dashboard answers three questions at a glance: how serious is the situation (severity index), where is it building up (heatmap) and who is in danger (alerts). The time slider replays any past step (FR-52).
+
+\subsection{Alerts and Decision Explanation}
+\uifig{ui_alert}{Mock-up: alert list and the explanation of one pilgrim's AI decision (UC-07, UC-13)}{fig:uialert}
+Selecting an alert shows the pilgrim's danger score and reasons, the feasible actions, the chosen action and the plain-language reason, and whether the AI or the rule fallback decided.
+
+\subsection{Six-part Report}
+\uifig{ui_report}{Mock-up: six-part report, improvements tab with evidence and export (UC-08, UC-12)}{fig:uireport}
+Each suggested improvement is linked to its evidence and opens a draft of the next plan version; the planner reviews the change and saves it as a new version (US-18), which starts the next round of the loop.
+
+\subsection{Plan Comparison}
+\uifig{ui_compare}{Mock-up: comparison of plan versions A--E on the same virtual pilgrims (UC-10)}{fig:uicompare}
+The comparison uses the five plan versions actually tested in the prototype \cite{MANSAKDesc}. Almost doubling the bus fleet from 9 to 17 (plan C) cut total bus waiting by 72\% and the longest queue by 67\%, while the peak severity stayed the same, which points the next round at water and rest points on the 10th.

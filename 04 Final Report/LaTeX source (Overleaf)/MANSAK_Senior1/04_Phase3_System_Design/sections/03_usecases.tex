@@ -1,0 +1,27 @@
+\chapter{Use Cases}
+\label{ch:usecases}
+
+\section{Actors}
+{\small\input{sections/generated/actors}}
+\vspace{-1em}\addtocounter{table}{-1}\captionof{table}{Actors of MANSAK}\label{tab:actors}
+
+\section{Use Case Diagrams}
+The \nUC{} use cases are shown in two diagrams. Diagram A (Figure~\ref{fig:uca}) covers preparation and administration; diagram B (Figure~\ref{fig:ucb}) covers simulation, analysis and plan improvement, which is the core loop of MANSAK.
+
+\begin{figure}[H]\centering
+\resizebox{0.85\linewidth}{!}{\diag{usecase_a}}
+\caption{Use case diagram A: preparation and administration}\label{fig:uca}
+\end{figure}
+
+\begin{figure}[H]\centering
+\resizebox{0.85\linewidth}{!}{\diag{usecase_b}}
+\caption{Use case diagram B: simulation, analysis and improvement}\label{fig:ucb}
+\end{figure}
+
+\textbf{Relationships.} UC-02 is a precondition of UC-03: a population can only be generated in a configured world. UC-06 \guillemotleft extend\guillemotright{} UC-05: a hazard can optionally be injected while a run is being monitored. UC-11 (automatic plan search) reuses UC-04 and UC-10 internally and is the Senior 2 target.
+
+\section{Use Case Summary}
+{\small\input{sections/generated/uc_summary}}
+\vspace{-1em}\addtocounter{table}{-1}\captionof{table}{Use case summary}\label{tab:ucsum}
+
+The fully dressed descriptions of all use cases (actors, goal, precondition, trigger, main and alternative flows, postcondition and related requirements) are given in Appendix~\ref{app:ucdesc}.

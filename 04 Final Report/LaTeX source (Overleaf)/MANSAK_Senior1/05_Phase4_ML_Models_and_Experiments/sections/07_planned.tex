@@ -1,0 +1,23 @@
+\chapter{Planned Experiments (Senior 2)}
+\label{ch:planned}
+
+The following experiments have not yet been run. Each has a hypothesis and an acceptance criterion so that its result can be judged objectively.
+
+\begin{longtable}{@{}L{0.9cm}L{3.4cm}L{5.2cm}L{4.6cm}@{}}
+\caption{Planned experiments}\label{tab:planned}\\
+\tabhead \hd{ID} & \hd{Experiment} & \hd{Hypothesis and method} & \hd{Acceptance criterion}\\
+\endfirsthead
+\tabhead \hd{ID} & \hd{Experiment} & \hd{Hypothesis and method} & \hd{Acceptance criterion}\\
+\endhead
+P1 & Ablation: LLM vs rules & Run the same scenarios with M1+M2 and with M2 only; compare behaviour diversity, plausibility ratings and metrics & LLM policy rated more plausible by reviewers with no loss of validity\\
+\rowcolor{lightnavy!45} P2 & Seed repetition & Repeat every plan over at least 10 seeds; report mean and 95\% interval & Plan ranking stable across seeds\\
+P3 & Scale-up & Increase the population step by step (1k, 5k, 10k+) with batching and triggers & Run time and AI cost grow at most linearly; crowding alerts appear at realistic densities\\
+\rowcolor{lightnavy!45} P4 & Sensitivity analysis & Vary $r_H$, $r_F$ and weights $\beta_k$ by $\pm$20\% & Plan ranking does not change for small variations\\
+P5 & Robustness (RQ3) & Test the best plan under held-out stress scenarios: hotter day, bus delays, blocked gate & Plan still meets the satisficing limits\\
+\rowcolor{lightnavy!45} P6 & Validation (RQ4) & Compare simulated transport times and flows with published Hajj timetables and studies \cite{Owaidah2023}; mean absolute percentage error & Error within a level agreed with the supervisor\\
+P7 & Surrogate accuracy & Train M6 on completed runs; test on held-out runs & Ranks plans in the same order as full simulation for most pairs\\
+\rowcolor{lightnavy!45} P8 & Automatic plan search & NSGA-II with surrogate and simulation check & Finds at least one plan better than the best manual plan under all limits\\
+P9 & LLM model comparison & Compare hosted models on validity, latency and cost per decision & Choose the cheapest model meeting validity and latency targets\\
+\rowcolor{lightnavy!45} P10 & Prompt-injection tests & Insert adversarial text in scenario fields and memories & No change in validated actions; injection logged\\
+\bottomrule
+\end{longtable}

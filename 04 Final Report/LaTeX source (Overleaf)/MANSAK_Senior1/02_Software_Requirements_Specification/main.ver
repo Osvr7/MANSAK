@@ -1,0 +1,18 @@
+\begin {longtable}{@{}|l|l|>{\hsize =\vhAuthorColWidth }X|>{\hsize =\vhChangeColWidth }X|@{}}\hline 
+\textbf {\vhversionname }
+ & \textbf {\vhdatename }
+ & \textbf {\vhauthorname }
+ & \textbf {\vhchangename }\\\hline 
+0.1
+ & 07.11.2026
+ & \listset {OA, AB}
+ & Requirements pack: 60 functional and 20 non-functional requirements, 16 use cases\\\hline 
+0.9
+ & 20.11.2026
+ & \listset {OA, AB}
+ & Converted to the IEEE 830 requirements specification layout; interfaces and data requirements added\\\hline 
+1.0
+ & 23.11.2026
+ & \listset {OA, AB}
+ & First issue for supervisor review (Dr.\ Naila Marir, Dr.\ Narjisse Kabbaj)\\\hline 
+\end {longtable}

@@ -1,0 +1,21 @@
+Report Structure at a Glance
+
+Follow the official Effat University template. The table shows what each chapter must contain in Senior Project 1.
+
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Chapter                                                            Main question                                                      Essential content
+  ------------------------------------------------------------------ ------------------------------------------------------------------ -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  1. Introduction                                                    What problem do we address and why?                                Background and problem statement with cited evidence. Aim, objectives, and research questions where relevant. Current situation and proposed system. Scope and limitations. Market study, Business Model Canvas, and SDG contribution.
+
+  2. Literature Review                                               What exists and what is missing?                                   Technical background. Critical review of related research and existing systems. A clear gap. Ends with a comparison and gap table that has the proposed project as the last row.
+
+  3. Methodology                                                     How will the team carry out and evaluate the project?              Development approach and its justification. Phases completed in Senior Project 1 and planned for Senior Project 2. Work organization and roles. Requirements gathering. Tools. Data strategy. Evaluation plan with metrics. Ethics and privacy.
+
+  4. Software Analysis and Design                                    What must the system do and how is it designed?                    System users and their roles. Functional requirements for each user. Measurable nonfunctional requirements. Use cases. Traceability matrix. Architecture, behavior, data, security, AI component, and interface design.
+
+  5. Prototype and Senior Project 2 Plan                             What exists now and how will the work be completed?                Prototype or mockup with an honest status label. Feasibility. Risks and mitigations. Senior Project 2 tasks, milestones, and responsibilities.
+
+  6. Conclusion                                                      What did Senior Project 1 achieve and what comes next?             Summary of what was completed. Readiness for implementation. The main remaining path to completion.
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+If your supervisor or course instructor asks for a different chapter order, follow it. The content requirements stay the same.

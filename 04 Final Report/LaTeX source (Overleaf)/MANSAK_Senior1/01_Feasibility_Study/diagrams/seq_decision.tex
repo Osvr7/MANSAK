@@ -1,0 +1,33 @@
+% Sequence diagram 2: one pilgrim decision step with the hybrid AI decision (FR-09 to FR-12)
+{\sffamily\scriptsize
+\begin{sequencediagram}
+\tikzstyle{inststyle}+=[fill=lightnavy, draw=effatnavy, rounded corners=1pt]
+\newthread[lightgold]{eng}{:Simulation Engine}
+\newinst[0.55]{pa}{:Pilgrim Agent}
+\newinst[0.55]{env}{:World Model}
+\newinst[0.55]{phy}{:Physics and Body Models}
+\newinst[0.55]{ds}{:Decision Service}
+\newinst[0.55]{llm}{:LLM API}
+\newinst[0.55]{rule}{:Rule Fallback}
+\begin{call}{eng}{step $t$}{pa}{action, new state}
+  \begin{call}{pa}{observe location, crowd, weather, hazards}{env}{perception}
+  \end{call}
+  \begin{call}{pa}{update heat, hydration, fatigue; danger score 0--100}{phy}{state, reasons}
+  \end{call}
+  \begin{sdblock}{alt}{trigger: ritual window opens, hazard, danger level changes, group lost}
+    \begin{call}{pa}{decide: situation + feasible actions}{ds}{action + reason}
+      \begin{call}{ds}{prompt, one call for all deciding pilgrims}{llm}{JSON answer}
+      \end{call}
+      \begin{sdblock}{alt}{answer invalid, not feasible, or service unavailable}
+        \begin{call}{ds}{choose safe action}{rule}{rule action}
+        \end{call}
+      \end{sdblock}
+    \end{call}
+  \end{sdblock}
+  \begin{sdblock}{else}{no trigger}
+    \begin{callself}{pa}{keep current intention}{}\end{callself}
+  \end{sdblock}
+  \begin{call}{pa}{move: walk or queue for bus}{phy}{position, travel time}
+  \end{call}
+\end{call}
+\end{sequencediagram}}

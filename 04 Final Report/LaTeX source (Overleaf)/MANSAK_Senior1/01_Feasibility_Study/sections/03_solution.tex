@@ -1,0 +1,53 @@
+\chapter{Vision, Proposed Solution and Scope}
+\label{ch:solution}
+
+\section{Vision and Objectives}
+\textbf{Vision.} Every Hajj operational plan is rehearsed and improved in a virtual Hajj before a single real pilgrim arrives.
+
+\begin{table}[H]\centering\small
+\caption{Objectives and success criteria}\label{tab:objectives}
+\begin{tabularx}{\linewidth}{@{}L{0.6cm}Y Y@{}}
+\toprule
+& \textbf{Objective} & \textbf{Success criterion (how we will know)}\\\midrule
+O1 & Rehearse a complete operational plan across every ritual day. & A full timetable run from arrival to the Farewell Tawaf completes without manual intervention (achieved with 303 pilgrims in the prototype).\\
+O2 & Represent pilgrims as individuals with profile, feelings, memory and group, together with buses, police, marshals and ambulances. & All five agent types interact in one run; every pilgrim decision is logged with its reason.\\
+O3 & Detect rising danger early and explain its cause. & Every danger alert names its cause, place and time and closes with a verdict.\\
+O4 & Turn each run into evidence-based advice. & Each run produces the six-part report; every recommendation cites a measured indicator.\\
+O5 & Improve the plan until it stops improving. & Plan versions are compared on the same virtual pilgrims; in Senior 2, automatic search finds a plan at least as good as the best manual version on the chosen indicators.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Proposed Solution}
+MANSAK receives an operational plan, executes it with virtual agents and monitors their behaviour throughout the Hajj timetable (Figure~\ref{fig:loop}). It consists of six main parts.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\linewidth]{figures/methodology_loop.png}
+\caption{How MANSAK works: from the operational plan (input) to the most optimised plan (output)}\label{fig:loop}
+\end{figure}
+
+\begin{description}[leftmargin=0pt]
+  \item[1. Environment and operational plan.] A map of the holy sites with capacities, the routes and transport network, the complete ritual timetable and configurable time steps (one-hour steps for detail, half-day steps to rehearse the whole Hajj quickly).
+  \item[2. Five operational agent types.] \emph{Pilgrims} with profiles, physical and emotional states, memory and AI-assisted decisions; \emph{buses} that leave only when enough riders have boarded, never exceed their seats and drive only on their own route; \emph{police} who switch to crowd-control mode when a hazard appears; \emph{marshals} who move to where a hazard occurs; and \emph{ambulances} that go to the pilgrim in the most danger.
+  \item[3. Pilgrim behaviour.] Each pilgrim has four layers: profile (age, nationality, language, health, mobility, group), feelings (stress, tiredness, hydration, panic), memory (places visited, where its group is, hazards seen) and decision-making.
+  \item[4. Mathematical and physics-based models.] Walking speed and travel time, crowd density against capacity, heat exposure, fatigue, hydration and bus movement are calculated by equations, never estimated by the language model.
+  \item[5. Simulation, hazards and risk detection.] Planners inject hazards (blocked gate, bottleneck, bus delay, extreme heat) at any place and time. MANSAK monitors five risk categories (crowding, heat, dehydration, exhaustion and group separation), scores each pilgrim from 0 to 100 and summarises the crowd in a severity index.
+  \item[6. Planning and analysis agent.] Reads the run, identifies weaknesses and their causes, proposes improvements and writes a six-part report: overview, decisions, danger events, agent performance, suggested improvements with evidence, and summary.
+\end{description}
+
+\textbf{Hybrid decisions.} A pilgrim asks the language model only when something changes for it (a ritual window opens, a hazard appears, its danger level changes or it loses its group), and all deciding pilgrims are sent in one batched request. The model can choose only from actions that are feasible at that moment and must give a one-sentence reason; if it is unavailable or its answer is unusable, a rule makes the decision, so the simulation never stops.
+
+\section{Scope and Deliverables}
+\begin{table}[H]\centering\small
+\caption{Deliverables by phase}\label{tab:deliverables}
+\begin{tabularx}{\linewidth}{@{}L{2.2cm}Y@{}}
+\toprule
+\textbf{Phase} & \textbf{Deliverables}\\\midrule
+Senior 1 (Fall 2026) & Feasibility study; software requirements specification; term paper (proposal and literature review); system design (context, use case, scenario, data flow, class and ER diagrams, UI designs); report on AI models and experiments; working prototype with human-supervised improvement loop.\\
+Senior 2 (Spring 2027) & Validated models; larger populations; automatic plan search (multi-objective optimisation); Arabic and English reports; full dashboard; final report, demonstration and paper.\\
+Future & Pilgrim-facing RAFEEQ layer; integration with official data; full 3D view.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Out of scope.} Real-time operational control of Hajj; simulating every one of the 1.7 million pilgrims individually in Senior 1; live integration with official systems; issuing instructions to real pilgrims.

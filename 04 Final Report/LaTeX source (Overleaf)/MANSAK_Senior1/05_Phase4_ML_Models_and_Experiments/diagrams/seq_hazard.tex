@@ -1,0 +1,33 @@
+% Sequence diagram 3: inject a hazard and handle the danger alert (UC-06, UC-07)
+{\sffamily\scriptsize
+\begin{sequencediagram}
+\tikzstyle{inststyle}+=[fill=lightnavy, draw=effatnavy, rounded corners=1pt]
+\newthread[lightgold]{pl}{:Operations Planner}
+\newinst[0.6]{ui}{:Dashboard UI}
+\newinst[0.6]{eng}{:Simulation Engine}
+\newinst[0.6]{pa}{:Pilgrim Agents}
+\newinst[0.6]{rk}{:Risk Detector}
+\newinst[0.6]{st}{:Staff Agents}
+\newinst[0.6]{am}{:Alert Manager}
+\begin{call}{pl}{inject hazard: type, place, time, strength}{ui}{hazard scheduled}
+  \mess{ui}{add hazard to run}{eng}
+\end{call}
+\begin{sdblock}{loop}{every step while the hazard is active}
+  \mess{eng}{apply hazard to world}{pa}
+  \begin{call}{eng}{evaluate agents}{rk}{high-risk pilgrims}
+  \end{call}
+  \begin{sdblock}{opt}{pilgrim enters a high-risk state}
+    \begin{call}{rk}{open alert: who, where, cause}{am}{alert id}
+    \end{call}
+    \mess{am}{dispatch police, marshal, ambulance}{st}
+    \mess{st}{respond, guide, treat}{pa}
+    \mess{am}{show alert}{ui}
+  \end{sdblock}
+  \begin{sdblock}{opt}{risk falls or run ends}
+    \begin{call}{rk}{close alert}{am}{verdict}
+    \end{call}
+  \end{sdblock}
+\end{sdblock}
+\begin{call}{pl}{review alerts, filter by cause}{ui}{alert list with verdicts}
+\end{call}
+\end{sequencediagram}}

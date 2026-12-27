@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>html,body{margin:0;background:#060D1C}a{color:#3FD0E6}a:hover{color:#E0B656}</style>
+</helmet>
+<x-import component-from-global-scope="deck-stage" from="./deck-stage.js" width="1920" height="1080" hint-size="100%,100%">
+
+<section data-label="01 Title" data-speaker-notes="Osama · 0.5 min. Introduce MANSAK in one sentence, then the team, supervisors and course." style="background:#0A1428;color:#E8EDF6;font-family:'IBM Plex Sans',sans-serif;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 700px;gap:100px;align-items:center;padding:0 130px">
+  <div style="display:flex;flex-direction:column;gap:44px">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:26px;color:#E0B656;letter-spacing:0.08em">SENIOR PROJECT 1 · PROPOSAL DEFENCE</div>
+    <div style="display:flex;align-items:baseline;gap:40px">
+      <h1 style="margin:0;font-size:150px;line-height:1;font-weight:700;letter-spacing:-0.02em">MANSAK</h1>
+      <span lang="ar" dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;font-size:110px;font-weight:600;color:#E0B656;line-height:1">منسك</span>
+    </div>
+    <p style="margin:0;font-size:44px;line-height:1.3;color:#E8EDF6;max-width:900px;text-wrap:pretty">A cognitive digital twin for rehearsing and improving Hajj operational plans</p>
+    <div style="display:grid;grid-template-columns:240px minmax(0,1fr);row-gap:18px;column-gap:24px;font-size:30px;margin-top:20px">
+      <span style="color:#9AA9C4">Team</span><span>Osama Raed Abutaha and Ahmad Baabod</span>
+      <span style="color:#9AA9C4">Supervisors</span><span>Dr. Naila Marir and Dr. Narjisse Kabbaj</span>
+      <span style="color:#9AA9C4">Course</span><span>CS 4176 Senior Project 1 · Fall 2026</span>
+      <span style="color:#9AA9C4">College</span><span>Effat College of Engineering</span>
+    </div>
+  </div>
+  <div style="width:700px;height:700px">
+    <image-slot id="mansak-logo" shape="rounded" radius="32" fit="contain" placeholder="MANSAK logo" style="width:700px;height:700px"></image-slot>
+  </div>
+  <div style="position:absolute;right:110px;bottom:36px;font-family:'IBM Plex Mono',monospace;font-size:24px;color:#8D9CB8">1 / 12</div>
+</section>
+
+<section data-label="02 Problem" data-speaker-notes="Osama · 1 min. 1,707,301 pilgrims in 1447H. Walk the illustration. One late bus at the Mina bus stop delays the camps, then the Jamarat gates, then the route back to Makkah. The illustration is not measured data. Close with the 2015 crush and 2024 heat as evidence that cascades are real." style="background:#0A1428;color:#E8EDF6;font-family:'IBM Plex Sans',sans-serif;box-sizing:border-box;padding:84px 110px 0;display:flex;flex-direction:column">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656;letter-spacing:0.08em;margin-bottom:20px">PROBLEM AND MOTIVATION</div>
+  <h2 style="margin:0;font-size:58px;line-height:1.15;font-weight:600;max-width:1600px;text-wrap:balance">Hajj plans meet reality on the day, when one delay can already cascade.</h2>
+  <div style="display:grid;grid-template-columns:600px minmax(0,1fr);gap:80px;margin-top:40px;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:48px">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:flex-start;gap:8px"><span style="font-size:136px;line-height:1;font-weight:600;color:#3FD0E6;letter-spacing:-0.02em">1,707,301</span><span style="font-size:28px;color:#9AA9C4">[1]</span></div>
+        <span style="font-size:34px">pilgrims in 1447H (2026)</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <div style="display:flex;gap:24px;align-items:center"><span style="width:20px;height:20px;background:#F0524A;transform:rotate(45deg);flex:none"></span><span style="font-family:'IBM Plex Mono',monospace;font-size:30px;color:#F0524A;width:90px">2015</span><span style="font-size:32px">Mina crush</span><span style="font-size:28px;color:#9AA9C4">[2]</span></div>
+        <div style="display:flex;gap:24px;align-items:center"><span style="width:20px;height:20px;background:#F5A524;transform:rotate(45deg);flex:none"></span><span style="font-family:'IBM Plex Mono',monospace;font-size:30px;color:#F5A524;width:90px">2024</span><span style="font-size:32px">Extreme heat</span><span style="font-size:28px;color:#9AA9C4">[3]</span></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <svg viewBox="0 0 900 500" style="width:100%;max-height:480px;height:auto;overflow:visible">
+        <line x1="80" y1="420" x2="320" y2="300" style="stroke:#F5A524;stroke-width:8;stroke-linecap:round"></line>
+        <line x1="320" y1="300" x2="470" y2="180" style="stroke:#F57A36;stroke-width:8;stroke-linecap:round"></line>
+        <line x1="470" y1="180" x2="520" y2="380" style="stroke:#F0524A;stroke-width:8;stroke-linecap:round"></line>
+        <line x1="520" y1="380" x2="320" y2="300" style="stroke:#F5A524;stroke-width:8;stroke-linecap:round"></line>
+        <line x1="520" y1="380" x2="690" y2="300" style="stroke:#3FD0E6;stroke-width:8;stroke-linecap:round"></line>
+        <line x1="690" y1="300" x2="850" y2="200" style="stroke:#3FD0E6;stroke-width:8;stroke-linecap:round"></line>
+        <circle cx="600" cy="342" r="7" style="fill:#3FD0E6"></circle><circle cx="640" cy="323" r="7" style="fill:#3FD0E6"></circle><circle cx="750" cy="262" r="7" style="fill:#3FD0E6"></circle><circle cx="795" cy="234" r="7" style="fill:#3FD0E6"></circle>
+        <circle cx="80" cy="420" r="18" style="fill:#0A1428;stroke:#E8EDF6;stroke-width:4"></circle>
+        <circle cx="320" cy="300" r="18" style="fill:#0A1428;stroke:#E8EDF6;stroke-width:4"></circle>
+        <circle cx="470" cy="180" r="18" style="fill:#0A1428;stroke:#E8EDF6;stroke-width:4"></circle>
+        <circle cx="520" cy="380" r="18" style="fill:#0A1428;stroke:#E8EDF6;stroke-width:4"></circle>
+        <circle cx="690" cy="300" r="18" style="fill:#0A1428;stroke:#E8EDF6;stroke-width:4"></circle>
+        <circle cx="850" cy="200" r="18" style="fill:#0A1428;stroke:#E8EDF6;stroke-width:4"></circle>
+        <rect x="540" y="398" width="54" height="30" rx="7" style="fill:#4C8DFF"></rect>
+        <text x="606" y="424" style="font-size:26px;fill:#F0524A;font-family:'IBM Plex Mono',monospace">late bus</text>
+        <text x="80" y="474" style="font-size:28px;fill:#E8EDF6;text-anchor:middle">Makkah</text>
+        <text x="300" y="262" style="font-size:28px;fill:#E8EDF6;text-anchor:end">Jamarat gates</text>
+        <text x="470" y="140" style="font-size:28px;fill:#E8EDF6;text-anchor:middle">Mina camps</text>
+        <text x="470" y="474" style="font-size:28px;fill:#E8EDF6;text-anchor:middle">Mina bus stop</text>
+        <text x="690" y="265" style="font-size:28px;fill:#E8EDF6;text-anchor:middle">Muzdalifah</text>
+        <text x="850" y="160" style="font-size:28px;fill:#E8EDF6;text-anchor:middle">Arafat</text>
+        <circle cx="520" cy="270" r="22" style="fill:#F0524A"></circle><text x="520" y="280" style="font-size:26px;font-weight:700;fill:#0A1428;text-anchor:middle">1</text>
+        <circle cx="395" cy="225" r="22" style="fill:#F57A36"></circle><text x="395" y="235" style="font-size:26px;font-weight:700;fill:#0A1428;text-anchor:middle">2</text>
+        <circle cx="185" cy="350" r="22" style="fill:#F5A524"></circle><text x="185" y="360" style="font-size:26px;font-weight:700;fill:#0A1428;text-anchor:middle">3</text>
+      </svg>
+      <div style="display:flex;gap:36px;flex-wrap:wrap;align-items:center;font-size:26px;color:#C4CEE0">
+        <span style="display:flex;gap:12px;align-items:center"><span style="width:16px;height:16px;border-radius:50%;background:#3FD0E6"></span><span>Pilgrims</span></span>
+        <span style="display:flex;gap:12px;align-items:center"><span style="width:30px;height:18px;border-radius:4px;background:#4C8DFF"></span><span>Bus</span></span>
+        <span style="display:flex;gap:12px;align-items:center"><span style="width:44px;height:10px;border-radius:5px;background:linear-gradient(90deg,#F0524A,#F5A524)"></span><span>Delay spreading, 1 to 3</span></span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#F5A524;border:2px solid #F5A524;padding:4px 12px;border-radius:6px">Illustration, not measured data</span>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:110px;right:110px;bottom:36px;display:flex;justify-content:space-between;gap:40px;font-family:'IBM Plex Mono',monospace;font-size:24px;color:#8D9CB8"><span>[1] GASTAT Hajj report 1447H · [2] Memish et al., Lancet, 2019 · [3] Zittis et al., npj Nat. Hazards, 2025</span><span>2 / 12</span></div>
+</section>
+
+<section data-label="03 Gap" data-speaker-notes="Osama · 1 min. Read the table by column. Each capability exists somewhere. No reviewed work covers all five. MANSAK row is planned, not built. Full gap table covers 23 works from 1995 to 2026 in the report." style="background:#0A1428;color:#E8EDF6;font-family:'IBM Plex Sans',sans-serif;box-sizing:border-box;padding:84px 110px 0;display:flex;flex-direction:column">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656;letter-spacing:0.08em;margin-bottom:20px">EXISTING SOLUTIONS AND THE GAP</div>
+  <h2 style="margin:0;font-size:58px;line-height:1.15;font-weight:600;max-width:1600px;text-wrap:balance">Each part exists, but no reviewed work joins them for the whole Hajj plan.</h2>
+  <div style="display:grid;grid-template-columns:400px repeat(5,minmax(0,1fr));margin-top:52px;align-items:center;justify-items:center;row-gap:0">
+    <span></span>
+    <span style="font-size:27px;color:#C4CEE0;text-align:center;line-height:1.2;padding:0 10px 22px">Whole Hajj timetable</span>
+    <span style="font-size:27px;color:#C4CEE0;text-align:center;line-height:1.2;padding:0 10px 22px">Buses and field staff</span>
+    <span style="font-size:27px;color:#C4CEE0;text-align:center;line-height:1.2;padding:0 10px 22px">Pilgrim health state</span>
+    <span style="font-size:27px;color:#C4CEE0;text-align:center;line-height:1.2;padding:0 10px 22px">Language-model decisions</span>
+    <span style="font-size:27px;color:#C4CEE0;text-align:center;line-height:1.2;padding:0 10px 22px">Plan improvement</span>
+  </div>
+  <div style="display:grid;grid-template-columns:400px repeat(5,minmax(0,1fr));align-items:center;justify-items:center;border-top:2px solid #24345A;height:74px">
+    <span style="justify-self:start;font-size:30px">Owaidah et al. 2023</span>
+    <span style="width:34px;height:34px;border-radius:50%;box-sizing:border-box;border:3px solid #3FD0E6;background:linear-gradient(90deg,#3FD0E6 50%,transparent 50%)"></span>
+    <span style="width:34px;height:34px;border-radius:50%;box-sizing:border-box;border:3px solid #3FD0E6;background:linear-gradient(90deg,#3FD0E6 50%,transparent 50%)"></span>
+    <span style="width:34px;height:34px;border-radius:50%;box-sizing:border-box;border:3px solid #3A4B70"></span>
+    <span style="width:34px;height:34px;border-radius:50%;box-sizing:border-box;border:3px solid #3A4B70"></span>
+    <span style="width:34px;height:34px;border-radius:50%;box-sizing:border-box;border:3px solid #3FD0E6;background:linear-gradient(90deg,#3FD0E6 50%,transparent 50%)"></span>
+  </div>
+  <div style="display:grid;grid-template-columns:400px repeat(5,minmax(0,1fr));align-items:center;justify-items:center;border-top:2px solid #24345A;height:74px">
+    <span style="justify-self:start;font-size:30px">Yaagoubi et al. 2023</span>
+    <span style="width:34px;height:34px;border-radius:50%;box-sizing:border-box;border:3px solid #3FD0E6;background:linear-gradient(90deg,#3FD0E6 50%,transparent 50%)"></span>
+    <span style="width:34px;height:34px;border-radius:50%;box-sizing:border-box;border:3px solid #3A4B70"></span>
+    <span style="width:34px;height:34px;border-radius:50%;box-sizing:border-box;border:3px solid #3A4B70"></span>
+    <span style="width:34px;height:34px;border-radius:50%;box-sizing:border-box;border:3px solid #3A4B70"></span>
+    <span style="width:34px;height:34px;border-radius:50%;box-sizing:border-box;border:3px solid #3FD0E6;background:linear-gradient(90deg,#3FD0E6 50%,transparent 50%)"></span>
+  </div>
+  <div style="display:grid;grid-template-columns:400px repeat(5,minmax(0,1fr));align-items:center;justify-items:center;border-top:2px solid #24345A;height:74px">
+    <span style="justify-self:start;font-size:30px">PTV Viswalk</span>
+    <span style="width:34px;height:34px;border-radius:50%;box-sizing:border-box;border:3px solid #3A4B70"></span>
+    <span style="width:34px;height:34px;border-radius:50%;box-sizing:border-box;border:3px solid #3FD0E6;background:linear-gradient(90deg,#3FD0E6 50%,transparent 50%)"></span>
+    <span style="width:34px;height:34px;border-radius:50%;box-sizing:border-box;border:3px solid #3A4B70"></span>
+    <span style="width:34px;height:34px;border-radius:50%;box-sizing:border-box;border:3px solid #3A4B70"></span>
+    <span style="width:34px;height:34px;border-radius:50%;box-sizing:border-box;border:3px solid #3FD0E6;background:linear-gradient(90deg,#3FD0E6 50%,transparent 50%)"></span>
+  </div>
+  <div style="display:grid;grid-template-columns:400px repeat(5,minmax(0,1fr));align-items:center;justify-items:center;border-top:2px solid #24345A;height:74px">
+    <span style="justify-self:start;font-size:30px">VitalTwin 2026</span>
+    <span style="width:34px;height:34px;border-radius:50%;box-sizing:border-box;border:3px solid #3A4B70"></span>
+    <span style="width:34px;height:34px;border-radius:50%;box-sizing:border-box;border:3px solid #3A4B70"></span>
+    <span style="width:34px;height:34px;border-radius:50%;box-sizing:border-box;background:#3FD0E6"></span>
+    <span style="width:34px;height:34px;border-radius:50%;box-sizing:border-box;border:3px solid #3A4B70"></span>
+    <span style="width:34px;height:34px;border-radius:50%;box-sizing:border-box;border:3px solid #3A4B70"></span>
+  </div>
+  <div style="display:grid;grid-template-columns:400px repeat(5,minmax(0,1fr));align-items:center;justify-items:center;border-top:2px solid #24345A;border-bottom:2px solid #24345A;height:74px">
+    <span style="justify-self:start;font-size:30px">GATSim 2026</span>
+    <span style="width:34px;height:34px;border-radius:50%;box-sizing:border-box;border:3px solid #3A4B70"></span>
+    <span style="width:34px;height:34px;border-radius:50%;box-sizing:border-box;border:3px solid #3FD0E6;background:linear-gradient(90deg,#3FD0E6 50%,transparent 50%)"></span>
+    <span style="width:34px;height:34px;border-radius:50%;box-sizing:border-box;border:3px solid #3A4B70"></span>
+    <span style="width:34px;height:34px;border-radius:50%;box-sizing:border-box;background:#3FD0E6"></span>
+    <span style="width:34px;height:34px;border-radius:50%;box-sizing:border-box;border:3px solid #3A4B70"></span>
+  </div>
+  <div style="display:grid;grid-template-columns:400px repeat(5,minmax(0,1fr));align-items:center;justify-items:center;height:90px;margin-top:14px;background:#2A2614;border:2px solid #E0B656;border-radius:12px">
+    <span style="justify-self:start;padding-left:20px;display:flex;gap:14px;align-items:baseline"><span style="font-size:32px;font-weight:700;color:#E0B656">MANSAK</span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656">planned</span></span>
+    <span style="width:38px;height:38px;border-radius:50%;background:#E0B656"></span>
+    <span style="width:38px;height:38px;border-radius:50%;background:#E0B656"></span>
+    <span style="width:38px;height:38px;border-radius:50%;background:#E0B656"></span>
+    <span style="width:38px;height:38px;border-radius:50%;background:#E0B656"></span>
+    <span style="width:38px;height:38px;border-radius:50%;background:#E0B656"></span>
+  </div>
+  <div style="display:flex;gap:40px;margin-top:30px;font-size:26px;color:#C4CEE0;align-items:center">
+    <span style="display:flex;gap:12px;align-items:center"><span style="width:26px;height:26px;border-radius:50%;background:#3FD0E6"></span><span>Full</span></span>
+    <span style="display:flex;gap:12px;align-items:center"><span style="width:26px;height:26px;border-radius:50%;box-sizing:border-box;border:3px solid #3FD0E6;background:linear-gradient(90deg,#3FD0E6 50%,transparent 50%)"></span><span>Partial</span></span>
+    <span style="display:flex;gap:12px;align-items:center"><span style="width:26px;height:26px;border-radius:50%;box-sizing:border-box;border:3px solid #3A4B70"></span><span>None</span></span>
+    <span style="margin-left:auto">The full gap table in the report covers 23 works from 1995 to 2026.</span>
+  </div>
+  <div style="position:absolute;left:110px;right:110px;bottom:36px;display:flex;justify-content:space-between;gap:40px;font-family:'IBM Plex Mono',monospace;font-size:24px;color:#8D9CB8"><span>Owaidah et al., 2023 · Yaagoubi et al., 2023 · PTV Viswalk · VitalTwin, 2026 · GATSim, 2026</span><span>3 / 12</span></div>
+</section>
+
+<section data-label="04 Solution" data-speaker-notes="Osama · 1 min. Follow the loop like a training loop. A plan goes in with a scenario and a seed. The simulation runs it, risks are detected and explained, the plan is improved, then retested on the same pilgrims and seed. What-if hazards close the loop. Objectives O1 and O2 are done, the rest are planned for Senior Project 2." style="background:#0A1428;color:#E8EDF6;font-family:'IBM Plex Sans',sans-serif;box-sizing:border-box;padding:84px 110px 0;display:flex;flex-direction:column">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656;letter-spacing:0.08em;margin-bottom:20px">PROPOSED SOLUTION AND OBJECTIVES</div>
+  <h2 style="margin:0;font-size:58px;line-height:1.15;font-weight:600;max-width:1600px;text-wrap:balance">MANSAK rehearses the whole plan and retests every revision on the same pilgrims.</h2>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:60px;margin-top:40px;align-items:center">
+    <svg viewBox="0 0 1180 720" style="width:100%;height:auto;overflow:visible">
+      <circle cx="590" cy="370" r="300" style="fill:none;stroke:#2B3D66;stroke-width:4"></circle>
+      <path d="M-14,-12 L14,0 L-14,12 Z" transform="translate(720.2,99.7) rotate(25.71)" style="fill:#E0B656"></path>
+      <path d="M-14,-12 L14,0 L-14,12 Z" transform="translate(882.5,303.2) rotate(77.14)" style="fill:#E0B656"></path>
+      <path d="M-14,-12 L14,0 L-14,12 Z" transform="translate(824.5,557.1) rotate(128.57)" style="fill:#E0B656"></path>
+      <path d="M-14,-12 L14,0 L-14,12 Z" transform="translate(590,670) rotate(180)" style="fill:#E0B656"></path>
+      <path d="M-14,-12 L14,0 L-14,12 Z" transform="translate(355.5,557.1) rotate(231.43)" style="fill:#E0B656"></path>
+      <path d="M-14,-12 L14,0 L-14,12 Z" transform="translate(297.5,303.2) rotate(282.86)" style="fill:#E0B656"></path>
+      <path d="M-14,-12 L14,0 L-14,12 Z" transform="translate(459.8,99.7) rotate(334.29)" style="fill:#E0B656"></path>
+      <circle cx="590" cy="70" r="46" style="fill:#E0B656"></circle>
+      <circle cx="824.5" cy="182.9" r="46" style="fill:#0A1428;stroke:#3FD0E6;stroke-width:5"></circle>
+      <circle cx="882.5" cy="436.8" r="46" style="fill:#0A1428;stroke:#F0524A;stroke-width:5"></circle>
+      <circle cx="720.2" cy="640.3" r="46" style="fill:#0A1428;stroke:#E8EDF6;stroke-width:5"></circle>
+      <circle cx="459.8" cy="640.3" r="46" style="fill:#E0B656"></circle>
+      <circle cx="297.5" cy="436.8" r="46" style="fill:#0A1428;stroke:#3FD0E6;stroke-width:5"></circle>
+      <circle cx="355.5" cy="182.9" r="46" style="fill:#0A1428;stroke:#F5A524;stroke-width:5"></circle>
+      <text x="590" y="83" style="font-size:36px;font-weight:700;fill:#0A1428;text-anchor:middle">1</text>
+      <text x="824.5" y="196" style="font-size:36px;font-weight:700;fill:#E8EDF6;text-anchor:middle">2</text>
+      <text x="882.5" y="450" style="font-size:36px;font-weight:700;fill:#E8EDF6;text-anchor:middle">3</text>
+      <text x="720.2" y="653" style="font-size:36px;font-weight:700;fill:#E8EDF6;text-anchor:middle">4</text>
+      <text x="459.8" y="653" style="font-size:36px;font-weight:700;fill:#0A1428;text-anchor:middle">5</text>
+      <text x="297.5" y="450" style="font-size:36px;font-weight:700;fill:#E8EDF6;text-anchor:middle">6</text>
+      <text x="355.5" y="196" style="font-size:36px;font-weight:700;fill:#E8EDF6;text-anchor:middle">7</text>
+      <text x="652" y="60" style="font-size:33px;font-weight:600;fill:#E8EDF6">Plan in</text><text x="652" y="96" style="font-size:28px;fill:#9AA9C4">plan, scenario, seed</text>
+      <text x="886" y="172" style="font-size:33px;font-weight:600;fill:#E8EDF6">Simulate</text><text x="886" y="208" style="font-size:28px;fill:#9AA9C4">pilgrims, buses, staff</text>
+      <text x="944" y="428" style="font-size:33px;font-weight:600;fill:#E8EDF6">Detect</text><text x="944" y="464" style="font-size:28px;fill:#9AA9C4">risks and issues</text>
+      <text x="782" y="650" style="font-size:33px;font-weight:600;fill:#E8EDF6">Explain</text><text x="782" y="686" style="font-size:28px;fill:#9AA9C4">report with causes</text>
+      <text x="398" y="650" style="font-size:33px;font-weight:600;fill:#E8EDF6;text-anchor:end">Improve</text><text x="398" y="686" style="font-size:28px;fill:#9AA9C4;text-anchor:end">planner or automatic search</text>
+      <text x="236" y="428" style="font-size:33px;font-weight:600;fill:#E8EDF6;text-anchor:end">Retest</text><text x="236" y="464" style="font-size:28px;fill:#9AA9C4;text-anchor:end">same pilgrims</text><text x="236" y="496" style="font-size:28px;fill:#9AA9C4;text-anchor:end">and seed</text>
+      <text x="294" y="172" style="font-size:33px;font-weight:600;fill:#E8EDF6;text-anchor:end">What-if</text><text x="294" y="208" style="font-size:28px;fill:#9AA9C4;text-anchor:end">hazards</text>
+      <text x="590" y="360" style="font-size:34px;font-weight:600;fill:#E0B656;text-anchor:middle">Every revision</text>
+      <text x="590" y="404" style="font-size:34px;font-weight:600;fill:#E0B656;text-anchor:middle">is retested</text>
+    </svg>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#9AA9C4;letter-spacing:0.06em">NINE OBJECTIVES</div>
+      <div style="display:flex;flex-direction:column;gap:10px;padding:22px 26px;border-radius:14px;background:#12304A;border:2px solid #3FD0E6">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'IBM Plex Mono',monospace;font-size:26px;color:#E0B656">O1 to O2</span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;background:#3FD0E6;color:#0A1428;padding:2px 12px;border-radius:6px">Done</span></div>
+        <span style="font-size:30px">Requirements and architecture</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;padding:22px 26px;border-radius:14px;border:2px solid #2B3D66">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'IBM Plex Mono',monospace;font-size:26px;color:#E0B656">O3 to O5</span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#9AA9C4;border:2px solid #3A4B70;padding:0 12px;border-radius:6px">Planned</span></div>
+        <span style="font-size:30px">Agents, hybrid AI, full timetable</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;padding:22px 26px;border-radius:14px;border:2px solid #2B3D66">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'IBM Plex Mono',monospace;font-size:26px;color:#E0B656">O6 to O8</span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#9AA9C4;border:2px solid #3A4B70;padding:0 12px;border-radius:6px">Planned</span></div>
+        <span style="font-size:30px">Explained risks, better plans, what-if tests</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;padding:22px 26px;border-radius:14px;border:2px solid #2B3D66">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'IBM Plex Mono',monospace;font-size:26px;color:#E0B656">O9</span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#9AA9C4;border:2px solid #3A4B70;padding:0 12px;border-radius:6px">Planned</span></div>
+        <span style="font-size:30px">Agreement with published Hajj data</span>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:110px;right:110px;bottom:36px;display:flex;justify-content:flex-end;font-family:'IBM Plex Mono',monospace;font-size:24px;color:#8D9CB8"><span>4 / 12</span></div>
+</section>
+
+<section data-label="05 Market" data-speaker-notes="Osama · 1 min. The value is rehearsal before the season, with evidence. Users are assumed until we validate them. Nusuk Masar and PTV Viswalk are the alternatives. There is no revenue now. SDG 3.d and 11.5 are the two targets. Full canvas in backup B3." style="background:#0A1428;color:#E8EDF6;font-family:'IBM Plex Sans',sans-serif;box-sizing:border-box;padding:84px 110px 0;display:flex;flex-direction:column">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656;letter-spacing:0.08em;margin-bottom:20px">MARKET, BUSINESS MODEL AND SDGS</div>
+  <h2 style="margin:0;font-size:58px;line-height:1.15;font-weight:600;max-width:1600px;text-wrap:balance">MANSAK is a planning tool for the government teams that schedule Hajj movement.</h2>
+  <p style="margin:56px 0 0;font-size:52px;line-height:1.2;font-weight:500;color:#E0B656;max-width:1500px;text-wrap:balance">Rehearse the whole plan before the season, with evidence.</p>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:52px">
+    <div style="display:flex;flex-direction:column;gap:14px;padding:30px;border-radius:14px;border:2px solid #2B3D66">
+      <div style="display:flex;align-items:center;gap:14px"><span style="width:26px;height:26px;background:#E0B656;transform:rotate(45deg)"></span><span style="font-size:32px;font-weight:600">Users</span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#F5A524">assumed</span></div>
+      <span style="font-size:30px;line-height:1.3;color:#C4CEE0">Tafweej planners and coordinators</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;padding:30px;border-radius:14px;border:2px solid #2B3D66">
+      <div style="display:flex;align-items:center;gap:14px"><span style="width:26px;height:26px;border:3px solid #9AA9C4;box-sizing:border-box"></span><span style="font-size:32px;font-weight:600">Alternatives</span></div>
+      <span style="font-size:30px;line-height:1.3;color:#C4CEE0">Nusuk Masar and PTV Viswalk</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;padding:30px;border-radius:14px;border:2px solid #2B3D66">
+      <div style="display:flex;align-items:center;gap:14px"><span style="width:26px;height:26px;border-radius:50%;border:3px solid #9AA9C4;box-sizing:border-box"></span><span style="font-size:32px;font-weight:600">Revenue</span></div>
+      <span style="font-size:30px;line-height:1.3;color:#C4CEE0">None now, a pilot or licence only after validation</span>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:28px">
+    <div style="display:flex;align-items:center;gap:28px">
+      <div style="width:120px;height:120px;background:#4C9F38;display:flex;flex-direction:column;justify-content:center;align-items:center;flex:none"><span style="font-size:24px;font-weight:700;color:#fff">SDG</span><span style="font-size:56px;font-weight:700;color:#fff;line-height:1">3</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'IBM Plex Mono',monospace;font-size:26px;color:#9AA9C4">Target 3.d</span><span style="font-size:30px">Early warning of health risks</span></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:28px">
+      <div style="width:120px;height:120px;background:#FD9D24;display:flex;flex-direction:column;justify-content:center;align-items:center;flex:none"><span style="font-size:24px;font-weight:700;color:#fff">SDG</span><span style="font-size:56px;font-weight:700;color:#fff;line-height:1">11</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'IBM Plex Mono',monospace;font-size:26px;color:#9AA9C4">Target 11.5</span><span style="font-size:30px">Fewer deaths from disasters</span></div>
+    </div>
+  </div>
+  <div style="position:absolute;left:110px;right:110px;bottom:36px;display:flex;justify-content:space-between;gap:40px;font-family:'IBM Plex Mono',monospace;font-size:24px;color:#8D9CB8"><span>UN Sustainable Development Goals, targets 3.d and 11.5 · Full Business Model Canvas in B3</span><span>5 / 12</span></div>
+</section>
+
+<section data-label="06 Methodology" data-speaker-notes="Osama · 1 min. Three phases. Research and design is done. Eight build increments run January to May 2027, then experiments and the report. Data we have, data at stage 3, data we will request but do not depend on. A plan is accepted only when all four checks pass over 10 or more seeds." style="background:#0A1428;color:#E8EDF6;font-family:'IBM Plex Sans',sans-serif;box-sizing:border-box;padding:84px 110px 0;display:flex;flex-direction:column">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656;letter-spacing:0.08em;margin-bottom:20px">METHODOLOGY AND EVALUATION PLAN</div>
+  <h2 style="margin:0;font-size:58px;line-height:1.15;font-weight:600;max-width:1600px;text-wrap:balance">We build in increments and accept a plan only when every check passes.</h2>
+  <div style="display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:6px;margin-top:48px">
+    <div style="clip-path:polygon(0 0,calc(100% - 40px) 0,100% 50%,calc(100% - 40px) 100%,0 100%);background:#12304A;padding:22px 60px 22px 30px;display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;gap:14px;align-items:center"><span style="font-size:30px;font-weight:600">Research and design</span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;background:#3FD0E6;color:#0A1428;padding:0 10px;border-radius:6px">Done</span></div>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:26px;color:#9AA9C4">Nov to Dec 2026</span>
+    </div>
+    <div style="clip-path:polygon(0 0,calc(100% - 40px) 0,100% 50%,calc(100% - 40px) 100%,0 100%,40px 50%);background:#18233F;padding:22px 60px 22px 70px;display:flex;flex-direction:column;gap:6px">
+      <span style="font-size:30px;font-weight:600">Eight build increments</span>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:26px;color:#9AA9C4">Jan to May 2027</span>
+    </div>
+    <div style="clip-path:polygon(0 0,calc(100% - 40px) 0,100% 50%,calc(100% - 40px) 100%,0 100%,40px 50%);background:#18233F;padding:22px 60px 22px 70px;display:flex;flex-direction:column;gap:6px">
+      <span style="font-size:30px;font-weight:600">Experiments and report</span>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:26px;color:#9AA9C4">May to Jun 2027</span>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:80px;margin-top:52px">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#9AA9C4;letter-spacing:0.06em">DATA STATUS</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:29px"><span>GASTAT 1447H statistics</span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;background:#3FD0E6;color:#0A1428;padding:2px 12px;border-radius:6px;flex:none">Have</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:29px"><span>OpenStreetMap holy sites</span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;background:#3FD0E6;color:#0A1428;padding:2px 12px;border-radius:6px;flex:none">Have</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:29px"><span>Published heat and transport data</span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#3FD0E6;border:2px solid #3FD0E6;padding:0 12px;border-radius:6px;flex:none">Stage 3</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:29px"><span>Ministry schedules and counts</span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#9AA9C4;border:2px solid #3A4B70;padding:0 12px;border-radius:6px;flex:none">To request, not required</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656;letter-spacing:0.06em">ACCEPTANCE GATE · ALL FOUR MUST PASS</div>
+      <div style="display:flex;gap:20px;align-items:center;font-size:29px"><span style="width:30px;height:30px;border:3px solid #E0B656;border-radius:6px;box-sizing:border-box;flex:none"></span><span>Bus waiting lower than baseline</span></div>
+      <div style="display:flex;gap:20px;align-items:center;font-size:29px"><span style="width:30px;height:30px;border:3px solid #E0B656;border-radius:6px;box-sizing:border-box;flex:none"></span><span>Peak severity not higher</span></div>
+      <div style="display:flex;gap:20px;align-items:center;font-size:29px"><span style="width:30px;height:30px;border:3px solid #E0B656;border-radius:6px;box-sizing:border-box;flex:none"></span><span>Ritual completion at least 90%</span></div>
+      <div style="display:flex;gap:20px;align-items:center;font-size:29px"><span style="width:30px;height:30px;border:3px solid #E0B656;border-radius:6px;box-sizing:border-box;flex:none"></span><span>Over 10 or more seeds with 95% CI</span></div>
+    </div>
+  </div>
+  <div style="position:absolute;left:110px;right:110px;bottom:36px;display:flex;justify-content:space-between;gap:40px;font-family:'IBM Plex Mono',monospace;font-size:24px;color:#8D9CB8"><span>Synthetic pilgrims only, no personal data · Agreement with Hajj data measured by MAPE</span><span>6 / 12</span></div>
+</section>
+
+<section data-label="07 Users" data-speaker-notes="Ahmad · 1 min. Seven actors. The Operations Planner is the primary user. The Pilgrim actor is future work. 62 functional and 20 non-functional requirements, 16 use cases. Every requirement has a test, for example SUS at least 68 and reproducible runs with the same seed." style="background:#0A1428;color:#E8EDF6;font-family:'IBM Plex Sans',sans-serif;box-sizing:border-box;padding:84px 110px 0;display:flex;flex-direction:column">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656;letter-spacing:0.08em;margin-bottom:20px">USERS AND KEY REQUIREMENTS</div>
+  <h2 style="margin:0;font-size:58px;line-height:1.15;font-weight:600;max-width:1600px;text-wrap:balance">Seven actors share one plan, and each requirement has a test.</h2>
+  <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:20px;margin-top:60px;align-items:start">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><span style="width:60px;height:60px;border-radius:50%;background:#E0B656"></span><span style="width:110px;height:66px;border-radius:55px 55px 10px 10px;background:#E0B656"></span><span style="font-size:27px;line-height:1.2;margin-top:10px">Operations Planner</span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656">primary</span></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><span style="width:60px;height:60px;border-radius:50%;border:4px solid #E0B656;box-sizing:border-box"></span><span style="width:110px;height:66px;border-radius:55px 55px 10px 10px;border:4px solid #E0B656;box-sizing:border-box"></span><span style="font-size:27px;line-height:1.2;margin-top:10px">Decision-maker</span></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><span style="width:60px;height:60px;border-radius:50%;background:#4C8DFF"></span><span style="width:110px;height:66px;border-radius:55px 55px 10px 10px;background:#4C8DFF"></span><span style="font-size:27px;line-height:1.2;margin-top:10px">Transport Coordinator</span></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><span style="width:60px;height:60px;border-radius:50%;background:#A27BFF"></span><span style="width:110px;height:66px;border-radius:55px 55px 10px 10px;background:#A27BFF"></span><span style="font-size:27px;line-height:1.2;margin-top:10px">Security Commander</span></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><span style="width:60px;height:60px;border-radius:50%;background:#A27BFF"></span><span style="width:110px;height:66px;border-radius:55px 55px 10px 10px;background:#A27BFF"></span><span style="font-size:27px;line-height:1.2;margin-top:10px">Medical Coordinator</span></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><span style="width:60px;height:60px;border-radius:50%;background:#9AA9C4"></span><span style="width:110px;height:66px;border-radius:55px 55px 10px 10px;background:#9AA9C4"></span><span style="font-size:27px;line-height:1.2;margin-top:10px">Administrator</span></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><span style="width:60px;height:60px;border-radius:50%;border:4px dashed #3FD0E6;box-sizing:border-box"></span><span style="width:110px;height:66px;border-radius:55px 55px 10px 10px;border:4px dashed #3FD0E6;box-sizing:border-box"></span><span style="font-size:27px;line-height:1.2;margin-top:10px">Pilgrim</span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#3FD0E6">future</span></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 1.3fr;gap:40px;margin-top:70px;padding-top:44px;border-top:2px solid #24345A;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:110px;font-weight:600;line-height:1;color:#E0B656">62</span><span style="font-size:28px;color:#C4CEE0">functional requirements</span></div>
+    <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:110px;font-weight:600;line-height:1;color:#E0B656">20</span><span style="font-size:28px;color:#C4CEE0">non-functional requirements</span></div>
+    <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:110px;font-weight:600;line-height:1;color:#E0B656">16</span><span style="font-size:28px;color:#C4CEE0">use cases</span></div>
+    <div style="display:flex;flex-direction:column;gap:18px;padding-top:10px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#9AA9C4;letter-spacing:0.06em">MEASURABLE NFR EXAMPLES</span>
+      <div style="display:flex;gap:16px;align-items:center;font-size:29px"><span style="width:16px;height:16px;background:#E0B656;flex:none"></span><span>SUS score at least 68</span></div>
+      <div style="display:flex;gap:16px;align-items:center;font-size:29px"><span style="width:16px;height:16px;background:#E0B656;flex:none"></span><span>Runs reproducible with the same seed</span></div>
+    </div>
+  </div>
+  <div style="position:absolute;left:110px;right:110px;bottom:36px;display:flex;justify-content:space-between;gap:40px;font-family:'IBM Plex Mono',monospace;font-size:24px;color:#8D9CB8"><span>Requirement groups and traceability in B5</span><span>7 / 12</span></div>
+</section>
+
+<section data-label="08 Architecture" data-speaker-notes="Ahmad · 0.75 min. Read the layers bottom to top. Data and platform, then simulation, then application, then the dashboard. External services sit outside on the right. The key decision is that equations compute every number and the AI only chooses among feasible actions, with rules taking over if it fails." style="background:#0A1428;color:#E8EDF6;font-family:'IBM Plex Sans',sans-serif;box-sizing:border-box;padding:84px 110px 0;display:flex;flex-direction:column">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656;letter-spacing:0.08em;margin-bottom:20px">SYSTEM DESIGN AND ARCHITECTURE</div>
+  <h2 style="margin:0;font-size:58px;line-height:1.15;font-weight:600;max-width:1600px;text-wrap:balance">The system has nine components in four layers, and equations compute every number.</h2>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) 500px;gap:50px;margin-top:44px">
+    <div style="display:flex;flex-direction:column;gap:0">
+      <div style="display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:center;padding:16px 20px;border-radius:12px;background:#141F3A">
+        <span style="font-size:28px;font-weight:600;color:#C4CEE0">Presentation</span>
+        <div style="display:flex;gap:14px;flex-wrap:wrap"><span style="font-size:27px;padding:10px 18px;border-radius:8px;border:2px solid #E0B656"><span style="font-family:'IBM Plex Mono',monospace;color:#E0B656">C7 </span>Dashboard</span></div>
+      </div>
+      <div style="height:36px;display:flex;justify-content:center;align-items:center;color:#3FD0E6;font-size:30px">▲</div>
+      <div style="display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:center;padding:16px 20px;border-radius:12px;background:#141F3A">
+        <span style="font-size:28px;font-weight:600;color:#C4CEE0">Application</span>
+        <div style="display:flex;gap:14px;flex-wrap:wrap"><span style="font-size:27px;padding:10px 18px;border-radius:8px;border:2px solid #F5A524"><span style="font-family:'IBM Plex Mono',monospace;color:#F5A524">C6 </span>Risk detection and analysis</span><span style="font-size:27px;padding:10px 18px;border-radius:8px;border:2px solid #E0B656"><span style="font-family:'IBM Plex Mono',monospace;color:#E0B656">C8 </span>Plan improvement</span></div>
+      </div>
+      <div style="height:36px;display:flex;justify-content:center;align-items:center;color:#3FD0E6;font-size:30px">▲</div>
+      <div style="display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:center;padding:16px 20px;border-radius:12px;background:#141F3A">
+        <span style="font-size:28px;font-weight:600;color:#C4CEE0">Simulation</span>
+        <div style="display:flex;gap:14px;flex-wrap:wrap"><span style="font-size:27px;padding:10px 18px;border-radius:8px;border:2px solid #3A4B70"><span style="font-family:'IBM Plex Mono',monospace;color:#9AA9C4">C5 </span>Engine and hazards</span><span style="font-size:27px;padding:10px 18px;border-radius:8px;border:2px solid #3FD0E6"><span style="font-family:'IBM Plex Mono',monospace;color:#3FD0E6">C2 </span>Agents</span><span style="font-size:27px;padding:10px 18px;border-radius:8px;border:2px solid #3FD0E6"><span style="font-family:'IBM Plex Mono',monospace;color:#3FD0E6">C3 </span>Pilgrim cognition</span><span style="font-size:27px;padding:10px 18px;border-radius:8px;border:2px solid #3A4B70"><span style="font-family:'IBM Plex Mono',monospace;color:#9AA9C4">C4 </span>Physics models</span></div>
+      </div>
+      <div style="height:36px;display:flex;justify-content:center;align-items:center;color:#3FD0E6;font-size:30px">▲</div>
+      <div style="display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:center;padding:16px 20px;border-radius:12px;background:#141F3A">
+        <span style="font-size:28px;font-weight:600;color:#C4CEE0">Data and platform</span>
+        <div style="display:flex;gap:14px;flex-wrap:wrap"><span style="font-size:27px;padding:10px 18px;border-radius:8px;border:2px solid #3A4B70"><span style="font-family:'IBM Plex Mono',monospace;color:#9AA9C4">C1 </span>World and plan</span><span style="font-size:27px;padding:10px 18px;border-radius:8px;border:2px solid #3A4B70"><span style="font-family:'IBM Plex Mono',monospace;color:#9AA9C4">C9 </span>Platform and graph adapter</span></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#9AA9C4;letter-spacing:0.06em">EXTERNAL SERVICES</span>
+      <span style="font-size:27px;padding:12px 18px;border-radius:8px;border:2px dashed #3A4B70"><span style="font-family:'IBM Plex Mono',monospace;color:#9AA9C4">S-01 </span>AI language model</span>
+      <span style="font-size:27px;padding:12px 18px;border-radius:8px;border:2px dashed #3A4B70"><span style="font-family:'IBM Plex Mono',monospace;color:#9AA9C4">S-02 </span>Map and statistics</span>
+      <span style="font-size:27px;padding:12px 18px;border-radius:8px;border:2px dashed #3A4B70"><span style="font-family:'IBM Plex Mono',monospace;color:#9AA9C4">S-03 </span>Official data (future)</span>
+      <span style="font-size:27px;padding:12px 18px;border-radius:8px;border:2px dashed #3A4B70"><span style="font-family:'IBM Plex Mono',monospace;color:#9AA9C4">S-04 </span>Knowledge graph (Zep)</span>
+      <div style="margin-top:12px;padding:20px 22px;border-radius:12px;background:#E0B656;color:#0A1428;display:flex;flex-direction:column;gap:8px">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:500">KEY DECISION</span>
+        <span style="font-size:27px;line-height:1.3;font-weight:500">Equations compute every number. The AI only chooses among feasible actions. Rules take over if it fails.</span>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:110px;right:110px;bottom:36px;display:flex;justify-content:flex-end;font-family:'IBM Plex Mono',monospace;font-size:24px;color:#8D9CB8"><span>8 / 12</span></div>
+</section>
+
+<section data-label="09 Pilgrim decision" data-speaker-notes="Ahmad · 0.5 min. Read left to right like a network. Five inputs feed a danger score from 0 to 100. A trigger check decides whether a decision is needed. The AI chooses among feasible actions under a guard, or the rules take over. The action and its reason go into memory for the next decision. Weights are illustrative." style="background:#0A1428;color:#E8EDF6;font-family:'IBM Plex Sans',sans-serif;box-sizing:border-box;padding:84px 110px 0;display:flex;flex-direction:column">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656;letter-spacing:0.08em;margin-bottom:20px">SYSTEM DESIGN · PILGRIM DECISION</div>
+  <h2 style="margin:0;font-size:58px;line-height:1.15;font-weight:600;max-width:1600px;text-wrap:balance">Each pilgrim decision passes through a danger score, a trigger and a guarded choice.</h2>
+  <svg viewBox="0 0 1700 650" style="width:100%;height:auto;margin-top:40px;overflow:visible">
+    <circle cx="40" cy="22" r="20" style="fill:none;stroke:#E0B656;stroke-width:3"></circle><text x="40" y="31" style="font-size:24px;font-weight:700;fill:#E0B656;text-anchor:middle">1</text><text x="72" y="32" style="font-size:28px;font-weight:600;fill:#E8EDF6">Inputs</text>
+    <circle cx="450" cy="22" r="20" style="fill:none;stroke:#E0B656;stroke-width:3"></circle><text x="450" y="31" style="font-size:24px;font-weight:700;fill:#E0B656;text-anchor:middle">2</text><text x="482" y="32" style="font-size:28px;font-weight:600;fill:#E8EDF6">Danger score</text>
+    <circle cx="740" cy="22" r="20" style="fill:none;stroke:#E0B656;stroke-width:3"></circle><text x="740" y="31" style="font-size:24px;font-weight:700;fill:#E0B656;text-anchor:middle">3</text><text x="772" y="32" style="font-size:28px;font-weight:600;fill:#E8EDF6">Trigger check</text>
+    <circle cx="1090" cy="22" r="20" style="fill:none;stroke:#E0B656;stroke-width:3"></circle><text x="1090" y="31" style="font-size:24px;font-weight:700;fill:#E0B656;text-anchor:middle">4</text><text x="1122" y="32" style="font-size:28px;font-weight:600;fill:#E8EDF6">Decide</text>
+    <circle cx="1460" cy="22" r="20" style="fill:none;stroke:#E0B656;stroke-width:3"></circle><text x="1460" y="31" style="font-size:24px;font-weight:700;fill:#E0B656;text-anchor:middle">5</text><text x="1492" y="32" style="font-size:28px;font-weight:600;fill:#E8EDF6">Act and remember</text>
+    <line x1="250" y1="125" x2="432" y2="325" style="stroke:#3FD0E6;stroke-width:7;opacity:0.75"></line>
+    <line x1="250" y1="225" x2="432" y2="325" style="stroke:#3FD0E6;stroke-width:3;opacity:0.75"></line>
+    <line x1="250" y1="325" x2="432" y2="325" style="stroke:#3FD0E6;stroke-width:6;opacity:0.75"></line>
+    <line x1="250" y1="425" x2="432" y2="325" style="stroke:#3FD0E6;stroke-width:2;opacity:0.75"></line>
+    <line x1="250" y1="525" x2="432" y2="325" style="stroke:#3FD0E6;stroke-width:4;opacity:0.75"></line>
+    <rect x="0" y="90" width="250" height="70" rx="35" style="fill:#0F2A3A;stroke:#3FD0E6;stroke-width:3"></rect><text x="125" y="135" style="font-size:28px;fill:#E8EDF6;text-anchor:middle">Heat</text>
+    <rect x="0" y="190" width="250" height="70" rx="35" style="fill:#0F2A3A;stroke:#3FD0E6;stroke-width:3"></rect><text x="125" y="235" style="font-size:28px;fill:#E8EDF6;text-anchor:middle">Water</text>
+    <rect x="0" y="290" width="250" height="70" rx="35" style="fill:#0F2A3A;stroke:#3FD0E6;stroke-width:3"></rect><text x="125" y="335" style="font-size:28px;fill:#E8EDF6;text-anchor:middle">Crowd</text>
+    <rect x="0" y="390" width="250" height="70" rx="35" style="fill:#0F2A3A;stroke:#3FD0E6;stroke-width:3"></rect><text x="125" y="435" style="font-size:28px;fill:#E8EDF6;text-anchor:middle">Fatigue</text>
+    <rect x="0" y="490" width="250" height="70" rx="35" style="fill:#0F2A3A;stroke:#3FD0E6;stroke-width:3"></rect><text x="125" y="535" style="font-size:28px;fill:#E8EDF6;text-anchor:middle">Group distance</text>
+    <text x="340" y="82" style="font-size:24px;fill:#9AA9C4;text-anchor:middle;font-family:'IBM Plex Mono',monospace">weights illustrative</text>
+    <circle cx="545" cy="325" r="112" style="fill:#2A1820;stroke:#F5A524;stroke-width:6"></circle>
+    <text x="545" y="315" style="font-size:32px;font-weight:600;fill:#E8EDF6;text-anchor:middle">Danger</text>
+    <text x="545" y="355" style="font-size:28px;fill:#F5A524;text-anchor:middle">0 to 100</text>
+    <text x="545" y="480" style="font-size:26px;fill:#C4CEE0;text-anchor:middle">with named risks</text>
+    <line x1="657" y1="325" x2="708" y2="325" style="stroke:#9AA9C4;stroke-width:4"></line><path d="M-12,-10 L10,0 L-12,10 Z" transform="translate(712,325)" style="fill:#9AA9C4"></path>
+    <rect x="722" y="160" width="290" height="330" rx="14" style="fill:none;stroke:#9AA9C4;stroke-width:3"></rect>
+    <rect x="746" y="207" width="16" height="16" style="fill:#F5A524"></rect><text x="778" y="225" style="font-size:27px;fill:#E8EDF6">Ritual window</text>
+    <rect x="746" y="277" width="16" height="16" style="fill:#F5A524"></rect><text x="778" y="295" style="font-size:27px;fill:#E8EDF6">Hazard</text>
+    <rect x="746" y="347" width="16" height="16" style="fill:#F5A524"></rect><text x="778" y="365" style="font-size:27px;fill:#E8EDF6">Band change</text>
+    <rect x="746" y="417" width="16" height="16" style="fill:#F5A524"></rect><text x="778" y="435" style="font-size:27px;fill:#E8EDF6">Lost group</text>
+    <path d="M1012,325 L1040,325 L1040,205 L1060,205" style="fill:none;stroke:#9AA9C4;stroke-width:4"></path><path d="M-12,-10 L10,0 L-12,10 Z" transform="translate(1064,205)" style="fill:#9AA9C4"></path>
+    <rect x="1074" y="130" width="300" height="150" rx="14" style="fill:#2A2614;stroke:#E0B656;stroke-width:3"></rect>
+    <text x="1224" y="185" style="font-size:29px;font-weight:600;fill:#E0B656;text-anchor:middle">AI chooses among</text>
+    <text x="1224" y="225" style="font-size:29px;font-weight:600;fill:#E0B656;text-anchor:middle">feasible actions</text>
+    <text x="1224" y="262" style="font-size:24px;fill:#C4CEE0;text-anchor:middle;font-family:'IBM Plex Mono',monospace">guarded</text>
+    <line x1="1224" y1="280" x2="1224" y2="356" style="stroke:#F0524A;stroke-width:4;stroke-dasharray:8 6"></line><path d="M-12,-10 L10,0 L-12,10 Z" transform="translate(1224,360) rotate(90)" style="fill:#F0524A"></path>
+    <text x="1240" y="328" style="font-size:24px;fill:#F0524A;font-family:'IBM Plex Mono',monospace">if invalid</text>
+    <rect x="1074" y="372" width="300" height="130" rx="14" style="fill:none;stroke:#E0B656;stroke-width:3;stroke-dasharray:10 8"></rect>
+    <text x="1224" y="430" style="font-size:29px;font-weight:600;fill:#E8EDF6;text-anchor:middle">Rule fallback</text>
+    <text x="1224" y="470" style="font-size:24px;fill:#C4CEE0;text-anchor:middle;font-family:'IBM Plex Mono',monospace">same feasible set</text>
+    <path d="M1374,205 L1404,205 L1404,437 L1374,437 M1404,325 L1426,325" style="fill:none;stroke:#9AA9C4;stroke-width:4"></path><path d="M-12,-10 L10,0 L-12,10 Z" transform="translate(1430,325)" style="fill:#9AA9C4"></path>
+    <rect x="1440" y="235" width="260" height="180" rx="14" style="fill:#E0B656"></rect>
+    <text x="1570" y="318" style="font-size:32px;font-weight:700;fill:#0A1428;text-anchor:middle">Action</text>
+    <text x="1570" y="358" style="font-size:28px;font-weight:500;fill:#0A1428;text-anchor:middle">and reason</text>
+    <line x1="1570" y1="415" x2="1570" y2="468" style="stroke:#9AA9C4;stroke-width:4"></line><path d="M-12,-10 L10,0 L-12,10 Z" transform="translate(1570,472) rotate(90)" style="fill:#9AA9C4"></path>
+    <rect x="1440" y="482" width="260" height="80" rx="14" style="fill:#0F2A3A;stroke:#3FD0E6;stroke-width:3;stroke-dasharray:10 8"></rect>
+    <text x="1570" y="532" style="font-size:28px;fill:#E8EDF6;text-anchor:middle">Memory</text>
+    <path d="M1570,562 L1570,622 L125,622 L125,578" style="fill:none;stroke:#3FD0E6;stroke-width:3;stroke-dasharray:8 8;opacity:0.8"></path><path d="M-12,-10 L10,0 L-12,10 Z" transform="translate(125,572) rotate(-90)" style="fill:#3FD0E6"></path>
+    <text x="860" y="608" style="font-size:24px;fill:#9AA9C4;text-anchor:middle;font-family:'IBM Plex Mono',monospace">memory feeds the next decision</text>
+  </svg>
+  <div style="position:absolute;left:110px;right:110px;bottom:36px;display:flex;justify-content:space-between;gap:40px;font-family:'IBM Plex Mono',monospace;font-size:24px;color:#8D9CB8"><span>Design, not yet implemented · Weights are illustrative</span><span>9 / 12</span></div>
+</section>
+
+<section data-label="10 Knowledge graph" data-speaker-notes="Ahmad · 0.25 min. The knowledge graph answers why questions. Gate 2 was overcrowded because of the gate itself and the heat, and groups G-04 and G-05 were both scheduled there at 06:30. This is a design example." style="background:#0A1428;color:#E8EDF6;font-family:'IBM Plex Sans',sans-serif;box-sizing:border-box;padding:84px 110px 0;display:flex;flex-direction:column">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656;letter-spacing:0.08em;margin-bottom:20px">SYSTEM DESIGN · EXPLANATION</div>
+  <h2 style="margin:0;font-size:58px;line-height:1.15;font-weight:600;max-width:1600px;text-wrap:balance">A knowledge graph traces each issue back to its causes.</h2>
+  <div style="display:flex;gap:20px;align-items:center;margin-top:44px">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:26px;color:#0A1428;background:#E0B656;padding:6px 14px;border-radius:6px">QUERY</span>
+    <span style="font-size:40px;font-weight:500">Why was Gate 2 overcrowded?</span>
+  </div>
+  <svg viewBox="0 0 1700 500" style="width:100%;height:auto;margin-top:40px;overflow:visible">
+    <line x1="360" y1="275" x2="712" y2="143" style="stroke:#E0B656;stroke-width:4"></line><path d="M-14,-11 L12,0 L-14,11 Z" transform="translate(716,141) rotate(-20.6)" style="fill:#E0B656"></path>
+    <line x1="360" y1="275" x2="712" y2="417" style="stroke:#E0B656;stroke-width:4"></line><path d="M-14,-11 L12,0 L-14,11 Z" transform="translate(716,419) rotate(21.9)" style="fill:#E0B656"></path>
+    <line x1="1380" y1="75" x2="988" y2="139" style="stroke:#3FD0E6;stroke-width:4"></line><path d="M-14,-11 L12,0 L-14,11 Z" transform="translate(984,140) rotate(170.8)" style="fill:#3FD0E6"></path>
+    <line x1="1380" y1="235" x2="988" y2="142" style="stroke:#3FD0E6;stroke-width:4"></line><path d="M-14,-11 L12,0 L-14,11 Z" transform="translate(984,141) rotate(193.4)" style="fill:#3FD0E6"></path>
+    <text x="520" y="186" style="font-size:25px;fill:#E0B656;text-anchor:middle;font-family:'IBM Plex Mono',monospace">CAUSED_BY</text>
+    <text x="520" y="394" style="font-size:25px;fill:#E0B656;text-anchor:middle;font-family:'IBM Plex Mono',monospace">CAUSED_BY</text>
+    <text x="1180" y="84" style="font-size:25px;fill:#3FD0E6;text-anchor:middle;font-family:'IBM Plex Mono',monospace">SCHEDULED_AT 06:30</text>
+    <text x="1180" y="232" style="font-size:25px;fill:#3FD0E6;text-anchor:middle;font-family:'IBM Plex Mono',monospace">SCHEDULED_AT 06:30</text>
+    <rect x="60" y="215" width="300" height="120" rx="16" style="fill:#2A1418;stroke:#F0524A;stroke-width:4"></rect>
+    <text x="210" y="268" style="font-size:32px;font-weight:600;fill:#E8EDF6;text-anchor:middle">Issue</text>
+    <text x="210" y="306" style="font-size:26px;fill:#F0524A;text-anchor:middle">overcrowding</text>
+    <rect x="720" y="90" width="260" height="100" rx="16" style="fill:#141F3A;stroke:#E8EDF6;stroke-width:4"></rect>
+    <text x="850" y="151" style="font-size:32px;font-weight:600;fill:#E8EDF6;text-anchor:middle">Gate 2</text>
+    <rect x="720" y="370" width="260" height="100" rx="16" style="fill:#2A2014;stroke:#F5A524;stroke-width:4"></rect>
+    <text x="850" y="431" style="font-size:32px;font-weight:600;fill:#E8EDF6;text-anchor:middle">Heat</text>
+    <rect x="1380" y="30" width="270" height="90" rx="45" style="fill:#0F2A3A;stroke:#3FD0E6;stroke-width:4"></rect>
+    <text x="1515" y="86" style="font-size:30px;fill:#E8EDF6;text-anchor:middle">Group G-04</text>
+    <rect x="1380" y="190" width="270" height="90" rx="45" style="fill:#0F2A3A;stroke:#3FD0E6;stroke-width:4"></rect>
+    <text x="1515" y="246" style="font-size:30px;fill:#E8EDF6;text-anchor:middle">Group G-05</text>
+  </svg>
+  <div style="position:absolute;left:110px;right:110px;bottom:36px;display:flex;justify-content:space-between;gap:40px;font-family:'IBM Plex Mono',monospace;font-size:24px;color:#8D9CB8"><span>Design example · Knowledge graph service S-04 (Zep)</span><span>10 / 12</span></div>
+</section>
+
+<section data-label="11 Prototype" data-speaker-notes="Ahmad · 1 min. Play the demo video. Narrate the five steps as they appear. Stress that the pilgrims are synthetic and the prototype is not calibrated." style="background:#0A1428;color:#E8EDF6;font-family:'IBM Plex Sans',sans-serif;box-sizing:border-box;padding:84px 110px 0;display:flex;flex-direction:column">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656;letter-spacing:0.08em">PROTOTYPE WALK-THROUGH</div>
+      <h2 style="margin:0;font-size:58px;line-height:1.15;font-weight:600">The prototype runs one scenario from start to end.</h2>
+    </div>
+    <div style="display:flex;gap:12px;flex:none">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:24px;background:#3FD0E6;color:#0A1428;padding:4px 14px;border-radius:6px">Prototype</span>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#3FD0E6;border:2px solid #3FD0E6;padding:2px 14px;border-radius:6px">Synthetic pilgrims</span>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#F5A524;border:2px solid #F5A524;padding:2px 14px;border-radius:6px">Not calibrated</span>
+    </div>
+  </div>
+  <div style="margin-top:36px;width:1700px;height:600px;border-radius:14px;border:2px solid #2B3D66;background:repeating-linear-gradient(135deg,#0F1B34 0 18px,#0C172D 18px 36px);display:flex;justify-content:center;align-items:center">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:30px;color:#9AA9C4;background:#0A1428;padding:10px 20px;border-radius:8px">demo video · 16:9</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin-top:30px">
+    <div style="display:flex;gap:14px;align-items:center"><span style="width:44px;height:44px;border-radius:50%;background:#E0B656;color:#0A1428;font-weight:700;font-size:26px;display:flex;justify-content:center;align-items:center;flex:none">1</span><span style="font-size:27px;line-height:1.2">Create pilgrim agents</span></div>
+    <div style="display:flex;gap:14px;align-items:center"><span style="width:44px;height:44px;border-radius:50%;background:#E0B656;color:#0A1428;font-weight:700;font-size:26px;display:flex;justify-content:center;align-items:center;flex:none">2</span><span style="font-size:27px;line-height:1.2">Set heat and a hazard</span></div>
+    <div style="display:flex;gap:14px;align-items:center"><span style="width:44px;height:44px;border-radius:50%;background:#E0B656;color:#0A1428;font-weight:700;font-size:26px;display:flex;justify-content:center;align-items:center;flex:none">3</span><span style="font-size:27px;line-height:1.2">Watch the live map</span></div>
+    <div style="display:flex;gap:14px;align-items:center"><span style="width:44px;height:44px;border-radius:50%;background:#E0B656;color:#0A1428;font-weight:700;font-size:26px;display:flex;justify-content:center;align-items:center;flex:none">4</span><span style="font-size:27px;line-height:1.2">See each risk and its cause</span></div>
+    <div style="display:flex;gap:14px;align-items:center"><span style="width:44px;height:44px;border-radius:50%;background:#E0B656;color:#0A1428;font-weight:700;font-size:26px;display:flex;justify-content:center;align-items:center;flex:none">5</span><span style="font-size:27px;line-height:1.2">Read suggested improvements</span></div>
+  </div>
+  <div style="position:absolute;left:110px;right:110px;bottom:36px;display:flex;justify-content:flex-end;font-family:'IBM Plex Mono',monospace;font-size:24px;color:#8D9CB8"><span>11 / 12</span></div>
+</section>
+
+<section data-label="12 Risks and plan" data-speaker-notes="Ahmad · 1 min. Three main risks, each with a fallback. Five milestones from February to June 2027 with owners. End on the closing sentence, then invite questions." style="background:#0A1428;color:#E8EDF6;font-family:'IBM Plex Sans',sans-serif;box-sizing:border-box;padding:84px 110px 0;display:flex;flex-direction:column">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656;letter-spacing:0.08em;margin-bottom:20px">RISKS, SENIOR PROJECT 2 PLAN AND CONCLUSION</div>
+  <h2 style="margin:0;font-size:58px;line-height:1.15;font-weight:600;max-width:1600px;text-wrap:balance">The main risks have fallbacks, and five milestones lead to June 2027.</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px">
+    <div style="display:flex;flex-direction:column;gap:12px;padding:24px 26px;border-radius:14px;border:2px solid #2B3D66">
+      <div style="display:flex;gap:16px;align-items:center"><span style="width:22px;height:22px;background:#F0524A;transform:rotate(45deg);flex:none"></span><span style="font-size:29px;font-weight:600">Scale to 1,000,000 pilgrims</span></div>
+      <span style="font-size:27px;color:#C4CEE0;line-height:1.3">Profile every step</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;padding:24px 26px;border-radius:14px;border:2px solid #2B3D66">
+      <div style="display:flex;gap:16px;align-items:center"><span style="width:22px;height:22px;background:#F57A36;transform:rotate(45deg);flex:none"></span><span style="font-size:29px;font-weight:600">Invalid AI output</span></div>
+      <span style="font-size:27px;color:#C4CEE0;line-height:1.3">Feasible-action guard and rule fallback</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;padding:24px 26px;border-radius:14px;border:2px solid #2B3D66">
+      <div style="display:flex;gap:16px;align-items:center"><span style="width:22px;height:22px;background:#F5A524;transform:rotate(45deg);flex:none"></span><span style="font-size:29px;font-weight:600">Scarce validation data</span></div>
+      <span style="font-size:27px;color:#C4CEE0;line-height:1.3">Combine published sources, request official data</span>
+    </div>
+  </div>
+  <div style="position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:48px">
+    <div style="position:absolute;left:14px;right:0;top:13px;height:4px;background:#2B3D66"></div>
+    <div style="position:relative;display:flex;flex-direction:column;gap:8px"><span style="width:30px;height:30px;border-radius:50%;background:#E0B656"></span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656;margin-top:8px">MS1 · Feb 2027</span><span style="font-size:27px;line-height:1.2">Simulation core</span><span style="font-size:24px;color:#9AA9C4">Osama</span></div>
+    <div style="position:relative;display:flex;flex-direction:column;gap:8px"><span style="width:30px;height:30px;border-radius:50%;background:#E0B656"></span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656;margin-top:8px">MS2 · Mar</span><span style="font-size:27px;line-height:1.2">Agents and AI</span><span style="font-size:24px;color:#9AA9C4">Osama</span></div>
+    <div style="position:relative;display:flex;flex-direction:column;gap:8px"><span style="width:30px;height:30px;border-radius:50%;background:#E0B656"></span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656;margin-top:8px">MS3 · Apr</span><span style="font-size:27px;line-height:1.2">Risks and report</span><span style="font-size:24px;color:#9AA9C4">Ahmad</span></div>
+    <div style="position:relative;display:flex;flex-direction:column;gap:8px"><span style="width:30px;height:30px;border-radius:50%;background:#E0B656"></span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656;margin-top:8px">MS4 · May</span><span style="font-size:27px;line-height:1.2">Search and validation</span><span style="font-size:24px;color:#9AA9C4">Ahmad, both</span></div>
+    <div style="position:relative;display:flex;flex-direction:column;gap:8px"><span style="width:30px;height:30px;border-radius:50%;background:#E0B656"></span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656;margin-top:8px">MS5 · Jun</span><span style="font-size:27px;line-height:1.2">Evaluation and final report</span><span style="font-size:24px;color:#9AA9C4">Both</span></div>
+  </div>
+  <p style="margin:56px 0 0;font-size:46px;line-height:1.25;font-weight:500;color:#E0B656;max-width:1500px;text-wrap:balance">MANSAK will let planners rehearse and improve a Hajj plan before the season begins.</p>
+  <div style="position:absolute;left:110px;right:110px;bottom:36px;display:flex;justify-content:space-between;gap:40px;font-family:'IBM Plex Mono',monospace;font-size:24px;color:#8D9CB8"><span>Full Gantt chart in B2</span><span>12 / 12</span></div>
+</section>
+
+<section data-label="B1 Research questions" style="background:#0A1428;color:#E8EDF6;font-family:'IBM Plex Sans',sans-serif;box-sizing:border-box;padding:84px 110px 0;display:flex;flex-direction:column">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#9AA9C4;letter-spacing:0.08em;margin-bottom:20px">BACKUP</div>
+  <h2 style="margin:0;font-size:58px;line-height:1.15;font-weight:600">Four research questions guide the project.</h2>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:56px">
+    <div style="display:flex;flex-direction:column;gap:14px;padding:32px;border-radius:14px;border:2px solid #2B3D66;min-height:240px"><span style="font-family:'IBM Plex Mono',monospace;font-size:30px;color:#E0B656">RQ1</span><span style="font-size:30px;color:#9AA9C4">Research question 1 from the report</span></div>
+    <div style="display:flex;flex-direction:column;gap:14px;padding:32px;border-radius:14px;border:2px solid #2B3D66;min-height:240px"><span style="font-family:'IBM Plex Mono',monospace;font-size:30px;color:#E0B656">RQ2</span><span style="font-size:30px;color:#9AA9C4">Research question 2 from the report</span></div>
+    <div style="display:flex;flex-direction:column;gap:14px;padding:32px;border-radius:14px;border:2px solid #2B3D66;min-height:240px"><span style="font-family:'IBM Plex Mono',monospace;font-size:30px;color:#E0B656">RQ3</span><span style="font-size:30px;color:#9AA9C4">Research question 3 from the report</span></div>
+    <div style="display:flex;flex-direction:column;gap:14px;padding:32px;border-radius:14px;border:2px solid #2B3D66;min-height:240px"><span style="font-family:'IBM Plex Mono',monospace;font-size:30px;color:#E0B656">RQ4</span><span style="font-size:30px;color:#9AA9C4">Research question 4 from the report</span></div>
+  </div>
+  <div style="position:absolute;left:110px;right:110px;bottom:36px;display:flex;justify-content:flex-end;font-family:'IBM Plex Mono',monospace;font-size:24px;color:#8D9CB8"><span>B1</span></div>
+</section>
+
+<section data-label="B2 Gantt" style="background:#0A1428;color:#E8EDF6;font-family:'IBM Plex Sans',sans-serif;box-sizing:border-box;padding:84px 110px 0;display:flex;flex-direction:column">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#9AA9C4;letter-spacing:0.08em;margin-bottom:20px">BACKUP</div>
+  <h2 style="margin:0;font-size:58px;line-height:1.15;font-weight:600">The full schedule runs from November 2026 to June 2027.</h2>
+  <div style="display:grid;grid-template-columns:480px repeat(8,minmax(0,1fr));margin-top:48px;row-gap:14px;align-items:center">
+    <span></span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#9AA9C4;text-align:center">Nov</span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#9AA9C4;text-align:center">Dec</span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#9AA9C4;text-align:center">Jan</span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#9AA9C4;text-align:center">Feb</span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#9AA9C4;text-align:center">Mar</span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#9AA9C4;text-align:center">Apr</span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#9AA9C4;text-align:center">May</span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#9AA9C4;text-align:center">Jun</span>
+    <span style="font-size:28px;grid-column:1">Research and design (done)</span><span style="grid-column:2 / 4;height:36px;border-radius:8px;background:#3FD0E6"></span>
+    <span style="font-size:28px;grid-column:1">Eight build increments</span><span style="grid-column:4 / 9;height:36px;border-radius:8px;background:#2B3D66;border:2px solid #4C5F8A;box-sizing:border-box"></span>
+    <span style="font-size:28px;grid-column:1">MS1 Simulation core · Osama</span><span style="grid-column:5;justify-self:center;width:28px;height:28px;background:#E0B656;transform:rotate(45deg)"></span>
+    <span style="font-size:28px;grid-column:1">MS2 Agents and AI · Osama</span><span style="grid-column:6;justify-self:center;width:28px;height:28px;background:#E0B656;transform:rotate(45deg)"></span>
+    <span style="font-size:28px;grid-column:1">MS3 Risks and report · Ahmad</span><span style="grid-column:7;justify-self:center;width:28px;height:28px;background:#E0B656;transform:rotate(45deg)"></span>
+    <span style="font-size:28px;grid-column:1">MS4 Search and validation · Ahmad, both</span><span style="grid-column:8;justify-self:center;width:28px;height:28px;background:#E0B656;transform:rotate(45deg)"></span>
+    <span style="font-size:28px;grid-column:1">MS5 Evaluation and final report · Both</span><span style="grid-column:9;justify-self:center;width:28px;height:28px;background:#E0B656;transform:rotate(45deg)"></span>
+    <span style="font-size:28px;grid-column:1">Experiments and report</span><span style="grid-column:8 / 10;height:36px;border-radius:8px;background:#2B3D66;border:2px solid #4C5F8A;box-sizing:border-box"></span>
+  </div>
+  <div style="display:flex;gap:36px;margin-top:40px;font-size:26px;color:#C4CEE0;align-items:center">
+    <span style="display:flex;gap:12px;align-items:center"><span style="width:40px;height:22px;border-radius:5px;background:#3FD0E6"></span><span>Done</span></span>
+    <span style="display:flex;gap:12px;align-items:center"><span style="width:40px;height:22px;border-radius:5px;background:#2B3D66;border:2px solid #4C5F8A;box-sizing:border-box"></span><span>Planned</span></span>
+    <span style="display:flex;gap:12px;align-items:center"><span style="width:20px;height:20px;background:#E0B656;transform:rotate(45deg)"></span><span>Milestone</span></span>
+  </div>
+  <div style="position:absolute;left:110px;right:110px;bottom:36px;display:flex;justify-content:space-between;gap:40px;font-family:'IBM Plex Mono',monospace;font-size:24px;color:#8D9CB8"><span>Task-level breakdown of the eight increments in the report</span><span>B2</span></div>
+</section>
+
+<section data-label="B3 Business Model Canvas" style="background:#0A1428;color:#E8EDF6;font-family:'IBM Plex Sans',sans-serif;box-sizing:border-box;padding:84px 110px 0;display:flex;flex-direction:column">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#9AA9C4;letter-spacing:0.08em;margin-bottom:20px">BACKUP</div>
+  <h2 style="margin:0;font-size:58px;line-height:1.15;font-weight:600">The business model rests on assumptions that still need validation.</h2>
+  <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:200px 200px 180px;gap:14px;margin-top:40px">
+    <div style="grid-column:1;grid-row:1 / 3;border:2px solid #2B3D66;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px"><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656">Key partners</span><span style="font-size:26px;color:#9AA9C4">From report</span></div>
+    <div style="grid-column:2;grid-row:1;border:2px solid #2B3D66;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px"><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656">Key activities</span><span style="font-size:26px;color:#9AA9C4">From report</span></div>
+    <div style="grid-column:2;grid-row:2;border:2px solid #2B3D66;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px"><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656">Key resources</span><span style="font-size:26px;line-height:1.3">GASTAT and OpenStreetMap data</span></div>
+    <div style="grid-column:3;grid-row:1 / 3;border:2px solid #E0B656;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;background:#2A2614"><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656">Value proposition</span><span style="font-size:28px;line-height:1.3">Rehearse the whole plan before the season, with evidence</span></div>
+    <div style="grid-column:4;grid-row:1;border:2px solid #2B3D66;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px"><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656">Relationships</span><span style="font-size:26px;color:#9AA9C4">From report</span></div>
+    <div style="grid-column:4;grid-row:2;border:2px solid #2B3D66;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px"><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656">Channels</span><span style="font-size:26px;color:#9AA9C4">From report</span></div>
+    <div style="grid-column:5;grid-row:1 / 3;border:2px solid #2B3D66;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px"><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656">Customer segments</span><span style="font-size:26px;line-height:1.3">Tafweej planners and coordinators</span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#F5A524">assumed</span></div>
+    <div style="grid-column:1 / 3;grid-row:3;border:2px solid #2B3D66;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px"><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656">Cost structure</span><span style="font-size:26px;color:#9AA9C4">From report</span></div>
+    <div style="grid-column:3 / 6;grid-row:3;border:2px solid #2B3D66;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px"><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656">Revenue streams</span><span style="font-size:26px;line-height:1.3">None now, a pilot or licence only after validation</span><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#F5A524">assumed</span></div>
+  </div>
+  <div style="position:absolute;left:110px;right:110px;bottom:36px;display:flex;justify-content:space-between;gap:40px;font-family:'IBM Plex Mono',monospace;font-size:24px;color:#8D9CB8"><span>Alternatives Nusuk Masar and PTV Viswalk · Assumptions marked in amber</span><span>B3</span></div>
+</section>
+
+<section data-label="B4 Models" style="background:#0A1428;color:#E8EDF6;font-family:'IBM Plex Sans',sans-serif;box-sizing:border-box;padding:84px 110px 0;display:flex;flex-direction:column">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#9AA9C4;letter-spacing:0.08em;margin-bottom:20px">BACKUP</div>
+  <h2 style="margin:0;font-size:58px;line-height:1.15;font-weight:600">Seven models drive the simulation and the decisions.</h2>
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:56px">
+    <div style="display:flex;flex-direction:column;gap:14px;padding:30px;border-radius:14px;border:2px solid #E0B656;min-height:200px"><span style="font-family:'IBM Plex Mono',monospace;font-size:30px;color:#E0B656">M1</span><span style="font-size:30px;line-height:1.25">LLM decision policy</span></div>
+    <div style="display:flex;flex-direction:column;gap:14px;padding:30px;border-radius:14px;border:2px dashed #E0B656;min-height:200px"><span style="font-family:'IBM Plex Mono',monospace;font-size:30px;color:#E0B656">M2</span><span style="font-size:30px;line-height:1.25">Rule fallback</span></div>
+    <div style="display:flex;flex-direction:column;gap:14px;padding:30px;border-radius:14px;border:2px solid #3FD0E6;min-height:200px"><span style="font-family:'IBM Plex Mono',monospace;font-size:30px;color:#3FD0E6">M3</span><span style="font-size:30px;line-height:1.25">Physical-state equations</span></div>
+    <div style="display:flex;flex-direction:column;gap:14px;padding:30px;border-radius:14px;border:2px solid #F5A524;min-height:200px"><span style="font-family:'IBM Plex Mono',monospace;font-size:30px;color:#F5A524">M4</span><span style="font-size:30px;line-height:1.25">Danger score</span></div>
+    <div style="display:flex;flex-direction:column;gap:14px;padding:30px;border-radius:14px;border:2px solid #2B3D66;min-height:200px"><span style="font-family:'IBM Plex Mono',monospace;font-size:30px;color:#C4CEE0">M5</span><span style="font-size:30px;line-height:1.25">Analysis agent</span></div>
+    <div style="display:flex;flex-direction:column;gap:14px;padding:30px;border-radius:14px;border:2px solid #2B3D66;min-height:200px"><span style="font-family:'IBM Plex Mono',monospace;font-size:30px;color:#C4CEE0">M6</span><span style="font-size:30px;line-height:1.25">Surrogate model</span></div>
+    <div style="display:flex;flex-direction:column;gap:14px;padding:30px;border-radius:14px;border:2px solid #E0B656;min-height:200px"><span style="font-family:'IBM Plex Mono',monospace;font-size:30px;color:#E0B656">M7</span><span style="font-size:30px;line-height:1.25">NSGA-II plan search</span></div>
+  </div>
+  <div style="position:absolute;left:110px;right:110px;bottom:36px;display:flex;justify-content:space-between;gap:40px;font-family:'IBM Plex Mono',monospace;font-size:24px;color:#8D9CB8"><span>Colours follow the deck legend · gold decisions, cyan pilgrims, amber risk</span><span>B4</span></div>
+</section>
+
+<section data-label="B5 Requirements" style="background:#0A1428;color:#E8EDF6;font-family:'IBM Plex Sans',sans-serif;box-sizing:border-box;padding:84px 110px 0;display:flex;flex-direction:column">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#9AA9C4;letter-spacing:0.08em;margin-bottom:20px">BACKUP</div>
+  <h2 style="margin:0;font-size:58px;line-height:1.15;font-weight:600">Every requirement traces back to an objective and forward to a test.</h2>
+  <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:56px;align-items:stretch">
+    <div style="display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:12px;border:2px solid #E0B656"><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#E0B656">Objectives</span><span style="font-size:32px;font-weight:600">O1 to O9</span></div>
+    <div style="display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:12px;border:2px solid #2B3D66"><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#9AA9C4">Requirements</span><span style="font-size:32px;font-weight:600">62 FR · 20 NFR</span></div>
+    <div style="display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:12px;border:2px solid #2B3D66"><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#9AA9C4">Use cases</span><span style="font-size:32px;font-weight:600">16</span></div>
+    <div style="display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:12px;border:2px solid #2B3D66"><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#9AA9C4">Components</span><span style="font-size:32px;font-weight:600">C1 to C9</span></div>
+    <div style="display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:12px;border:2px solid #2B3D66"><span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#9AA9C4">Tests</span><span style="font-size:32px;font-weight:600">P1 to P12</span></div>
+  </div>
+  <div style="margin-top:40px;flex:0 0 380px;border-radius:14px;border:2px dashed #3A4B70;display:flex;justify-content:center;align-items:center">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:28px;color:#9AA9C4">Requirement groups and traceability table from the report</span>
+  </div>
+  <div style="position:absolute;left:110px;right:110px;bottom:36px;display:flex;justify-content:flex-end;font-family:'IBM Plex Mono',monospace;font-size:24px;color:#8D9CB8"><span>B5</span></div>
+</section>
+
+<section data-label="B6 Experiments" style="background:#0A1428;color:#E8EDF6;font-family:'IBM Plex Sans',sans-serif;box-sizing:border-box;padding:84px 110px 0;display:flex;flex-direction:column">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#9AA9C4;letter-spacing:0.08em;margin-bottom:20px">BACKUP</div>
+  <h2 style="margin:0;font-size:58px;line-height:1.15;font-weight:600">Twelve planned experiments test the objectives.</h2>
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:52px">
+    <div style="padding:22px;border-radius:12px;border:2px solid #2B3D66;min-height:150px;display:flex;flex-direction:column;gap:10px"><span style="font-family:'IBM Plex Mono',monospace;font-size:28px;color:#E0B656">P1</span><span style="font-size:26px;color:#9AA9C4">From report</span></div>
+    <div style="padding:22px;border-radius:12px;border:2px solid #2B3D66;min-height:150px;display:flex;flex-direction:column;gap:10px"><span style="font-family:'IBM Plex Mono',monospace;font-size:28px;color:#E0B656">P2</span><span style="font-size:26px;color:#9AA9C4">From report</span></div>
+    <div style="padding:22px;border-radius:12px;border:2px solid #2B3D66;min-height:150px;display:flex;flex-direction:column;gap:10px"><span style="font-family:'IBM Plex Mono',monospace;font-size:28px;color:#E0B656">P3</span><span style="font-size:26px;color:#9AA9C4">From report</span></div>
+    <div style="padding:22px;border-radius:12px;border:2px solid #2B3D66;min-height:150px;display:flex;flex-direction:column;gap:10px"><span style="font-family:'IBM Plex Mono',monospace;font-size:28px;color:#E0B656">P4</span><span style="font-size:26px;color:#9AA9C4">From report</span></div>
+    <div style="padding:22px;border-radius:12px;border:2px solid #2B3D66;min-height:150px;display:flex;flex-direction:column;gap:10px"><span style="font-family:'IBM Plex Mono',monospace;font-size:28px;color:#E0B656">P5</span><span style="font-size:26px;color:#9AA9C4">From report</span></div>
+    <div style="padding:22px;border-radius:12px;border:2px solid #2B3D66;min-height:150px;display:flex;flex-direction:column;gap:10px"><span style="font-family:'IBM Plex Mono',monospace;font-size:28px;color:#E0B656">P6</span><span style="font-size:26px;color:#9AA9C4">From report</span></div>
+    <div style="padding:22px;border-radius:12px;border:2px solid #2B3D66;min-height:150px;display:flex;flex-direction:column;gap:10px"><span style="font-family:'IBM Plex Mono',monospace;font-size:28px;color:#E0B656">P7</span><span style="font-size:26px;color:#9AA9C4">From report</span></div>
+    <div style="padding:22px;border-radius:12px;border:2px solid #2B3D66;min-height:150px;display:flex;flex-direction:column;gap:10px"><span style="font-family:'IBM Plex Mono',monospace;font-size:28px;color:#E0B656">P8</span><span style="font-size:26px;color:#9AA9C4">From report</span></div>
+    <div style="padding:22px;border-radius:12px;border:2px solid #2B3D66;min-height:150px;display:flex;flex-direction:column;gap:10px"><span style="font-family:'IBM Plex Mono',monospace;font-size:28px;color:#E0B656">P9</span><span style="font-size:26px;color:#9AA9C4">From report</span></div>
+    <div style="padding:22px;border-radius:12px;border:2px solid #2B3D66;min-height:150px;display:flex;flex-direction:column;gap:10px"><span style="font-family:'IBM Plex Mono',monospace;font-size:28px;color:#E0B656">P10</span><span style="font-size:26px;color:#9AA9C4">From report</span></div>
+    <div style="padding:22px;border-radius:12px;border:2px solid #2B3D66;min-height:150px;display:flex;flex-direction:column;gap:10px"><span style="font-family:'IBM Plex Mono',monospace;font-size:28px;color:#E0B656">P11</span><span style="font-size:26px;color:#9AA9C4">From report</span></div>
+    <div style="padding:22px;border-radius:12px;border:2px solid #2B3D66;min-height:150px;display:flex;flex-direction:column;gap:10px"><span style="font-family:'IBM Plex Mono',monospace;font-size:28px;color:#E0B656">P12</span><span style="font-size:26px;color:#9AA9C4">From report</span></div>
+  </div>
+  <div style="position:absolute;left:110px;right:110px;bottom:36px;display:flex;justify-content:space-between;gap:40px;font-family:'IBM Plex Mono',monospace;font-size:24px;color:#8D9CB8"><span>All experiments planned for Senior Project 2 · 10 or more seeds, 95% CI</span><span>B6</span></div>
+</section>
+
+<section data-label="B7 References" style="background:#0A1428;color:#E8EDF6;font-family:'IBM Plex Sans',sans-serif;box-sizing:border-box;padding:84px 110px 0;display:flex;flex-direction:column">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#9AA9C4;letter-spacing:0.08em;margin-bottom:20px">BACKUP</div>
+  <h2 style="margin:0;font-size:58px;line-height:1.15;font-weight:600">References</h2>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:80px;row-gap:22px;margin-top:52px;font-size:28px;line-height:1.3">
+    <span>GASTAT. Hajj Statistics Report 1447H (2026).</span>
+    <span>Owaidah et al., 2023.</span>
+    <span>Memish et al. The Lancet, 2019.</span>
+    <span>Yaagoubi et al., 2023.</span>
+    <span>Zittis et al. npj Natural Hazards, 2025.</span>
+    <span>PTV Viswalk.</span>
+    <span>United Nations. SDG targets 3.d and 11.5.</span>
+    <span>VitalTwin, 2026.</span>
+    <span>OpenStreetMap.</span>
+    <span>GATSim, 2026.</span>
+    <span>Zep knowledge graph.</span>
+    <span>Nusuk Masar.</span>
+  </div>
+  <div style="position:absolute;left:110px;right:110px;bottom:36px;display:flex;justify-content:space-between;gap:40px;font-family:'IBM Plex Mono',monospace;font-size:24px;color:#8D9CB8"><span>Full citations in the report reference list</span><span>B7</span></div>
+</section>
+
+</x-import>
+</x-dc>
+</body>
+</html>

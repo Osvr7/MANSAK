@@ -1,0 +1,80 @@
+1
+00:00:02,000 --> 00:00:03,422
+In just a few days,
+
+2
+00:00:03,422 --> 00:00:07,839
+more than 1.7 million pilgrims move between the holy sites.
+
+3
+00:00:08,913 --> 00:00:10,384
+Limited route capacity,
+
+4
+00:00:10,384 --> 00:00:11,855
+overlapping schedules —
+
+5
+00:00:11,855 --> 00:00:14,796
+and a single disruption can change everything.
+
+6
+00:00:16,370 --> 00:00:18,782
+MANSAK is a cognitive digital twin.
+
+7
+00:00:18,782 --> 00:00:23,123
+It turns the Hajj operational plan into a living virtual world,
+
+8
+00:00:23,123 --> 00:00:24,845
+tested before the season.
+
+9
+00:00:25,809 --> 00:00:28,366
+Every pilgrim is an intelligent agent:
+
+10
+00:00:28,366 --> 00:00:30,990
+it gets tired, gets thirsty, remembers,
+
+11
+00:00:30,990 --> 00:00:32,537
+and decides for itself.
+
+12
+00:00:33,293 --> 00:00:36,384
+A knowledge graph links each pilgrim to its group,
+
+13
+00:00:36,384 --> 00:00:37,930
+camp, route and schedule.
+
+14
+00:00:38,686 --> 00:00:41,557
+And the AI Planning Orchestrator watches it all,
+
+15
+00:00:41,557 --> 00:00:43,771
+to catch problems before they happen.
+
+16
+00:00:45,027 --> 00:00:48,262
+It tests an alternative plan on the same pilgrims,
+
+17
+00:00:48,262 --> 00:00:49,621
+compares the results,
+
+18
+00:00:49,621 --> 00:00:52,534
+and helps decision-makers reach a safer plan.
+
+19
+00:00:54,825 --> 00:00:56,774
+MANSAK. Simulating today,
+
+20
+00:00:56,774 --> 00:00:58,801
+for a safer Hajj tomorrow.
+

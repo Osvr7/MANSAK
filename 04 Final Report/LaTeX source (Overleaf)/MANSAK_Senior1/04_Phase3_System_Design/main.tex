@@ -1,0 +1,42 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MANSAK -- Phase 3: System Design
+%% a. context diagram  b. use cases  c. scenario diagrams  d. data flow diagrams
+%% e. class diagram    f. ER diagram g. UI/UX designs (mock-ups)
+%% All diagrams are TikZ source files in diagrams/ (editable in Overleaf).
+%% Compiler: pdfLaTeX + BibTeX
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[a4paper,11pt,oneside]{report}
+\usepackage{mansak}
+\usepackage{pgf-umlsd}
+\usepackage{cite}
+% Diagrams: the TikZ sources are in diagrams/*.tex. To keep compiles inside the
+% Overleaf free-plan time limit, pre-rendered copies are used from diagrams/rendered/.
+% After editing diagrams/X.tex, delete diagrams/rendered/X.pdf and the TikZ source is used.
+\newcommand{\diag}[1]{\IfFileExists{diagrams/rendered/#1.pdf}{\includegraphics{diagrams/rendered/#1}}{\input{diagrams/#1}}}
+\renewcommand{\docshorttitle}{Phase 3: System Design}
+\hypersetup{pdftitle={MANSAK Phase 3 System Design},pdfauthor={Osama Raed Abutaha, Ahmad Baabod}}
+\begin{document}
+\mansaktitlepage{Phase 3: System Design}{Context, use case, scenario, data flow, class and entity-relationship diagrams, and UI/UX designs}{1.0}{23 November 2026}
+\pagenumbering{roman}
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+\input{sections/generated/fr_count}
+\input{sections/01_intro}
+\input{sections/02_context}
+\input{sections/03_usecases}
+\input{sections/04_scenarios}
+\input{sections/05_dfd}
+\input{sections/06_class}
+\input{sections/07_er}
+\input{sections/08_ui}
+\input{sections/09_trace}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\appendix
+\chapter{Detailed Use Case Descriptions}
+\label{app:ucdesc}
+{\small\input{sections/generated/uc_descriptions}}
+\end{document}
